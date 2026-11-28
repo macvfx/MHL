@@ -1,6 +1,6 @@
 # Drop Verify User Guide
 
-Current app version: **v3.0.7 (Build 82 beta)**. Drop Verify is released together with CopyTrust and Folder Copy Compare, which carry the same build. Build 60 changes its exclusion defaults (see Exclusions). Version history is in the release notes.
+Current app version: **v3.0.8 (Build 87 beta)**. Drop Verify is released together with CopyTrust and Folder Copy Compare, which carry the same build. Build 60 changes its exclusion defaults (see Exclusions). Version history is in the release notes.
 
 ## External Codec Setup
 
@@ -159,12 +159,20 @@ file there.
 - Footer shows "Drop Verify" branding (CopyTrust contact sheets show "CopyTrust")
 - **Split large contact sheets** (v2.5.4): when a split limit is set and the folder exceeds it, output is multiple numbered PDFs instead of one very large one. Each part's header identifies its part number and file range; the extra export folder receives every part. The header's total-size figure is the size of the scanned media, not of the PDF itself.
 
+### Opening a folder from another app
+
+*New in 3.0.8.* A folder opened with Drop Verify from outside (CopyTrust's **Tools ▸ Check Folder in
+Drop Verify**, Finder's Open With, or a folder dropped on the Dock icon) is checked as if it had
+been dropped on the window. Before, Drop Verify launched and did nothing with it. If a folder is
+already being checked, Drop Verify asks before stopping it.
+
 ### EXIF camera metadata CSV
 - Spreadsheet-friendly export of file path and metadata fields
 - Intended for reporting, sorting, and review in Numbers, Excel, or Google Sheets
 - When ExifTool is configured, CSV output also includes richer ExifTool-backed fields such as start timecode, audio sample rate, audio bit depth, and firmware/application version where available for MXF and R3D
 - The current testing build can also populate fields such as `VideoFormat`, `ReelNumber`, `CameraSerialNumber`, `StorageModel`, and `StorageSerialNumber` where ExifTool provides them.
 - *New in 2.9.8:* camera make, model, lens, serial, firmware and start timecode also come from the camera's sidecar file (Sony, Canon) and ffprobe, not only AVFoundation and ExifTool. The file is named `<folder>_metadata_<stamp>.csv`, and five columns say where each row's values came from: `DateNote`, `DateBasis`, `DateTakenWallClock`, `MetadataSources` and `MetadataNote`. **Read the CSV by column name, not position.** The contact sheet shows the lens, the serial, the date's clock and which tools supplied it.
+- *New in 3.0.8:* audio files (WAV, AIFF, CAF, FLAC, MP3, M4A, and sound-library files with no extension, recognised from their first bytes) get a row with `MediaKind` `audio`: channels, sample rate, bit depth, codec, duration and bitrate. What AVFoundation, ExifTool and ffprobe leave blank is read with macOS's built-in `afinfo`, credited in `MetadataSources`. Audio files are not put on the contact sheet.
 - CSV can be generated without MHL. In that mode Drop Verify indexes media and reads metadata, but does not hash files.
 
 ### HTML directory tree

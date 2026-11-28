@@ -1,7 +1,7 @@
 # CopyTrust Quick Start
 
 Date: 2026-10-28
-Current testing release: `3.0.7 (Build 82 BETA)` — see [Release Notes](../RELEASE_NOTES.md)
+Current testing release: `3.0.8 (Build 87 BETA)` — see [Release Notes](../RELEASE_NOTES.md)
 
 With two or more destinations, one **Copy** switch chooses `Simultaneously` or
 `In series`, and one button — always labelled **Start** — runs it. That is the

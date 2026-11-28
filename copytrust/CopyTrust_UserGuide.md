@@ -1,8 +1,8 @@
 # CopyTrust User Guide
 
 Date: 2026-10-28
-Release status: **3.0.7 build 82**, the current beta. CopyTrust, Drop Verify and Folder Copy Compare are released together and
-carry the same version and build. What changed in each release is in the release notes and the CHANGELOG.
+Release status: **3.0.8 build 87**, the current beta. CopyTrust, Drop Verify and Folder Copy Compare are released together and
+carry the same version and build. What changed in each release is in the release notes and the CHANGELOG, and inside the app under Help ▸ What's New in CopyTrust.
 
 **Shooting away from the facility?** `CopyTrust_OffSite_Workflow.md` is the running order for a card
 copied to a drive on location and that drive ingested at the facility, with the folders, files and
@@ -912,6 +912,64 @@ The gap is written to the session log when updates resume (*Copy activity resume
 update*). A copy that has really failed, for example on a volume that went away, is reported by the copy
 itself.
 
+## The Tools Menu
+
+*New in 3.0.8.* The checks the Verify panel offers after a copy are also in the **Tools** menu, so
+the Help menu's search finds them, and so do checks in CopyTrust's companion apps. Items that need a
+finished copy are greyed out until there is one.
+
+| Section | Items |
+|---|---|
+| **This Session** | Deep Compare Files, Review Deep Compare Results, Re-Verify Destinations, Retry MHL Export, Verify Using MHL…, Rename Bad MHL (only when an MHL file itself could not be read), Retry Contact Sheet |
+| **Check With Another App** | **Open MHL in MHL Verify** ▸ each of this session's MHLs, or Choose MHL…; **Compare Two MHLs in MHL Verify** ▸ the same card on two destinations, or the manifest a card arrived with against a destination's, or Choose Two MHLs…; **Check Folder in Drop Verify** ▸ each delivered folder, or Choose Folder…; **Compare in Folder Copy Compare** ▸ each card against its delivered folder, or Choose Two Folders… |
+| **Media and Setup** | **Inspect Media File…**, **Check ffmpeg, ffprobe and ExifTool…**, **Test P5 Connection** |
+| **Receipts and Logs** | Reveal Receipts, Reveal Manifest, Reveal Session Log, Reveal Export Folder, Export Logs…, Export Sanitized Logs… (these were in the Window menu up to 3.0.7) |
+
+The other apps are a second opinion that does not share CopyTrust's copy run: MHL Verify re-hashes
+files against an MHL, Drop Verify checks a folder and writes its own MHL and receipts, and Folder
+Copy Compare compares the card with the copy file by file. An app that is not installed shows
+*(not installed)*. Comparing a card needs the card still mounted; the item says *(card not
+mounted)* otherwise. Drop Verify asks before stopping a folder it is already checking.
+
+**Compare Two MHLs** opens MHL Verify's comparison with both files already loaded and compared. It
+needs MHL Verify 2.7.0 or later; an older copy is offered the two files to read, and its own
+Compare button takes it from there.
+
+**Inspect Media File…** shows what every metadata source reads from one file, side by side:
+AVFoundation (or ImageIO for a still), the camera's sidecar, ExifTool (shown even when it is
+switched off for copies, so you can see whether it would help), ffprobe and, for sound, `afinfo`.
+The last two columns are the value CopyTrust keeps and where it came from, exactly as the
+metadata CSV records it. A reading that differs from the kept value is orange. **Copy as Text**
+puts the table on the clipboard for a support message.
+
+**Check ffmpeg, ffprobe and ExifTool…** lists each tool by what it is used for, with its version,
+the exact path, and where that path comes from:
+
+| Used for | Tool | Path from |
+|---|---|---|
+| Contact-sheet previews | ffmpeg (and REDline, Blackmagic RAW if set) | Settings › External Codecs |
+| Proxies | ffmpeg and ffprobe | the fixed pair in `/usr/local/bin`; Settings does not change it |
+| Metadata | ffprobe | beside the ffmpeg set in Settings, else the fixed pair |
+| Metadata | ExifTool | Settings › External Codecs, and whether it is on for copies |
+| Metadata (sound) | `afinfo` | built into macOS |
+
+Other copies found in the usual install folders are listed as *not used*: CopyTrust never picks a
+tool by searching. That includes Archiware P5's own ffmpeg, in `/usr/local/aw/binaries/Darwin/`,
+which P5 uses for its previews.
+
+**ffmpeg builds compared** (*new in 3.0.8 build 87*). Two ffmpegs can share a name and differ
+completely. Below the list, every ffmpeg found (Settings, the fixed pair, P5's, Homebrew's,
+MacPorts') gets a column, with its version, who signed it, what CopyTrust or P5 uses it for, and
+its build flags (home folders shown as `~`). The table compares 21 formats CopyTrust and P5 meet:
+camera codecs, PNG and QuickTime Animation renders, OpenEXR and DPX, MXF, MOV and MKV files, and the
+proxy encoders including 10-bit x265. A missing one is marked with the reason when the build says,
+for example *built without zlib*, which is why P5's ffmpeg cannot read PNG or OpenEXR and an After
+Effects render in PNG-in-MOV gets no P5 preview. **Test Decoding with Sample Files** makes a
+half-second sample in nine formats and asks every build to decode it, so the table is proved, not
+only declared. **Copy Report** includes the comparison. Previews and proxies can use two different ffmpeg builds; the window says so
+when they do. **Test P5 Connection** runs the Settings test against the saved settings and changes
+none of them.
+
 ## Hidden Files
 
 Settings → Card Copy (or Folder Copy) → Hidden Files → **Skip hidden files and folders** controls whether dot-prefixed files and directories (e.g. `.git`, `.ssh`, `.Trash`) are included in copies. **Off by default from build 60** (hidden files are copied unless you turn this on): it dropped files without saying so, `.DS_Store` included. A Mac that already has a saved setting keeps it. Card and Folder modes store this setting independently.
@@ -1257,6 +1315,35 @@ at least one value for).
   (*UTC, shown local*); an MXF or a still stores the camera's own wall-clock (*camera clock*).
 - A bitrate is checked against the file (size over duration). A figure that cannot be right is
   replaced and the replacement is marked *Derived*; the EXIF CSV says so.
+
+### Formats macOS cannot decode
+
+*Fixed in 3.0.8.* MXF, R3D, BRAW, ARRIRAW, MKV and the formats listed under External Codecs are
+read the same way as a movie: the camera's **sidecar** (a Canon `<clip>.XML` gives serial, lens and
+firmware), then **ExifTool** if switched on, then **ffprobe** (resolution, frame rate, codec,
+timecode, audio), then the file type from the extension. Up to 3.0.8 build 84 they were read by
+ExifTool or not at all, so with ExifTool off an MXF row had only its file type. ffprobe's
+timecode, bitrate, resolution and codec replace ExifTool's where both answer: on real files
+ExifTool gave a timecode in seconds, one audio track's bitrate, an MPEG-2 MXF's coded height
+(1088 for a 1080 picture) and an MKV's internal codec ID.
+
+### Audio files
+
+*New in 3.0.8.* Sound files on a card or in a folder (WAV, AIFF, CAF, FLAC, MP3, M4A) get a row in
+the EXIF CSV, with `MediaKind` `audio`: channels, sample rate, bit depth, codec, duration and
+bitrate. So does a sound-library file with **no extension** ("Door Slam", not "Door Slam.wav"),
+recognised from its first bytes. They are not shown on the contact sheet, and a P5 archive marks
+them `CT_KIND` `audio`.
+
+The values come from AVFoundation, then ExifTool if switched on, then ffprobe, then macOS's own
+**`afinfo`**, which needs no install and reads a file by its content. Each fills only what the
+ones before it left blank, and `MetadataSources` says which one gave each field
+(`FileType=afinfo`). A file macOS cannot open as audio keeps its row with the fields empty. To see
+what `afinfo` reads from a file yourself:
+
+```bash
+afinfo "/Volumes/YourDrive/SFX/Some Sound"
+```
 
 ### The EXIF CSV beside the sheet
 
@@ -1908,7 +1995,7 @@ a `CopyMap_SourceAdded_*` snapshot showing that card as pending against the sess
 append more rows/events to the same journal. Progress and final maps then update those pending cells with the copy
 outcome.
 
-The app menu provides **Export Logs…** for an exact session-log copy and **Export Sanitized Logs…** for a new copy
+**Tools ▸ Receipts and Logs** provides **Export Logs…** for an exact session-log copy and **Export Sanitized Logs…** for a new copy
 with paths, quoted values and identity-bearing fields removed. Sanitized logs preserve timestamps, stages, states,
 counts and chronology. Always review a sanitized export before sharing it; the originals remain untouched.
 
@@ -2664,7 +2751,7 @@ A **Card / Folder** segmented control at the top selects which mode profile to t
 
 ### Scenarios
 
-Seven test scenarios are available, each targeting a specific aspect of the copy engine:
+Twelve test scenarios are available, each targeting a specific aspect of the copy engine:
 
 | Scenario | What it tests |
 |----------|---------------|
@@ -2674,9 +2761,16 @@ Seven test scenarios are available, each targeting a specific aspect of the copy
 | **Exclusion Pattern** | Verifies that enabled exclusion patterns from the selected mode skip matching files |
 | **Folder/File Exclusions** | Creates known sample folders/files, applies sample exclusions, and verifies matching names are skipped |
 | **Verification Levels** | Tests none / quick / full / inline verification outcomes |
-| **Destination Sort** | Verifies files are sorted into type-based subfolders after copy |
+| **Destination Sort** | Verifies files are sorted into type-based subfolders after copy, using the tested mode's categories |
+| **Artifacts & Metadata** | Writes the metadata CSV and contact sheet and checks them. With the **Real Media** mix it checks the values: MXF resolution, timecode and the Canon sidecar's serial and lens; sound read as audio, extensionless included; movies with resolution and codec and no 0-bit audio; no encoder name as firmware |
+| **Awkward File Names** | Copies names with `*`, `\`, emoji, decomposed and composed accents, trailing and double spaces, `+`, `&`, `#`, `%` and a 200-character name, then checks the MHL, the deep compare and the P5 fields |
+| **Card Arrived With an MHL** | Writes a third-party MHL on the card, damages one file afterwards, and checks the copy reports every file matched but that one |
+| **Resume After Interruption** | Copies, then leaves each destination as an interrupted copy would (one file gone, one cut short), resumes, and checks finished files were reused and the two were copied again correctly |
+| **P5 Archive Dry Run** | Builds the P5 fields and request without a server and checks the xxHash64 and kind fields, names P5 would reject, and the request size against P5's 1 MB limit |
 
-Each scenario focuses on one feature but runs the full copy pipeline. MHL generation, receipts, and verification all happen as they would in a real ingest.
+Each scenario focuses on one feature but runs the full copy pipeline. MHL generation, receipts, and verification all happen as they would in a real ingest. *Since 3.0.8 build 86* every run also reads each destination's MHL back and re-hashes the files against it, and deep-compares every verified file; both are skipped, and say so, at Quick verification, which keeps no per-file hashes.
+
+*Fixed in 3.0.8 build 86:* in Card mode, where destination sort is on by default, every scenario failed, each file reported both missing and unexpected: the sort ran after every scenario and the checker expected the unsorted layout. The sort now runs only in **Destination Sort**, with the tested mode's categories, and the checker expects files where it put them. The same scenario found two app bugs, fixed in that build: a flatten sort renamed a file already in its category folder to `_2` (a card's `AUDIO` folder is the `Audio` category folder on a normal Mac volume), and Deep Compare reported a card's own copied MHL as missing.
 
 The **Folder/File Exclusions** scenario adds temporary sample exclusions for the run only:
 
@@ -2700,17 +2794,18 @@ These sample exclusions do not change saved Card or Folder settings.
 | Option | Choices | What it controls |
 |--------|---------|------------------|
 | **File count** | 5 / 20 / 50 | Number of synthetic files generated |
-| **Mix profile** | Camera Card / Mixed Media / Document Folder | Directory structure and file types |
-| **Size profile** | Tiny (1–10 KB) / Realistic (200 MB – 4 GB) / Large (1–20 GB) | Byte size of each generated file |
+| **Mix profile** | Camera Card / Mixed Media / Document Folder / Real Media | Directory structure and file types |
+| **Size profile** | Tiny (1–10 KB) / Small (1–20 MB) / Realistic (200 MB – 4 GB) / Large (1–20 GB) | Byte size of each generated file (ignored by Real Media) |
 | **Random seed** | Any integer | Seed for reproducible file content — same seed always produces the same files |
 
-Use **Tiny** size for quick validation runs. **Realistic** and **Large** sizes test with production-scale files but take proportionally longer.
+Use **Tiny** size for quick validation runs, and **Small** to cross the copy engine's chunk size. **Realistic** and **Large** sizes test with production-scale files but take proportionally longer, and need the space: 20 Realistic files are about 40 GB on the source and on each destination. Files are written in 8 MB chunks; up to 3.0.8 build 85 each file was built in memory first, so a Large file needed up to 20 GB of RAM.
 
 ### Mix profiles
 
 - **Camera Card** — generates a `DCIM/` directory structure with `IMG_`, `DJI_`, `MVI_`, `DSC_`, and `CLIP_` prefixed files in `.JPG`, `.CR3`, `.MP4`, `.MOV`, `.ARW`, and `.MXF` formats. Mirrors the layout of a real camera card.
 - **Mixed Media** — generates files across `images/`, `video/`, `audio/`, `docs/`, and `sidecar/` directories with a variety of photo, video, audio, document, and sidecar formats.
 - **Document Folder** — generates nested directories (`reports/`, `invoices/`, `contracts/`, `notes/`, `archive/2025/`) with `.pdf`, `.xlsx`, `.docx`, `.txt`, and `.csv` files.
+- **Real Media** — real, decodable files made with ffmpeg (it needs the pair at `/usr/local/bin`): a Canon-style MXF with its sidecar XML, a Sony-style MP4, a ProRes MOV, an MKV, a WAV, a sound file with no extension, a still and a placeholder R3D, nine files per set. The other mixes are placeholder bytes with media extensions, which copy like media but carry no metadata and cannot be previewed.
 
 ### Running a test
 
@@ -2745,7 +2840,7 @@ Results appear as colour-coded capsule labels:
 | **MHL** | MHL manifest file generated | MHL missing or write failure |
 | **Sorted** | Files moved to correct type-based subfolders | Sort mismatch |
 
-Below the pills, a per-destination analysis card shows expected vs actual file counts, plus any missing, unexpected, or failed files.
+Below the pills, a **Checks** list shows each named check: MHL re-verified and deep compare per destination, and each scenario's own (metadata values, contact sheet, card manifest, resume, P5). Green passed, red failed, grey skipped with the reason, **orange a known issue**: a problem already in the backlog (P5 rejecting a name with `*` or `\` until path encoding is built). Orange is shown but not counted as a failure, so a new problem still stands out. Then a per-destination analysis card shows expected vs actual file counts, plus any missing, unexpected, or failed files.
 
 ### JSON reports
 
@@ -2760,4 +2855,6 @@ Every test run saves a JSON report to `~/Library/Application Support/CopyTrust/T
 5. Run **Exclusion Pattern** if you added or modified saved exclusion patterns.
 6. Run **Folder/File Exclusions** when you want a controlled proof that file-name and folder-name exclusions are working.
 7. Run **Destination Sort** if you changed sort categories or folder mode.
-8. When all pills are green, your settings are validated for real use.
+8. Run **Artifacts & Metadata** with **Real Media** after updating ffmpeg or ExifTool, or when metadata looks wrong.
+9. Run **Card Arrived With an MHL**, **Resume After Interruption** and **P5 Archive Dry Run** at Inline or Full verification before relying on those features.
+10. When all pills are green and no check is red, your settings are validated for real use.
