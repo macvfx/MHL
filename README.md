@@ -15,9 +15,6 @@ Earlier releases are hidden; their notes are in the release notes below.
 used on work that matters. It opens a project handed over from CopyTrust's *Create project folders…*
 (**Template…**). See [its section below](#project-folder-creator-beta).
 
-CopyTrust, Drop Verify and Folder Copy Compare are built from one project and share one version.
-MHL Verify 2.6.0.
-
 What each app does is below. What changed in each version is in
 [RELEASE_NOTES.md](RELEASE_NOTES.md).
 
