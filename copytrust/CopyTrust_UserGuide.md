@@ -1,7 +1,7 @@
 # CopyTrust User Guide
 
 Date: 2026-10-28
-Release status: **3.0.8 build 87**, the current beta. CopyTrust, Drop Verify and Folder Copy Compare are released together and
+Release status: **3.0.9 build 88**, the current beta. CopyTrust, Drop Verify and Folder Copy Compare are released together and
 carry the same version and build. What changed in each release is in the release notes and the CHANGELOG, and inside the app under Help ▸ What's New in CopyTrust.
 
 **Shooting away from the facility?** `CopyTrust_OffSite_Workflow.md` is the running order for a card
@@ -1069,7 +1069,7 @@ they are visible and searchable in the P5 web GUI:
 | `CT_ASSET` | CT Asset | Stable CopyTrust result identifier |
 | `CT_XXH64` | CT xxHash64 | Original verified/MHL xxHash64 |
 | `CT_FRAME` | Frame Size | Video frame or still-image dimensions |
-| `CT_KIND` | Media Kind | image, video, media, or file — `proxy` on proxy media, `evidence` on receipts |
+| `CT_KIND` | Media Kind | video, image, audio, or file; `media` for a single ARRIRAW or CinemaDNG frame, or a format nothing could read — `proxy` on proxy media, `evidence` on receipts |
 | `CT_CODEC` | Codec | Reported video codec |
 | `CT_FPS` | Frame Rate | Reported frame rate |
 | `CT_TC` | Start TC | Reported starting timecode |

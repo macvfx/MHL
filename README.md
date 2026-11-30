@@ -3,11 +3,11 @@
 Five macOS apps and a CLI tool for media integrity and project preparation — create, copy,
 verify, and prove it.
 
-**Download:** [the latest release](https://github.com/macvfx/MHL/releases/latest) carries three apps at one build, 3.0.8 build 87: CopyTrust, Drop Verify and Folder Copy Compare. Each is its own `.dmg` with its own `.sha256.txt`, and one more `.dmg` holds all three. Project Folder Creator 0.7.0 and mhl-tool 2.9.8 are separate releases on the [releases page](https://github.com/macvfx/MHL/releases).
+**Download:** [the latest release](https://github.com/macvfx/MHL/releases/latest) carries three apps at one build, 3.0.9 build 88: CopyTrust, Drop Verify and Folder Copy Compare. Each is its own `.dmg` with its own `.sha256.txt`, and one more `.dmg` holds all three. Project Folder Creator 0.7.0 and mhl-tool 2.9.8 are separate releases on the [releases page](https://github.com/macvfx/MHL/releases).
 Earlier releases are hidden; their notes are in the release notes below.
-**Beta:** **3.0.8 Build 87 — CopyTrust, Drop Verify and Folder Copy Compare, released together.** New in 3.0.8: MXF and other formats macOS cannot decode get their camera, lens, serial, resolution and timecode with ExifTool off; sound files get a metadata row; CopyTrust has a Tools menu with the after-copy checks, MHL Verify, Drop Verify and Folder Copy Compare hand-offs, Inspect Media File and a comparison of every ffmpeg on the Mac (P5's cannot read PNG); destination sort no longer renames files already in place; Drop Verify checks a folder opened from another app. Release notes: [RELEASE-NOTES-3.0.8-b87.md](RELEASE-NOTES-3.0.8-b87.md).
+**Beta:** **3.0.9 Build 88 — CopyTrust, Drop Verify and Folder Copy Compare, released together.** New in 3.0.9: a P5 archive made by CopyTrust marks MXF, RED, BRAW and other formats macOS cannot decode as video (Media Kind), where it said media; Drop Verify and Folder Copy Compare have no change of their own. Release notes: [RELEASE-NOTES-3.0.9-b88.md](RELEASE-NOTES-3.0.9-b88.md).
 
-> **3.0.8 is a beta.** Test it on media you can afford to lose, and keep a separate, verified
+> **3.0.9 is a beta.** Test it on media you can afford to lose, and keep a separate, verified
 > backup made by something else — Archiware P5 or equivalent. This is free software from GitHub
 > and it comes with no guarantees.
 
