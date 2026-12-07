@@ -1,7 +1,7 @@
 # CopyTrust User Guide
 
 Date: 2026-10-28
-Release status: **3.0.9 build 88**, the current beta. CopyTrust, Drop Verify and Folder Copy Compare are released together and
+Release status: **3.0.10 build 95**, the current beta. CopyTrust, Drop Verify and Folder Copy Compare are released together and
 carry the same version and build. What changed in each release is in the release notes and the CHANGELOG, and inside the app under Help ▸ What's New in CopyTrust.
 
 **Shooting away from the facility?** `CopyTrust_OffSite_Workflow.md` is the running order for a card
@@ -1038,8 +1038,19 @@ topology charts.
 ### Configure P5
 
 1. Open **Settings → P5 Archive**.
-2. Enter the P5 host or IP address, REST port, API version (normally `v1`), and
-   username.
+2. Enter the P5 host or IP address, choose the **Protocol** (HTTP or HTTPS), then the
+   REST port, API version (normally `v1`), and username. P5 answers REST on port 8000
+   over HTTP and on 8443 over HTTPS; switching the protocol moves the port between the
+   two when it is still on the other one's default, and copies a saved password to the
+   new port.
+   - **HTTPS:** click **Check Certificate…**. It shows the certificate's SHA-256
+     fingerprint, its subject, and whether macOS already trusts it. P5 ships a
+     self-signed certificate that macOS does not trust; compare the fingerprint with
+     the one on the server and click **Trust This Certificate** to pin it. A server that
+     later presents a different certificate is refused with a certificate error until
+     it is checked again. A certificate macOS trusts needs no pin.
+   - A preset carries the protocol but never the pinned certificate: check it once on
+     each Mac.
 3. Enter the password and click **Save Password**. It is stored in the macOS
    Keychain, not UserDefaults or an archive request file.
 4. Click **Test Connection & Load**.
@@ -1053,6 +1064,68 @@ topology charts.
 
 CopyTrust labels and refuses any plan whose P5 details say it deletes source
 files. Use a non-deleting archive plan for camera originals.
+
+The **metadata keys** button reads **Check Metadata Keys** while the CopyTrust keys
+are present (or not yet checked), and **Install Missing Metadata Keys…** only after a
+check found some missing; the label beside it says which.
+
+### File names and very large cards
+
+- **Names with `\` or ending in `*`.** P5's archive call reads `\` as an escape and drops a
+  trailing `*`, and then refuses the whole archive. CopyTrust encodes those two characters in the
+  path it sends, so P5 archives the file under its real name; the metadata and receipts keep the
+  real name too (3.0.10 build 93).
+- **Names with emoji.** P5's REST archive leaves such a file out without an error. CopyTrust does
+  not handle this yet; Settings ▸ Test ▸ P5 Archive Dry Run flags these names.
+- **Very large cards.** P5 refuses an archive request over 1 MB, which is about 2,000 files with
+  their CopyTrust metadata. A bigger delivery goes as several archive jobs, sent one after another,
+  each named "…, part 2 of 3: 900 files". The request and the completion receipt list every job and
+  which files it holds, and the card counts as archived only when every job has. If P5 refuses one
+  part, the parts after it are not sent, the jobs already accepted keep running, and the message
+  names them; **Try P5 Again** then sends the whole delivery again.
+
+### Previews (thumbnails for P5)
+
+Settings → P5 Archive → **Previews** sets the thumbnail CopyTrust attaches to each
+archived entry as its P5 preview (3.0.10 build 92).
+
+- **Attach a preview to each archived file**: off by default while this is in testing.
+  When on, CopyTrust makes and attaches the previews after P5 reports the archive job
+  finished (P5 refuses a preview on an entry it has not indexed yet). The P5 row says
+  "Adding previews: 3 of 10…" while it works and ends with, for example, "previews 9 of
+  10". Camera files that are pictures or movies, and proxies, get one; the MHL, manifest,
+  receipts and sound files do not. A preview that cannot be made or attached never fails
+  the archive: the completion receipt lists every file without one and why, and **Retry
+  Previews** on the P5 row makes and attaches only those, without archiving anything
+  again. An entry that already has a preview is never replaced.
+
+- **Thumbnail size**: 320, 640 (default) or 1280 px on the long side, as a JPEG.
+  1280 is sharper in P5's single-entry view and about four times the storage.
+- **Thumbnail source**: *Original, then proxy* (default) takes the frame from the
+  camera file and uses its CopyTrust proxy when the camera file cannot be decoded or
+  shows only black; *Proxy first* uses the proxy whenever there is one (faster for RAW
+  cards); *Original only* never uses the proxy.
+- **Formats** are the contact sheet's, with no separate list: stills and movies macOS
+  can open (JPEG, PNG, TIFF, HEIC, camera RAW stills, ProRes, H.264, HEVC and the like),
+  and camera formats macOS cannot open only when Settings → External Codecs is on and
+  lists the extension: ffmpeg's list is MXF, M2V, M2T, M2TS, VOB and DJI LRF by default
+  (MKV and others can be added), and REDline's is R3D. BRAW and ARRIRAW have no decoder here, so their previews come from the
+  CopyTrust proxy when there is one. Sound files get none.
+- A movie's thumbnail is its middle frame, or a quarter or three quarters in when the
+  middle is black.
+- **Proxies get their own thumbnail**: on by default.
+- **Staging folder**: P5 *moves* each thumbnail into its own storage, taking it from a
+  path on the P5 server. Unless you choose a staging folder, CopyTrust writes
+  thumbnails to a hidden `.CopyTrust-P5-staging` folder beside each archived folder,
+  never inside it, and removes it afterwards (**Use Default** goes back to this); this works whenever the P5 server sees the
+  archive destination at the same path, as it does when it archives from there. Set a
+  folder only when it does not (a P5 server on another machine that mounts the
+  destination elsewhere): pick an empty folder the server can read and give its path on
+  the server in **Same folder as P5 sees it**.
+- **Make Test Preview…** makes one thumbnail from a file you pick, with these choices,
+  and shows it in the Finder, with its size and where the frame came from.
+
+A preset carries the size and source choices but not the staging folders.
 
 ### What is submitted
 
@@ -1070,7 +1143,7 @@ they are visible and searchable in the P5 web GUI:
 | `CT_XXH64` | CT xxHash64 | Original verified/MHL xxHash64 |
 | `CT_FRAME` | Frame Size | Video frame or still-image dimensions |
 | `CT_KIND` | Media Kind | video, image, audio, or file; `media` for a single ARRIRAW or CinemaDNG frame, or a format nothing could read — `proxy` on proxy media, `evidence` on receipts |
-| `CT_CODEC` | Codec | Reported video codec |
+| `CT_CODEC` | Codec | Video codec, one spelling whichever tool read it (3.0.10 build 95): `H.264`, `H.265`, ProRes with its flavour (`ProRes 422 HQ`, `ProRes 4444 XQ`), `DNxHR HQX`, `MPEG-2`, `REDCODE`, `Blackmagic RAW`, `ARRIRAW`; XAVC is `H.264`; an unknown codec keeps its raw code. A sound file keeps the codec as read (`AAC`, `LPCM`) |
 | `CT_FPS` | Frame Rate | Reported frame rate |
 | `CT_TC` | Start TC | Reported starting timecode |
 | `CT_REEL` | Reel | Reported reel or clip basename |
@@ -1078,6 +1151,18 @@ they are visible and searchable in the P5 web GUI:
 | `CT_CAMERA` | Camera | Reported camera make/model |
 | `CT_DATE` | Capture Date | Reported capture date |
 | `CT_STATE` | CT State | `verified` or `needs_hash_verification` |
+
+**Optional keys** (3.0.10 build 94). Sent only when the index has them; an index without them
+still archives, and the completion receipt names the ones left out. **Install Missing Metadata
+Keys…** adds them, and Settings shows "Ready … · optional keys not installed: …" until it does.
+
+| P5 key | GUI label | Value |
+| --- | --- | --- |
+| `CT_DUR` | Duration | A movie's or sound's length, `HH:MM:SS.mmm` (e.g. `00:01:23.457`) |
+| `CT_AUDIO` | Audio | What is known of channels, sample rate and bit depth, e.g. `2 ch, 48 kHz, 24-bit` |
+| `CT_TOOL` | CT Tool | The CopyTrust that archived it, e.g. `CopyTrust 3.0.10 (94)`; on every entry, receipts included |
+| `CT_SOURCE` | Original | On a proxy: its original's path within the delivered folder |
+| `CT_THUMBSRC` | Preview Source | Where the entry's P5 preview came from: `original` or `proxy`; written after the preview is attached |
 
 Detailed EXIF, contact sheets, MHL, provenance, proxy evidence, and normal
 CopyTrust receipts stay as files beside the originals and are included as
@@ -1092,6 +1177,12 @@ proxies-only delivery on another volume is not swept in. Proxies carry no
 `CT_XXH64`: the copy was hashed, and a proxy is made afterwards from the copy.
 That does not put the request into `needs_hash_verification`, which reflects the
 originals only.
+
+**A proxy carries its original's searchable fields** (3.0.10 build 94): reel, start timecode,
+frame rate, camera, capture date and duration, plus `CT_SOURCE` naming the original, so a P5
+search for a reel or camera finds the proxy too. Its frame size and codec are its own, read from
+the proxy (3.0.10 build 95), never copied from the original, which would describe a different file. The pairing comes from the proxy receipt,
+never from file names; a proxy with no receipt pairing keeps only the proxy keys.
 
 Before this, the proxy *receipts* were archived and the proxies were not, so the
 request carried a document naming every proxy by path and none of the files.
@@ -2766,7 +2857,7 @@ Twelve test scenarios are available, each targeting a specific aspect of the cop
 | **Awkward File Names** | Copies names with `*`, `\`, emoji, decomposed and composed accents, trailing and double spaces, `+`, `&`, `#`, `%` and a 200-character name, then checks the MHL, the deep compare and the P5 fields |
 | **Card Arrived With an MHL** | Writes a third-party MHL on the card, damages one file afterwards, and checks the copy reports every file matched but that one |
 | **Resume After Interruption** | Copies, then leaves each destination as an interrupted copy would (one file gone, one cut short), resumes, and checks finished files were reused and the two were copied again correctly |
-| **P5 Archive Dry Run** | Builds the P5 fields and request without a server and checks the xxHash64 and kind fields, names P5 would reject, and the request size against P5's 1 MB limit |
+| **P5 Archive Dry Run** | Builds the P5 fields and request without a server and checks the xxHash64 and kind fields, which names were encoded for P5, names P5 would leave out (emoji), and the request size and how many P5 jobs it would take |
 
 Each scenario focuses on one feature but runs the full copy pipeline. MHL generation, receipts, and verification all happen as they would in a real ingest. *Since 3.0.8 build 86* every run also reads each destination's MHL back and re-hashes the files against it, and deep-compares every verified file; both are skipped, and say so, at Quick verification, which keeps no per-file hashes.
 
@@ -2840,7 +2931,7 @@ Results appear as colour-coded capsule labels:
 | **MHL** | MHL manifest file generated | MHL missing or write failure |
 | **Sorted** | Files moved to correct type-based subfolders | Sort mismatch |
 
-Below the pills, a **Checks** list shows each named check: MHL re-verified and deep compare per destination, and each scenario's own (metadata values, contact sheet, card manifest, resume, P5). Green passed, red failed, grey skipped with the reason, **orange a known issue**: a problem already in the backlog (P5 rejecting a name with `*` or `\` until path encoding is built). Orange is shown but not counted as a failure, so a new problem still stands out. Then a per-destination analysis card shows expected vs actual file counts, plus any missing, unexpected, or failed files.
+Below the pills, a **Checks** list shows each named check: MHL re-verified and deep compare per destination, and each scenario's own (metadata values, contact sheet, card manifest, resume, P5). Green passed, red failed, grey skipped with the reason, **orange a known issue**: a problem already in the backlog (P5's REST archive leaving out a name with emoji). Orange is shown but not counted as a failure, so a new problem still stands out. Then a per-destination analysis card shows expected vs actual file counts, plus any missing, unexpected, or failed files.
 
 ### JSON reports
 

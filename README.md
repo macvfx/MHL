@@ -11,6 +11,8 @@ Earlier releases are hidden; their notes are in the release notes below.
 > backup made by something else — Archiware P5 or equivalent. This is free software from GitHub
 > and it comes with no guarantees.
 
+**Pre-release:** CopyTrust, Drop Verify and Folder Copy Compare **3.0.10 Build 95**, on the [releases page](https://github.com/macvfx/MHL/releases) — install it from there; an app's update check offers only the latest release above. New: P5 over HTTPS with a pinned certificate; a preview attached to each archived file in P5; file names with `\` or a trailing `*` and very large cards archive correctly; more metadata in P5 (duration, audio, the CopyTrust version, a proxy's original and its own frame size and codec); one spelling per codec. Release notes: [RELEASE-NOTES-3.0.10-b95.md](RELEASE-NOTES-3.0.10-b95.md).
+
 **Pre-release:** Project Folder Creator **0.7.0 Build 25** — a beta, on its own pre-release, and not to be
 used on work that matters. It opens a project handed over from CopyTrust's *Create project folders…*
 (**Template…**). See [its section below](#project-folder-creator-beta).
