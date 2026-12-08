@@ -1,7 +1,7 @@
 # CopyTrust Quick Start
 
 Date: 2026-10-28
-Current testing release: `3.0.9 (Build 88 BETA)` — see [Release Notes](../RELEASE_NOTES.md)
+Current testing release: `3.0.11 (Build 100 BETA)`, a pre-release; 3.0.9 Build 88 is the latest full release — see [Release Notes](../RELEASE_NOTES.md)
 
 With two or more destinations, one **Copy** switch chooses `Simultaneously` or
 `In series`, and one button — always labelled **Start** — runs it. That is the
@@ -38,8 +38,9 @@ Use this for `A -> B` and `A -> C`.
 6. Watch the run in the progress panel on the queue row — percentage, speed, time remaining,
    a bar per destination, and files as they are copied and verified.
 7. Use `Review & Verify` during the run if you want to inspect results without ending the session.
-8. When all work is done, click `Review Summary…`, then `End Session`. The window stays on the
-   run until then, so artifacts still building stay in view.
+8. When all work is done, click `End Session`. The summary opens at once and waits for any
+   artifacts still building, then shows the result as **Session Ended** until you press `Done`.
+   The window stays on the run until then, so artifacts still building stay in view.
 
 Expected result:
 - the source copies directly to each loaded destination
@@ -118,24 +119,27 @@ Expected result:
 
 ## End Of Run
 
-When the queue is complete, `Review Summary…` opens the session summary sheet.
+When the queue is complete, `End Session` ends the session and opens the summary. While
+contact sheets, proxies or P5 are still running it shows **Ending session…** with `End Now`
+to stop waiting; then it becomes **Session Ended** with the result and stays on screen until
+you press `Done`. The receipts are written when the session ends, not on `Done`.
 
-Current summary actions:
+`Review Summary…` opens the same summary while keeping the session open. Its actions:
 - `Copy Receipt`
 - `Reveal Summary`
 - `Manifest`
 - `Log`
-- `End Session`
-- `End` / `Wait` when background artifacts are still running
+- `Close` — put the summary away and keep the session
+- `End Session`, or `End Now` / `Wait, then End` when background artifacts are still running
 
-After `End Session`, use the main UI for:
+After `Done`, use the main UI for:
 - `Review Last Summary…`
 - `Reveal Receipts`
 - `Reveal Log`
 - `Reveal Manifest`
 - `Reset Session`
 
-The main workspace is cleared at session end, so use those review buttons instead of expecting the previous sources or destinations to remain loaded.
+The main workspace is cleared at session end, so use those review buttons instead of expecting the previous sources or destinations to remain loaded. A summary reopened with `Review Last Summary…` is read-only, with `Done` only.
 
 When the copied root is an `.fcpbundle` or another macOS package, CopyTrust
 places the `Receipts` folder and proxy folders beside the package. Ordinary

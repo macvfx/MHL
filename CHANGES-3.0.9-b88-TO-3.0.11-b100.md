@@ -1,14 +1,16 @@
-# What changed from 3.0.9 Build 88 to 3.0.10 Build 95 — CopyTrust, Drop Verify and Folder Copy Compare
+# What changed from 3.0.9 Build 88 to 3.0.11 Build 100 — CopyTrust, Drop Verify and Folder Copy Compare
 
-2026-12-07 · **Status: pre-release, in testing.** 3.0.9 Build 88 stays the latest release, the one each app's update check
-offers, until 3.0.10 Build 95 has been tested. If testing finds nothing more to fix, Build 95 becomes the latest release; if it
-does, a later 3.0.10 build replaces it and this page is updated.
+2026-12-08 · **Status: pre-release, in testing.** 3.0.9 Build 88 stays the latest release, the one each app's update check
+offers, until 3.0.11 Build 100 has been tested. If testing finds nothing more to fix, Build 100 becomes the latest release; if it
+does, a later build replaces it and this page is updated.
 
-Builds 89 to 94 were never published, so everything they changed reaches you in Build 95. Nearly all of it is CopyTrust. Drop Verify
-and Folder Copy Compare change only through the ffprobe reader they share, which now names the ProRes flavour; they move to
-3.0.10 Build 95 so all three apps keep one version.
+3.0.10 Build 95 was published as a pre-release on 2026-12-07; 3.0.11 Build 100 replaces it. Builds 89 to 94 and 96 to 99 were
+never published, so everything they changed reaches you in Build 100. Nearly all of it is CopyTrust. Drop Verify and Folder Copy
+Compare change only through the ffprobe reader they share, which now names the ProRes flavour; they move with CopyTrust so all
+three apps keep one version. The version is 3.0.11, not a later 3.0.10 build, because Munki offers an update only on a new version.
 
-Release notes: `RELEASE-NOTES-3.0.10-b95.md`. Download: the 3.0.10+95 pre-release on the releases page.
+Release notes: `RELEASE-NOTES-3.0.11-b100.md` (builds 96 to 100) and `RELEASE-NOTES-3.0.10-b95.md` (builds 89 to 95). Download:
+the 3.0.11+100 pre-release on the releases page.
 
 ## New features
 
@@ -50,6 +52,16 @@ Release notes: `RELEASE-NOTES-3.0.10-b95.md`. Download: the 3.0.10+95 pre-releas
 - A delivery too big for one P5 request (over 1 MB, about 2,000 files) goes as several archive jobs, one after another. It counts as
   archived only when every part is, and the receipts list each job and the files it holds.
 
+### End Session ends on a summary you dismiss (Builds 98 to 100)
+
+- Every **End Session** opens the summary at once, **Ending session — waiting for artifacts to finish**, with **End Now** to stop
+  waiting. It then becomes **Session Ended** with the result and one button, **Done**, and stays until Done is pressed. The
+  receipts are written at the close, not on Done.
+- The summary of a session still running gains **Close**, which puts it away and keeps the session.
+- With P5 archive on, the check before the copy shows a **P5 previews** badge: off, or the size and source.
+- The session log records the proxy summary, the session summary (opened, the result shown, the button that closed it), the
+  keep-awake hold and "P5 previews off".
+
 ## Fixes
 
 - **Build 89:** saving the P5 password deleted it before writing the new one, so for an instant there was none, and a job reading
@@ -67,6 +79,20 @@ Release notes: `RELEASE-NOTES-3.0.10-b95.md`. Download: the 3.0.10+95 pre-releas
 - **Build 95:** one codec reached P5's Codec field spelled several ways (`ProRes`, `Apple ProRes 422 HQ`, a raw code, `XAVC`), so a
   search for one missed the others. ffprobe now also reads the ProRes flavour and DNx profile, in the contact sheet and CSV too.
 
+- **Build 96:** macOS paused CopyTrust after the copy, while contact sheets, proxies, delivery and P5 still had to run: the
+  keep-awake hold covered only the copy, so with the display off the steps after a proxy waited until the Mac woke. The hold now
+  lasts until the last background artifact step ends.
+- **Build 96:** the stall watchdog took a paused app for a stalled one and could cancel work that finished in the same second. A
+  watchdog that wakes after a long gap now starts its count again.
+- **Build 96:** a cancelled artifact step threw away what it had already made, so validated proxies were shown as failed.
+- **Build 96:** the summary after End Session said "Proxies: none made — no destination was set to create proxies" when proxies
+  had been made. The proxy lines are now taken as they stood at the close.
+- **Build 97:** End Session pressed twice closed the session twice. A second press while a close runs is ignored.
+- **Build 98:** a summary reopened with Review Last Summary still had End Session, which ended the new, empty session and replaced
+  the good summary. A reopened summary is read-only, with Done only. A session with no cards ends with no summary.
+- **Build 100:** the Previews options (size, source, proxies, staging folder) looked active with *Attach a preview to each archived
+  file* off, so a set size read as previews that would be made. They are dimmed until Attach is on.
+
 ## Known issues
 
 - **Emoji in file names:** P5's REST archive leaves such a file out without an error. The dry run flags them; CopyTrust does not
@@ -74,10 +100,12 @@ Release notes: `RELEASE-NOTES-3.0.10-b95.md`. Download: the 3.0.10+95 pre-releas
 - **Try P5 Again after a partial refusal** sends the whole delivery again, so files in the parts P5 already accepted are archived
   twice (P5 keeps both).
 
-## Testing before Build 95 becomes the latest release
+## Testing before Build 100 becomes the latest release
 
 Checked so far: the full automated test suite passes, and HTTPS, previews, the optional keys, awkward names and requests in parts
-were each archived to a test P5 server. Those live checks used a test still image, not camera media.
+were each archived to a test P5 server. Those live checks used a test still image, not camera media. The keep-awake hold (build
+96), the single close (97) and the End Session summary (98, 99) were each checked in a live session with proxies and the display
+off; build 100's dimmed options and badge were not yet.
 
 Still to test:
 
@@ -91,6 +119,11 @@ Still to test:
 3. Archive a folder holding a file named with `\` and one ending in `*`: the archive succeeds and P5 shows both names.
 4. On screen: the Previews section, the Retry Previews link on the P5 row, the staging folder wording and the metadata keys status
    line.
-5. Drop Verify and Folder Copy Compare: a normal verify and compare, as with 3.0.9.
+5. With Attach off, the Previews options are dimmed and the pre-start check says **P5 previews: off**; turn Attach on and the
+   badge names the size and source.
+6. Start a copy with proxies, let the display sleep, and come back after they should be done: they are made, the summary says so,
+   and nothing is marked stalled. Press End Session while a proxy is encoding: the summary waits, becomes Session Ended and stays
+   until Done; Review Last Summary then has Done only.
+7. Drop Verify and Folder Copy Compare: a normal verify and compare, as with 3.0.9.
 
 This is a beta. Test it on media you can afford to lose, and keep a separate, verified backup made by something else.
