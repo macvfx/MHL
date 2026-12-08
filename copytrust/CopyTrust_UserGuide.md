@@ -1,7 +1,7 @@
 # CopyTrust User Guide
 
 Date: 2026-10-28
-Release status: **3.0.10 build 95**, the current beta. CopyTrust, Drop Verify and Folder Copy Compare are released together and
+Release status: **3.0.11 build 100**, the current beta. CopyTrust, Drop Verify and Folder Copy Compare are released together and
 carry the same version and build. What changed in each release is in the release notes and the CHANGELOG, and inside the app under Help ▸ What's New in CopyTrust.
 
 **Shooting away from the facility?** `CopyTrust_OffSite_Workflow.md` is the running order for a card
@@ -479,7 +479,7 @@ All other controls (Reset Session, Card/Folder picker, Preflight badge, Auto tog
 ```
 
 - **Review Summary** (blue) — opens the full session summary; `End Session` is also accessible from inside
-- **End Session** — closes directly without opening the summary; use when you are confident the run is good
+- **End Session** — ends the session and shows the summary of what was done, which stays on screen until you press **Done** (3.0.11 build 98)
 
 All other controls (Reset Session, Card/Folder picker, Preflight badge, Queue, naming preview, Start) are hidden. Reset and Start are available after ending the session. Review Summary, Reveal Receipts, Reveal Log, and Reveal Manifest are accessible from the **File menu** at any time.
 
@@ -520,9 +520,9 @@ Two paths are available directly from the main window — no need to open the su
 | Button | When | What it does |
 |--------|------|-------------|
 | `Review Summary…` / `Review & Verify` | Always after a run | Opens the summary sheet for inspection. End Session is inside the sheet. |
-| `End Session` | Always after a run | Closes the session immediately and saves results without opening the summary sheet. |
+| `End Session` | Always after a run | Ends the session and opens the summary, which stays on screen until `Done`. |
 
-Use `End Session` in the main window when you are confident the run is good and just want to move on. Use `Review Summary…` when you want to check file counts, MHL entries, or receipt text before closing.
+Use `End Session` when the run is finished. Use `Review Summary…` when you want to check file counts, MHL entries, or receipt text and keep the session open (`Close`).
 
 `End Session` is available after both:
 - a **completed** run — all sources verified, queue finished
@@ -535,17 +535,20 @@ After a cancelled run the action bar simplifies to:
 Resume Queue only appears when queued batches remain.
 
 ### What End Session does
-- Closes the session and clears the live workspace
-- Saves the result so it remains available for later review
-- After ending, use `Review Last Summary…`, `Reveal Receipts`, `Reveal Log`, `Reveal Manifest`, or `Reset Session` from the main window
+- Opens the summary at once with **Ending session…** at the top. If contact sheets, proxies or P5 are still running, their rows keep moving and **End Now** stops waiting for them.
+- When the receipts are written, the summary becomes **Session Ended** with the final result — copy health, artifacts, proxies and any warnings — and only a **Done** button. It stays until you press Done (3.0.11 build 98). Before, End Session went straight back to an empty workspace and the result had to be found with Review Last Summary.
+- The receipts are written when the session ends, not when you press Done; the workspace is cleared behind the summary, so nothing is lost if Done is never pressed.
+- A session with no cards has nothing to report: it ends without a summary and the last summary is kept.
+- After Done, use `Review Last Summary…`, `Reveal Receipts`, `Reveal Log`, `Reveal Manifest`, or `Reset Session` from the main window. A reopened summary is read-only: it has Done and no End Session.
 
 ### Summary-sheet actions (if you open Review Summary first)
 - `Copy Receipt` — copies the full text receipt to the clipboard
 - `Reveal Summary`
 - `Manifest`
 - `Log`
-- `End Session`
-- `End` / `Wait` when background PDF/CSV artifact work is still running
+- `Close` — puts the summary away and keeps the session open
+- `End Session`, or `End Now` / `Wait, then End` while background artifacts are still running
+- `Done` — on a summary of a session that has ended
 
 The sheet no longer shows the receipt as a block of monospaced text (2.7.3). It repeated
 the structured sections above it — destinations, file counts, byte totals, per-source rows,
@@ -1089,7 +1092,7 @@ check found some missing; the label beside it says which.
 Settings → P5 Archive → **Previews** sets the thumbnail CopyTrust attaches to each
 archived entry as its P5 preview (3.0.10 build 92).
 
-- **Attach a preview to each archived file**: off by default while this is in testing.
+- **Attach a preview to each archived file**: off by default while this is in testing. While it is off, the size, source, proxy and staging settings below it are dimmed: they take effect only once it is on (3.0.11 build 100). Make Test Preview… stays usable, to try a size first. With P5 archive on, the pre-start check shows a **P5 previews** badge — `off`, or the size, source and whether proxies get their own — and the session log carries it as `p5Previews=` on the copy line; with Attach off the log also says `stage=previews state=off` after the archive job.
   When on, CopyTrust makes and attaches the previews after P5 reports the archive job
   finished (P5 refuses a preview on an entry it has not indexed yet). The P5 row says
   "Adding previews: 3 of 10…" while it works and ends with, for example, "previews 9 of
@@ -1682,7 +1685,9 @@ artifact still mid-flight becomes individually retryable, and the log records th
 it reached. Use the artifact's own **Retry** — Rebuild All is not needed to recover.
 
 **End Session always ends the session.** While background artifacts are running it becomes a
-menu: **End Now — skip remaining artifacts**, or **Wait for Artifacts, then End**. Waiting is
+menu: **End Now — skip remaining artifacts**, or **Wait for Artifacts, then End**. Either way the
+summary opens and shows the artifacts finishing, then the result, until **Done**; pressing End
+Session again while it is ending does nothing. Waiting is
 bounded by progress rather than by a clock — artifacts that keep reporting are allowed to
 finish however long they take, but once they have been silent for a minute the session closes
 without them and says so in the log.
