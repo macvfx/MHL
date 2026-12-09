@@ -1,6 +1,6 @@
 # Drop Verify
 
-Current app version: **v3.0.11 (Build 100 beta)**. Drop Verify is released together with CopyTrust and Folder Copy Compare, which carry the same build. Build 60 changes its exclusion defaults (below). Version history is in the release notes.
+Current app version: **v3.0.12 (Build 107 beta)**. Drop Verify is released together with CopyTrust and Folder Copy Compare, which carry the same build. Build 60 changes its exclusion defaults (below). Version history is in the release notes.
 
 `Drop Verify` is a lightweight macOS app target for one-folder trust reporting and directory summaries.
 

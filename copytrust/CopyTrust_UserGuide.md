@@ -1,7 +1,7 @@
 # CopyTrust User Guide
 
 Date: 2026-10-28
-Release status: **3.0.11 build 100**, the current beta. CopyTrust, Drop Verify and Folder Copy Compare are released together and
+Release status: **3.0.12 build 107**, the current beta. CopyTrust, Drop Verify and Folder Copy Compare are released together and
 carry the same version and build. What changed in each release is in the release notes and the CHANGELOG, and inside the app under Help ▸ What's New in CopyTrust.
 
 **Shooting away from the facility?** `CopyTrust_OffSite_Workflow.md` is the running order for a card
@@ -536,6 +536,8 @@ Resume Queue only appears when queued batches remain.
 
 ### What End Session does
 - Opens the summary at once with **Ending session…** at the top. If contact sheets, proxies or P5 are still running, their rows keep moving and **End Now** stops waiting for them.
+- When all that is left is watching a P5 job that the P5 server has already accepted, the summary says so: the job is on the server, and ending will not cancel it. **End Now — P5 Keeps Running** ends the session at once so a new copy session can start; the receipt records the job as submitted, and its result is in P5. **Wait for P5, then End** waits for the job to finish so the receipt has its result (3.0.12 build 104).
+- **Hide** puts the ending summary away while it waits. The session keeps ending, and the summary comes back with the result when it is done. Pressing **End Session** again brings it back sooner.
 - When the receipts are written, the summary becomes **Session Ended** with the final result — copy health, artifacts, proxies and any warnings — and only a **Done** button. It stays until you press Done (3.0.11 build 98). Before, End Session went straight back to an empty workspace and the result had to be found with Review Last Summary.
 - The receipts are written when the session ends, not when you press Done; the workspace is cleared behind the summary, so nothing is lost if Done is never pressed.
 - A session with no cards has nothing to report: it ends without a summary and the last summary is kept.
@@ -1994,12 +1996,14 @@ An optional post-copy re-verify pass can be enabled in Settings. When on, the tr
 
 ### UI labelling
 
-When inline verification is active, all progress surfaces read **"Copying & Verifying"** instead of just "Copying":
-- The progress sheet badge shows "copying & verifying" with the overall percentage
-- The status message bar reads "Copying & Verifying to N destinations…"
-- The source row in the main window shows "Copying & Verifying"
-- The menu bar popover phase reads "Copying & Verifying"
-- Session log lines record `phase=copying+verifying`
+Since 3.0.12 build 107 the screen shows the two steps as two bars rather than one label:
+**Copied** (blue) and **Verified** (orange). With inline verification the orange bar trails the
+blue one by about a file. "Copying & Verifying" is the setting's name and no longer appears as a
+status:
+- The live panel's headline reads **Copying**, then **Verifying copies** once every copy is written
+- The card row and the queue list read `Copied 82% · Verified 75%`
+- The menu bar shows the same two bars and figures
+- Session log lines still record `phase=copying+verifying` and `copying & verifying NN%`
 
 When using Full (batch) verification, labels remain unchanged: "Copying" during the copy phase, then "Verifying" during the separate verify phase.
 
@@ -2092,8 +2096,10 @@ append more rows/events to the same journal. Progress and final maps then update
 outcome.
 
 **Tools ▸ Receipts and Logs** provides **Export Logs…** for an exact session-log copy and **Export Sanitized Logs…** for a new copy
-with paths, quoted values and identity-bearing fields removed. Sanitized logs preserve timestamps, stages, states,
-counts and chronology. Always review a sanitized export before sharing it; the originals remain untouched.
+with paths, quoted values and identity-bearing fields removed: paths whole, including names with spaces, the
+project number, generated report names, clip names in preview lines and the header's host and source lines. The card, destination and volume names of the session, and this Mac's names, are removed wherever they appear. Card logs,
+which are named after their delivered folder, are exported as `card_log_<time>.log`. Sanitized logs preserve timestamps,
+stages, states, counts and chronology. Always review a sanitized export before sharing it; the originals remain untouched.
 
 ### Per-queue-item snapshots
 
@@ -2133,6 +2139,7 @@ The **Preset** menu sits next to the Card / Folder picker in the bottom action b
 | Destination Sets | The saved destination sets, kept in this menu rather than in the toolbar |
 | Stage This Preset's Destinations Again | Re-stages the destinations the loaded preset carries. Since 2.8 a volume that mounts after launch is picked up on its own, so this is for asking rather than for rescue |
 | Import a Preset… | Reads a `.json` exported from another Mac into your own presets, with a new identity, so two Macs cannot overwrite each other |
+| Check a Preset File… | Reads any preset `.json` without loading or importing it, and lists what it sets, every setting it leaves to CopyTrust (with the value CopyTrust then uses, and what a new preset would have), keys this version does not read, the naming convention's problems and warnings, and whether the file would load at all. **Save Report…** writes it as Markdown. Offered under a managed policy too, because it changes nothing. See *Checking a preset against this version* below |
 | Export "…"… | Writes the loaded preset out as a file |
 | Save Report… | The naming decisions in RTF, CSV or Markdown — or all three plus the preset `.json`, into one folder |
 | Save Current Settings as Preset… | Captures the current Card and Folder settings under a new name |
@@ -2203,6 +2210,27 @@ Everything that describes *how* a copy is made:
 | Operator name | It is stamped on receipts as who performed the copy. A shared preset must never put someone else's name on your receipts. |
 | Appearance mode | A personal preference, not a copy setting. |
 | Drop Verify settings | A separate part of the app. |
+| Minimum and preferred verified copies, P5 plan deletes source | Set on each Mac; not part of the preset format. |
+
+### Checking a preset against this version
+
+A preset saved before a setting existed does not mention it, and an absent setting is read the way it
+was before the setting existed, which is not always what a new preset gets. **Preset ▸ Check a Preset
+File…** reads any preset `.json` without loading or importing it and shows, in order: whether it
+would load, the naming convention's problems and warnings, every setting it leaves out (with what
+CopyTrust uses instead and what a new preset would have), keys this version does not read, and what it
+does set. **Save Report…** writes the same as Markdown, named with the preset and the date and time
+of the check, so checking the same preset again does not replace the last report.
+
+The first line answers whether it loads: **Yes**, **Yes, but the naming convention would not take
+effect** (see Problems), or **No** (see Would not load). Keys from an older CopyTrust that this version
+still reads are listed under **Older keys this preset uses**, each with what CopyTrust does with it. A
+storage shape that names a volume is the common one: CopyTrust keeps that volume exactly as written,
+and uses it only to know which volumes to wait for at launch when the preset names no destinations.
+
+It is meant for the administrator's own Mac. A managed workstation cannot edit a preset; check the
+file here, change it (Import, load, Edit, Export, or edit the JSON by hand), check the exported
+file again, and redeploy it.
 
 ### Shared presets
 
@@ -2663,6 +2691,28 @@ The counts are **file copies**, not files: every file is written once per destin
 totals beside them — count the same thing, and they match the activity log's
 `75/94 file copies` heartbeat.
 
+Once checking has begun, copied and verified are counted apart: `3 / 3 copied · 1 / 3 verified`.
+With inline verification each file is read back from each destination after it is written. For a
+large file that takes minutes, so when every copy is written and only checking is left, the headline
+turns orange and reads **Verifying copies · NN%**. The bar then shows the check, and the time left is
+the check's. The headline rounds down and does not show 100% until every copy is checked (3.0.12
+build 104; before, it rounded up and could sit at 100% for the whole check).
+
+Two bars show both steps at once (3.0.12 build 107): **Copied** in blue, how much of the card is
+written, and **Verified** in orange, how much is read back and checked. The big number is the
+Verified figure, so 100% means written and checked. With verification after the copy, the orange
+bar fills once the blue one is full; with verification off there is only the blue bar and the
+number is the Copied figure. In a multi-card run the bars are the current card's, and the line
+under the headline gives the run: `Card 2 of 4 · run 41% · 3m left in run`.
+
+Proxies are made after each card is copied, and several cards can be encoding at once. A purple
+**Making proxies** bar at the top of the window covers all of them: `3 of 9 files`, how many are
+encoding at once, the percent, the time left and the clip being encoded now. It is measured by
+file size, so one long clip and twenty short ones move it in proportion to the work. A card joins
+the total when its copy finishes, so the total can grow while earlier cards encode. When every
+proxy is made the bar turns green and reads **Proxies made**. The menu bar shows the same total.
+Each card's **Artifacts** rows still have the detail (3.0.12 build 106).
+
 Sources copy one after another, so the main bar reaching 100% means the current card is
 done, not the run. The `Source N of M` label and the second, quieter **All sources** bar —
 which weights each source by its scanned size — appear only when more than one source is
@@ -2731,7 +2781,7 @@ The queue manager replaces the two side-by-side panels with a single full-width 
 The running row **opens its progress panel by default** (2.7.3). Click the summary line
 to collapse or reopen it; the choice is remembered. The panel shows:
 
-- The overall percentage at a glance, with the phase — `Copying` or `Copying & Verifying`
+- The card's **Verified** percentage at a glance (its **Copied** percentage with verifying off), with the stage — `Copying` or `Verifying copies` — and two bars, **Copied** and **Verified**
 - Copy speed and estimated time remaining, and beside them bytes transferred and the
   file-copy count
 - A full-width progress bar for the run
@@ -2755,7 +2805,7 @@ first card and a second card, and the queue row now shows both:
 - The row title reads **`2 sources`** instead of naming only the card copying right now, and
   the status line adds **`Source 1 of 2`**.
 - Below the row, **one line per source** gives that source's own bar and status —
-  `Waiting`, `Copying & Verifying 81%`, `Verifying`, `Complete`, `Cancelled` or `Failed`.
+  `Waiting`, `Copied 81% · Verified 78%` (the card copying now), `Verifying`, `Complete`, `Cancelled` or `Failed`.
   The active source's name is bold.
 - The row's main progress bar covers the **whole run**, each source weighted by its scanned
   size. It no longer fills to 100% at the end of the first card and start again from zero.
