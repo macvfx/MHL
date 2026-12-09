@@ -190,7 +190,7 @@ each destination is for, the P5 server, and every copy setting. There was no way
 one. An operator could load a different preset, or none at all, and the only evidence afterwards was
 the name recorded in the receipt.
 
-**Setup is in [CopyTrust_ManagedPresetDeployment.md](../../copytrust/CopyTrust_ManagedPresetDeployment.md)** — this
+**Setup is in [CopyTrust_ManagedPresetDeployment.md](../copytrust/CopyTrust_ManagedPresetDeployment.md)** — this
 is a summary.
 
 ## Pinned by name, so the convention can still change daily

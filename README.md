@@ -1,218 +1,94 @@
 # Media Trust Tools
 
-Five macOS apps and a CLI tool for media integrity and project preparation — create, copy,
-verify, and prove it.
+Three macOS apps for media you cannot afford to lose: **CopyTrust** copies it, **Drop Verify**
+checks what you were handed, and **Folder Copy Compare** tells you whether a copy worked. They share
+one engine and one release.
 
-**Download:** [the latest release](https://github.com/macvfx/MHL/releases/latest) carries three apps at one build, 3.0.9 build 88: CopyTrust, Drop Verify and Folder Copy Compare. Each is its own `.dmg` with its own `.sha256.txt`, and one more `.dmg` holds all three. Project Folder Creator 0.7.0 and mhl-tool 2.9.8 are separate releases on the [releases page](https://github.com/macvfx/MHL/releases).
-Earlier releases are hidden; their notes are in the release notes below.
-**Beta:** **3.0.9 Build 88 — CopyTrust, Drop Verify and Folder Copy Compare, released together.** New in 3.0.9: a P5 archive made by CopyTrust marks MXF, RED, BRAW and other formats macOS cannot decode as video (Media Kind), where it said media; Drop Verify and Folder Copy Compare have no change of their own. Release notes: [RELEASE-NOTES-3.0.9-b88.md](RELEASE-NOTES-3.0.9-b88.md).
+## Download
 
-> **3.0.9 is a beta.** Test it on media you can afford to lose, and keep a separate, verified
-> backup made by something else — Archiware P5 or equivalent. This is free software from GitHub
-> and it comes with no guarantees.
+- **Latest:** [3.0.9 Build 88](https://github.com/macvfx/MHL/releases/latest) — the release each
+  app's update check offers. Notes: [RELEASE-NOTES-3.0.9-b88.md](releases/RELEASE-NOTES-3.0.9-b88.md).
+- **Pre-release:** **3.0.13 Build 108**, on the [releases page](https://github.com/macvfx/MHL/releases).
+  Install it from there; update checks do not offer pre-releases. New since 3.0.11: Copied and
+  Verified progress bars, one bar for all the proxies, a warning at Start when P5 could not archive
+  the copy, safer sanitised logs, and Preset ▸ Check a Preset File…. Notes:
+  [RELEASE-NOTES-3.0.13-b108.md](releases/RELEASE-NOTES-3.0.13-b108.md). Everything since 3.0.9:
+  [CHANGES-3.0.9-b88-TO-3.0.11-b100.md](releases/CHANGES-3.0.9-b88-TO-3.0.11-b100.md) and the notes
+  that follow it.
 
-**Pre-release:** CopyTrust, Drop Verify and Folder Copy Compare **3.0.12 Build 107**, on the [releases page](https://github.com/macvfx/MHL/releases) — install it from there; an app's update check offers only the latest release above. New in 3.0.12: two bars, Copied and Verified, and a headline that reaches 100% only when the copies are checked; one purple bar for all the proxies; End Session comes back after Hide; sanitised logs leak less; Preset ▸ Check a Preset File…. Release notes: [RELEASE-NOTES-3.0.12-b107.md](RELEASE-NOTES-3.0.12-b107.md). It includes everything in 3.0.11 Build 100 ([notes](RELEASE-NOTES-3.0.11-b100.md)): proxies and P5 finish with the screen off; End Session ends on a summary that stays until Done; preview options dimmed while Attach is off. And everything in 3.0.10 Build 95 ([notes](RELEASE-NOTES-3.0.10-b95.md)): P5 over HTTPS with a pinned certificate; a preview attached to each archived file in P5; file names with `\` or a trailing `*` and very large cards archive correctly; more metadata in P5; one spelling per codec. Everything since 3.0.9 Build 88, and what is still to test before it becomes the latest: [CHANGES-3.0.9-b88-TO-3.0.11-b100.md](CHANGES-3.0.9-b88-TO-3.0.11-b100.md).
+Each app is its own `.dmg` with a `.sha256.txt`; one more `.dmg` holds all three. Universal (Apple
+silicon and Intel), signed and notarized.
 
-**Pre-release:** Project Folder Creator **0.7.0 Build 25** — a beta, on its own pre-release, and not to be
-used on work that matters. It opens a project handed over from CopyTrust's *Create project folders…*
-(**Template…**). See [its section below](#project-folder-creator-beta).
-
-What each app does is below. What changed in each version is in
-[RELEASE_NOTES.md](RELEASE_NOTES.md).
+> **These are betas.** Test on media you can afford to lose, and keep a separate, verified backup
+> made by something else, such as Archiware P5. Free software, with no guarantees.
 
 ## CopyTrust
 
-Multi-source, multi-destination copy tool designed for camera card ingest but capable of copying any folders and files. Queue multiple cards, walk away, come back to verified results.
+Copies camera cards and folders to several destinations at once, verifies every copy, and leaves
+the evidence. Queue the cards, walk away, come back to verified results.
 
-**Copying**
+- **Copy** to every destination at once, or in series as a relay chain; several cards in one run
+  with auto-advance and per-card naming; queued sessions; resumable after a stop
+- **Verify** Quick (count and size), Full (xxHash64 after the copy) or Inline (hashed as it copies),
+  with Copied and Verified progress shown side by side
+- **Prove it** with MHL v1.1 hash lists (readable by OffShoot, Silverstack, ShotPut Pro, YoYotta),
+  session receipts, logs and a copy map; re-verify any MHL, classic or ASC MHL v2.0
+- **Review before it starts** — the whole job, one card per destination, with warnings that matter
+  (no destination for proxies, a P5 archive that would never run, a drive without room)
+- **After the copy** — contact sheet PDF, EXIF CSV, HTML tree and proxies (H.264 or HEVC, with a
+  Final Cut layout), all in the background
+- **Archiware P5** — archive a verified destination with searchable hashes, metadata and previews,
+  over HTTP or HTTPS
+- **Presets and enforced naming** for facilities: one preset carries naming, settings and
+  destinations, and can be locked on managed Macs
 
-- **One Copy switch, one Start button** — with two or more destinations choose `Simultaneously` (every destination at once) or `In series` (an ordered `A -> B -> C` relay chain), then press `Start`
-- **Several cards in one run** — cards copy one at a time with **auto-advance** and per-card subfolder naming; every card in the run is listed with its own progress and status
-- **Queued sessions** for walk-away staging across different card and destination setups
-- **Relay chains** show `Stop 1`, `Stop 2` in order; a queued leg can be pulled back into the workspace with `Edit` to reorder it
-- **Resumable ingest** for cancelled or partial runs, when the saved manifest still matches the same source, destinations, and rendered subfolder
-- **Pre-copy review** of the whole job — direct, fan-out, relay, or active-plus-queued — with one card per destination showing its verification, sorting, proxy and P5 choices
-- Per-destination preflight (free space, write permissions, reachability), and a guarded safe-to-eject flow after transfer: refused while a volume is in use, and it says why when it asks first
-- **Space planned across the queue** — a card that does not fit a drive is skipped for that drive whole, never partly written, and recorded in a **copy map** (CSV and JSON); **Copy to N missing** tops it up later
-- **Cards added during a copy** join the running copy once named and reviewed; one progress covers the whole run (bytes, speed, time left)
-- **Working off site** — card, to drive, to facility: **Load project list…**, **End Off Site** and **Create project folders…**, with the card's history carried in the files
-
-**Verification and evidence**
-
-- Verification levels: **Quick** existence and size, **Full** post-copy xxHash64, or **Inline** hashing during the copy
-- **MHL v1.1** hash lists for Full and Inline — compatible with OffShoot, Silverstack, ShotPut Pro, YoYotta
-- MHL import verification — drop any `.mhl` to re-verify destination files; reads classic MHL v1.x **and ASC MHL v2.0**
-- Session receipts (JSON + TXT), per-ingest logs, optional export to a separate folder, and relay-chain summaries at session close. Every file in a delivery's `Receipts` folder follows one name, `<delivered folder>_<kind>_<stamp>`
-- Relay chains write an immutable, password-free workflow plan with ordered step and dependency IDs, exported beside every leg's receipts
-- The operator is recorded in every session manifest, defaulting to the macOS account
-- Verify panel: Deep Compare Files, Compare Browser, Copy Missing, Retry MHL Export
-
-**Setup**
-
-- **Volumes** pool for fast source and destination setup: every mounted volume listed and marked Source or Destination, with **Eject All** for the volumes that are safe to eject
-- **Destination sets** for one-click restore of saved destination groups
-- **Presets** — save every Card and Folder setting under one name and load it back in one action; read-only shared presets deploy to a whole facility via `/Users/Shared/CopyTrust/Presets`
-- Built-in Help with `Quick Start`, `Advanced Start`, and `Several Cards at Once`
-
-**Away from the Mac**
-
-- **Remote notifications** — a push (Pushover) or a JSON webhook when a run finishes, a copy fails or a drive needs you; counts and fixed sentences only, never a name or a path
-- **Live progress (3.0)** — optional, off until you turn it on: numbers and fixed words only, sent every few seconds to a CopyTrust Monitor on your network, so someone elsewhere can see what is running, when it should finish and whether anyone is needed. CopyTrust Monitor is a separate menu-bar app in private testing
-
-**After the copy**
-
-- **Contact sheet PDF** (row or grid) and **EXIF metadata CSV**, generated as independent background artifacts — ExifTool for richer metadata, ffmpeg for MXF and MPEG-2 family thumbnails, REDline for R3D. Quick mode never invents hashes or an MHL
-- **HTML directory tree** — `Project summary index`, `One HTML per top-level folder`, or `Entire project`, all generated natively
-- **Final Cut Relink Aliases** — Finder aliases named like the originals so Final Cut relinks every proxy at once, also written on a proxies-only drive, where each delivery is counted by name and size
-- **Proxy media** — optional H.264 High or HEVC Main 10 MOV at 12.5%, 25%, or 50%, with an optional `Final Cut Proxy Media/YYYY-MM-DD` layout and exact-basename relinking. Display rotation and the source's own colour characteristics carry into the encode, and each run writes JSON/TXT/LOG evidence. Real encode tests cover MOV and MXF; broader formats depend on the packaged ffmpeg decoder
-- **Archiware P5 archive (testing)** — after Full or Inline verification, submit a verified destination to a P5 server with searchable xxHash64, frame size and other bounded media metadata. `Archive to P5` and `Create proxies` are chosen per destination, and P5 preflight evaluates a whole relay chain
-- **Deferred P5 handoff** — a password-free request JSON preserves paths, hashes, metadata, target hints and job state when P5 is offline or automatic archive is off
-
-Docs: [Why and How](copytrust/CopyTrust_WhyAndHow.md) ([PDF](copytrust/CopyTrust_WhyAndHow.pdf)) — the short case for it, a page per topic, [First Run](copytrust/CopyTrust_FirstRun.md) ([PDF](copytrust/CopyTrust_FirstRun.pdf)) — one page, fan-out to every destination, [Operator Field Guide](copytrust/COPYTRUST_OPERATOR_FIELD_GUIDE.md) (short — features + 2-minute field test), [User Guide](copytrust/CopyTrust_UserGuide.md) (full), [Workflow Guide](copytrust/CopyTrust_WorkflowGuide.md) (relay strategy), [Enforced Naming Daily Workflow](copytrust/CopyTrust_EnforcedNamingWorkflow.md), [Illustrated Workflow Guide](copytrust/CopyTrust_Illustrated_Workflow_Guide.md) ([PDF](copytrust/CopyTrust_Illustrated_Workflow_Guide.pdf)), [P5 Restore & Verify](copytrust/CopyTrust_P5_Restore_and_Verify_Workflow.md), [Workflow QA Matrix](copytrust/COPYTRUST_WORKFLOW_QA_MATRIX.md), and [Quick Start](copytrust/CopyTrust_QuickStart.md).
-
-The illustrated guide images are stored in
-[`assets/copytrust_workflows/`](assets/copytrust_workflows/), so they render
-directly on GitHub as well as in a local checkout.
-
+Docs: [Quick Start](copytrust/CopyTrust_QuickStart.md) ·
+[First Run](copytrust/CopyTrust_FirstRun.md) ·
+[Operator Field Guide](copytrust/COPYTRUST_OPERATOR_FIELD_GUIDE.md) ·
+[User Guide](copytrust/CopyTrust_UserGuide.md) ·
+[Workflow Guide](copytrust/CopyTrust_WorkflowGuide.md) ·
+[Enforced Naming](copytrust/CopyTrust_EnforcedNamingWorkflow.md) ·
+[Why and How](copytrust/CopyTrust_WhyAndHow.md)
 
 ## Drop Verify
 
-- MHL output hashes every included regular file, including camera XML sidecars, databases, support files and thumbnail folders; contact-sheet, metadata CSV and proxy processing remains media-focused
-- Active Camera Card exclusions trigger a mandatory pre-run confirmation naming patterns that can omit files or complete folders from the MHL
+Drop a folder and get trust artifacts for it: no copy, no session, no setup. For media you were
+handed rather than media you copied.
 
-Single-folder drag-and-drop verification. Drop a folder and generate trust artifacts — no copy, no session, no setup.
+- **MHL** for every file in the folder, sidecars and databases included
+- **Contact sheet PDF**, **EXIF CSV**, **HTML tree** and **proxies**, only the ones you choose
+- Artifacts written into the folder, to an export folder, or both
+- Camera Card exclusions are confirmed before a run, so nothing is left out unseen
 
-- Media-focused recursive scan with configurable exclusion patterns when media artifacts are selected
-- Generates selected outputs only: **MHL**, **contact sheet PDF** (row or grid), **EXIF metadata CSV**, and optional native **HTML directory tree/index**
-- MHL output is what triggers hashing and session manifest creation; CSV/contact-sheet-only modes can run without hashes, and HTML-tree-only mode skips media analysis entirely
-- **Proxy media** — edit-friendly HEVC/H.264 copies with per-clip progress and their own evidence, using the same codecs, sizes and Final Cut layout as CopyTrust. Only verified files get a proxy, and proxies stay beside the media rather than going to the export folder
-- Writes artifacts into the folder and/or mirrors them to an export folder
-- For package roots such as `.fcpbundle`, writes its `Receipts` folder beside
-  the package; ordinary folders retain their existing internal receipt layout.
-  Since 2.7.7 that folder is shared with CopyTrust rather than a separate
-  `Drop Verify_Receipts`
-- Built-in **Help > Drop Verify Help** with setup guides for external codecs, HTML tree, and output options
-- **Remote notifications** (3.0.1): Pushover or a JSON webhook when a folder has been processed or Drop Verify stops, off until you turn it on
-
-## MHL Verify
-
-Standalone MHL reader and verifier. Load any `.mhl` file, review it, and verify whether the media files still match.
-
-- **Side-by-side compare** — `Side A` and `Side B` are picked separately, so the two MHL files can live on different volumes; each side shows its volume, file count and total size before you compare
-- **A verdict on every comparison** — match, timing-differs-only, different-layout, or differs. A **Destination Sort**ed copy is paired with its pre-sort source by name, size and hash and reported as `Moved`
-- **Verify** — re-hashes every file listed in the MHL and reports matched / mismatched / missing with digests
-- Reads classic MHL v1.x **and ASC MHL v2.0** (Silverstack 9+ default, incl. `ascmhl/` folder layouts)
-- Re-check copies, archive restores, and handoff deliveries
-- Works with MHLs from Drop Verify, CopyTrust, OffShoot, Silverstack, YoYotta, ShotPut Pro, or any MHL-capable tool
-- Requires macOS 14+ as of 2.5.1 (2.4.1 remains for macOS 13, but cannot read ASC MHL v2.0)
-
-See [MHL_VERIFY_README.md](mhl-verify/MHL_VERIFY_README.md), [MHL_VERIFY_USER_GUIDE.md](mhl-verify/MHL_VERIFY_USER_GUIDE.md), and [MHL_VERIFY_CHANGELOG.md](mhl-verify/MHL_VERIFY_CHANGELOG.md).
+Docs: [README](drop-verify/DROP_VERIFY_README.md) ·
+[User Guide](drop-verify/DROP_VERIFY_USER_GUIDE.md) ·
+[Troubleshooting](drop-verify/DROP_VERIFY_TROUBLESHOOTING.md)
 
 ## Folder Copy Compare
 
-The original tool that started the suite — a simple "did the copy work?" sanity check. Drop two folders and get an honest answer.
+Drop two folders and get an honest answer to "did the copy work?", whichever tool made it:
+CopyTrust, P5 Sync, the Finder, `rsync` or anything else.
 
-Use after copying with CopyTrust, Archiware P5 Sync, a Finder copy, `rsync`, Hedge, ShotPut Pro, or any other tool.
+- **Compare** by name, size and date, or by content hash (xxHash64 or SHA-256): missing, extra,
+  different and identical files, with **Copy All Missing** and **Refresh**
+- **Subfolder Check** lines up the top-level folders with counts and sizes, and spots P5 stub files
+- Makes and verifies MHL files from either side
 
-- **Compare mode** — Quick Scan (name, size, date) or Full Scan (xxHash64 / SHA-256 content hashing); per-file comparison: missing, extra, different, identical; **Copy All Missing** to sync differences, then **Refresh** to re-verify; MHL v1.1 generation and verification (reads MHL v1.x and ASC MHL v2.0 as of v2.5.1) from either compared folder
-- **Subfolder Check mode** — fast structural sanity check: aligns immediate subfolders side-by-side with file counts, total sizes, and Archiware P5 stub file detection (`.p5a` / `.p5c`); colour-coded match indicators (exact / close / different / one-side-only); click any matched row to drill down using the active Quick / Full Scan setting
-- **Date Only** quick-scan status plus per-file **Hash Check** for same-size, different-date pairs without forcing a full rescan
-- Folder selections persist across a mode switch, and cancelling a scan is non-destructive
-- Standalone app — no ingest session, no receipts, no artifacts
+Docs: [README](folder-copy-compare/FOLDER_COPY_COMPARE_README.md) ·
+[User Guide](folder-copy-compare/FOLDER_COPY_COMPARE_USER_GUIDE.md)
 
-## Project Folder Creator (beta)
+## Release notes
 
-Creates one numbered project from a reusable main folder template, across Edit, Archive, Cloud or
-custom storage — the step before the first card is copied. Each destination gets its own copy
-rules from the same template: Edit may receive the whole thing while Archive receives only
-`1n {project}` and its descendants.
+Every release, newest first: [releases/README.md](releases/README.md). Each version's notes and
+test notes are in [`releases/`](releases/).
 
-> **Not a release.** This is a development build, published so the workflow can be read and
-> discussed. It has not been through acceptance on real facility storage. Do not use it on work
-> that matters.
+## Also in this repository
 
-- **One template, a different projection on each storage** — a per-destination tree of what that
-  storage receives, showing what every folder, file and package name becomes
-- **Project tokens** — `{project}`, `{project_name}` and `{project_full}` render into the project
-  folder and into any selected folder or `.fcpbundle` name; a template already using a facility's
-  own `year-xxx` shorthand needs no renaming to be used
-- **Per-destination layout** — `Projects/2026` directly, or `Projects` with a year folder, set per
-  destination or taken from the layouts CopyTrust already enforces
-- **The projects already on that storage**, with the next free number offered, and an existing
-  number refused before anything is written
-- **A read-only plan** — every final path, every folder the run will create, free-space warnings,
-  and a refusal by name for anything it will not do
-- **Staged, verified, then committed** — each destination is copied to a hidden staging folder
-  beside its final path, every planned path is verified, the staged tree is checked for anything
-  the plan did not ask for, and only then committed by a same-volume rename. Nothing is ever
-  overwritten or merged
-- **Storage that is not really mounted is refused** — the same mount-table rule as 2.8.1, and here
-  a mistake is a whole project structure written to the boot disk
-- **Receipts, always** — JSON and text, written to this Mac on every run with nothing to
-  configure, and to a chosen folder as well when one is set
-- **Profiles** — the whole set-up under a name, template included, exported as one folder and
-  imported on another Mac that then needs nothing else. Destinations can be taken from a CopyTrust
-  preset rather than typed a second time
-- **Retry Incomplete** — replans only the destinations that failed and reverifies those already
-  committed, and the new receipt still answers for the complete requested set
-
-Not complete: CopyTrust handoff, per-destination live progress, cancellation during one large
-copy, and acceptance on real Edit, Archive and Cloud storage.
-
-Start with the [Quick Start](project-folder-creator/ProjectFolderCreator_QuickStart.md)
-([PDF](project-folder-creator/ProjectFolderCreator_QuickStart.pdf)) — one page from an empty window to a created project.
-The [User Guide](project-folder-creator/ProjectFolderCreator_UserGuide.md)
-([PDF](project-folder-creator/ProjectFolderCreator_UserGuide.pdf)) is the full document.
-
-## mhl-tool (CLI)
-
-Command-line tool for creating MHL v1.1 manifests and verifying both classic MHL v1.x and ASC MHL v2.0 manifests (v2.7.7). Same MHL engine as CopyTrust and Drop Verify, built for the terminal.
-
-- `mhl-tool create <folder>` — hash files and write an MHL manifest **into that folder**, beside the files it describes, where every reader resolves its paths from (`--output` to put it elsewhere)
-- `mhl-tool verify <folder>` — verify files against MHL(s); finds the manifest in the folder, and still in a `Receipts`, `*_Receipts` or `ascmhl` subfolder, so manifests from earlier versions keep verifying
-- Media-only (default) or `--all-files` mode
-- JSON output for scripting, quiet mode for CI
-- Reads MHLs from any tool (OffShoot, Silverstack, ShotPut Pro, YoYotta), including ASC MHL v2.0 hashlists — the Silverstack 9+ default
-- Signed, notarized `.pkg` installer for distribution
-
-## Keyboard Shortcuts
-
-### Folder Copy Compare
-- `⌘K` — Compare Folders
-- `⌘R` — Refresh Comparison
-- `⌘⇧N` — Reset both folders
-
-## Repository layout
-
-Documentation is grouped per product. Each folder holds that app's guides; the
-root keeps only what spans all of them.
-
-| Folder | Contents |
-|---|---|
-| `copytrust/` | CopyTrust guides, field guide, QA matrix, workflow PDFs |
-| `drop-verify/` | Drop Verify README, user guide, troubleshooting |
-| `mhl-verify/` | MHL Verify README, user guide, changelog, Pique attribution |
-| `folder-copy-compare/` | Folder Copy Compare README and user guide |
-| `project-folder-creator/` | Project Folder Creator quick start and user guide |
-| `docs/` | Cross-product docs, plus `docs/releases/` for superseded release notes |
-| `workflows/`, `assets/`, `examples/` | Diagrams, images, and sample configuration profiles |
-| `MHL_VERIFY_CODE/` | Deliberate source snapshot of MHL Verify, kept as a worked Quick Look example |
-
-## More Documentation
-
-- Drop Verify: [README](drop-verify/DROP_VERIFY_README.md), [User Guide](drop-verify/DROP_VERIFY_USER_GUIDE.md),
-  [Troubleshooting](drop-verify/DROP_VERIFY_TROUBLESHOOTING.md), and
-  [Drop Verify / MHL Verify Workflow](docs/DROP_VERIFY_AND_MHL_VERIFY_WORKFLOW.md)
-- Folder Copy Compare: [README](folder-copy-compare/FOLDER_COPY_COMPARE_README.md) and
-  [User Guide](folder-copy-compare/FOLDER_COPY_COMPARE_USER_GUIDE.md)
-- Project Folder Creator: [Quick Start](project-folder-creator/ProjectFolderCreator_QuickStart.md)
-  ([PDF](project-folder-creator/ProjectFolderCreator_QuickStart.pdf)) and [User Guide](project-folder-creator/ProjectFolderCreator_UserGuide.md)
-  ([PDF](project-folder-creator/ProjectFolderCreator_UserGuide.pdf))
-- Testing and operations: [CopyTrust 2.6 Beta Test Notes](docs/releases/TEST_NOTES_v2.6.0.md)
-  and [CopyTrust Sentry Observability](docs/SENTRY_OBSERVABILITY.md)
+- **MHL Verify** — open, compare and re-verify any MHL file: [mhl-verify/](mhl-verify/MHL_VERIFY_README.md)
+- **Project Folder Creator** (beta, not for work that matters) — numbered project folders from one
+  template across storage: [project-folder-creator/](project-folder-creator/ProjectFolderCreator_QuickStart.md)
+- **mhl-tool** — create and verify MHL files from the command line; its own releases on the releases page
 - Background: [What Is MHL and Why Use It?](docs/WHAT_IS_MHL_AND_WHY_USE_IT.md)
-- Release history: [Media Trust Tools Release Notes](RELEASE_NOTES.md) and
-  [MHL Verify Changelog](mhl-verify/MHL_VERIFY_CHANGELOG.md)
 
 ## License
 

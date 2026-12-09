@@ -1,7 +1,7 @@
 # CopyTrust User Guide
 
 Date: 2026-10-28
-Release status: **3.0.12 build 107**, the current beta. CopyTrust, Drop Verify and Folder Copy Compare are released together and
+Release status: **3.0.13 build 108**, the current beta. CopyTrust, Drop Verify and Folder Copy Compare are released together and
 carry the same version and build. What changed in each release is in the release notes and the CHANGELOG, and inside the app under Help ▸ What's New in CopyTrust.
 
 **Shooting away from the facility?** `CopyTrust_OffSite_Workflow.md` is the running order for a card
@@ -1217,6 +1217,12 @@ Checking it **asks first when the active mode's verification level cannot produc
 a request built without one used to be saved to disk but never submitted, with nothing at the
 checkbox to say so. The checkbox now opens a short dialog instead: switch this mode to Inline or
 Full verification, or cancel and leave Archive to P5 off.
+
+The tick survives a later change of mode, and a preset can set it, so **Start says it too** (3.0.13
+build 108): when a destination archives to P5 and the mode's verification makes no hash, the review
+before the copy shows *P5 will not archive this copy* under *Check before continuing*, even with the
+review switched off. **Switch to Inline and Copy** changes the mode to Inline and starts the copy;
+**Start Copy** runs it without the archive (the log says `resolution=continueWithoutArchive`).
 
 A missing P5 selection **never blocks a copy** (2.7.3). If P5 archiving is on
 and no destination is routed to it, the pre-copy review says so under *Check
@@ -2700,7 +2706,8 @@ build 104; before, it rounded up and could sit at 100% for the whole check).
 
 Two bars show both steps at once (3.0.12 build 107): **Copied** in blue, how much of the card is
 written, and **Verified** in orange, how much is read back and checked. The big number is the
-Verified figure, so 100% means written and checked. With verification after the copy, the orange
+Verified figure, so 100% means written and checked. It is green (3.0.13 build 108), the colour of
+neither stage. With verification after the copy, the orange
 bar fills once the blue one is full; with verification off there is only the blue bar and the
 number is the Copied figure. In a multi-card run the bars are the current card's, and the line
 under the headline gives the run: `Card 2 of 4 · run 41% · 3m left in run`.

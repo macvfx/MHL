@@ -1,12 +1,22 @@
-# 3.0.12 Build 107 — CopyTrust, Drop Verify and Folder Copy Compare — beta (pre-release)
+# 3.0.13 Build 108 — CopyTrust, Drop Verify and Folder Copy Compare — beta (pre-release)
 
-2026-12-08 · One release carries three apps, all at 3.0.12 build 107, so each app's update check sees one version. Each app is its
-own `.dmg` with its own `.sha256.txt`; one more `.dmg` holds all three. It includes builds 101 to 106, which were not published, and
+2026-12-08 · One release carries three apps, all at 3.0.13 build 108, so each app's update check sees one version. Each app is its
+own `.dmg` with its own `.sha256.txt`; one more `.dmg` holds all three. It includes builds 101 to 107, which were not published, and
 everything in the 3.0.11 build 100 pre-release (`RELEASE-NOTES-3.0.11-b100.md`), which it replaces.
 
 This is a pre-release: an app's update check offers only the latest full release, so install it from the releases page.
 
 **CopyTrust**
+
+## New in 3.0.13
+
+- **Fixed: a copy P5 would never archive started without a word.** P5 archives only files with a hash, and Folder mode's
+  default verification (Quick) makes none, so with Archive to P5 ticked the copy ran and the archive request was saved but never
+  sent. The review before the copy now says **P5 will not archive this copy**, even with the review switched off, and offers
+  **Switch to Inline and Copy**.
+- **Changed: the big percent is green**, the colour of neither copying (blue) nor verifying (orange).
+- **Changed: What's New lists only what changed.** It had mixed start-up steps with notes from 3.0.10 and 3.0.6; the steps are in
+  Help ▸ Quick Start.
 
 ## Copied and Verified, two bars
 
@@ -58,9 +68,11 @@ This is a pre-release: an app's update check offers only the latest full release
 - Press End Session, Hide, then End Session again: the summary comes back.
 - Export Sanitized Logs from a session whose card and destination names have spaces, and read it for names.
 - Check an older preset file and read the report's first line.
+- In Folder mode with Quick verification, tick Archive to P5 and Start: the review says P5 will not archive this copy. Press
+  Switch to Inline and Copy: the copy runs with Inline verification and P5 archives it.
 
 **Drop Verify and Folder Copy Compare**
 
-No change of their own; they move to 3.0.12 build 107 with CopyTrust.
+No change of their own; they move to 3.0.13 build 108 with CopyTrust.
 
 This is a beta. Test it on media you can afford to lose, and keep a separate, verified backup made by something else.

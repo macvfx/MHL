@@ -41,4 +41,4 @@ and name filled in, to make it from the facility's full template instead.
 3. Rename one project's folder on the drive to `2026-014_old` and reopen: it reads *already there*
    under that name and no second folder is made.
 
-The whole running order is in [copytrust/CopyTrust_OffSite_Workflow.md](../../copytrust/CopyTrust_OffSite_Workflow.md).
+The whole running order is in [copytrust/CopyTrust_OffSite_Workflow.md](../copytrust/CopyTrust_OffSite_Workflow.md).

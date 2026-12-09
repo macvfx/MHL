@@ -5,8 +5,8 @@ trustworthy on set or in the office. For the full walkthrough see
 [CopyTrust_UserGuide.md](CopyTrust_UserGuide.md); for relay strategy see
 [CopyTrust_WorkflowGuide.md](CopyTrust_WorkflowGuide.md).
 
-**3.0.12 build 107 is a BETA pre-release** (3.0.9 build 88 is the latest full release) — test on media you can afford to lose, and keep a separate verified backup made by other software such as Archiware P5. Version history is
-in [RELEASE_NOTES.md](../RELEASE_NOTES.md).
+**3.0.13 build 108 is a BETA pre-release** (3.0.9 build 88 is the latest full release) — test on media you can afford to lose, and keep a separate verified backup made by other software such as Archiware P5. Version history is
+in [the release notes](../releases/README.md).
 
 > **Check the confirmation before a copy starts.** It shows the active mode
 > (Card / Folder), verification level, artifact settings, and either **Proxy: Off**

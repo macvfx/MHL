@@ -46,7 +46,7 @@ Two options in the wizard's last step, off unless ticked: **Always reload this p
 launches**, and **Always open in Card (or Folder) mode**. A preset pinned with a configuration
 profile is now also applied on every launch; before, it was skipped when it was already loaded, so a
 setting changed mid-shoot survived a relaunch. See
-[CopyTrust_ManagedPresetDeployment.md](../../copytrust/CopyTrust_ManagedPresetDeployment.md).
+[CopyTrust_ManagedPresetDeployment.md](../copytrust/CopyTrust_ManagedPresetDeployment.md).
 
 ## Also included from 2.8.8
 

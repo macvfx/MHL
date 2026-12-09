@@ -35,4 +35,4 @@ out of reach, the project picker was empty and there was no way to name a card.
    again; off site stays declared until **End Off Site**. Afterwards a new copy's receipt does not
    say off site.
 
-The whole running order is in [copytrust/CopyTrust_OffSite_Workflow.md](../../copytrust/CopyTrust_OffSite_Workflow.md).
+The whole running order is in [copytrust/CopyTrust_OffSite_Workflow.md](../copytrust/CopyTrust_OffSite_Workflow.md).

@@ -2,7 +2,7 @@
 
 > **Archived:** This proposal was implemented in Media Trust Tools 2.5.1.
 > Current behavior is documented in the product guides and
-> [RELEASE_NOTES.md](../RELEASE_NOTES.md).
+> [the release notes](../releases/README.md).
 
 **Status:** Proposed
 **Date:** 2026-06-12
