@@ -8,11 +8,14 @@ one engine and one release.
 
 - **Latest:** [3.0.9 Build 88](https://github.com/macvfx/MHL/releases/latest) — the release each
   app's update check offers. Notes: [RELEASE-NOTES-3.0.9-b88.md](releases/RELEASE-NOTES-3.0.9-b88.md).
-- **Pre-release:** **CopyTrust 3.0.14 Build 123**, and **Drop Verify and Folder Copy Compare 3.0.14
+- **Pre-release:** **CopyTrust 3.0.14 Build 124**, and **Drop Verify and Folder Copy Compare 3.0.14
   Build 122**, on the [releases page](https://github.com/macvfx/MHL/releases). Install from there;
-  update checks do not offer pre-releases. New in CopyTrust build 123: the review before a copy opens
-  only when something needs a look, the setup panels line up, and Reveal on a destination opens the
-  delivery folder. Notes: [RELEASE-NOTES-3.0.14-b123.md](releases/RELEASE-NOTES-3.0.14-b123.md).
+  update checks do not offer pre-releases. New in CopyTrust build 124: a line under the destinations
+  says what Start will do in both copy modes. Notes:
+  [RELEASE-NOTES-3.0.14-b124.md](releases/RELEASE-NOTES-3.0.14-b124.md). Build 123: the review
+  before a copy opens only when something needs a look, the setup panels line up, and Reveal on a
+  destination opens the delivery folder:
+  [RELEASE-NOTES-3.0.14-b123.md](releases/RELEASE-NOTES-3.0.14-b123.md).
   Build 122 added camera cards added by themselves in Card mode, suggested destinations, an icon
   view and simpler copy screens:
   [RELEASE-NOTES-3.0.14-b122.md](releases/RELEASE-NOTES-3.0.14-b122.md); before that,

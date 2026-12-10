@@ -1,8 +1,8 @@
 # CopyTrust User Guide
 
 Date: 2026-10-28
-Release status: **3.0.14 build 123**, the current beta. CopyTrust, Drop Verify and Folder Copy Compare are usually released together
-with the same version and build; build 123 is CopyTrust alone, and the other two stay at build 122. What changed in each release is in the release notes and the CHANGELOG, and inside the app under Help ▸ What's New in CopyTrust.
+Release status: **3.0.14 build 124**, the current beta. CopyTrust, Drop Verify and Folder Copy Compare are usually released together
+with the same version and build; builds 123 and 124 are CopyTrust alone, and the other two stay at build 122. What changed in each release is in the release notes and the CHANGELOG, and inside the app under Help ▸ What's New in CopyTrust.
 
 **Shooting away from the facility?** `CopyTrust_OffSite_Workflow.md` is the running order for a card
 copied to a drive on location and that drive ingested at the facility, with the folders, files and
@@ -27,9 +27,14 @@ This guide describes the main ways to use the app today and when each method mak
 - With **two or more destinations**, a **Copy** switch appears in the Destinations header, as two
   orange icons: **Simultaneously** (branching arrows) or **In series** (arrows in a line). Hover it
   for what each does. That switch is the only thing that chooses between a fan-out and a relay
-  chain. (Before build 123 it was a labelled box above the destinations; the series chain and the
-  fastest-drive advice now sit under the destination tiles, and so do a naming preset's banners,
-  so the source and destination tiles start level.)
+  chain. (Before build 123 it was a labelled box above the destinations; the fastest-drive advice
+  now sits under the destination tiles, and so do a naming preset's banners, so the source and
+  destination tiles start level.) With one destination there is nothing to choose and the icons do
+  not appear.
+- Under the destination tiles, one line says what Start will do (build 124): in series the chain,
+  `DJI Card → RAID → Shuttle`; simultaneously the fan-out, `DJI Card → RAID, Shuttle (at the same
+  time)`. With several cards it says `3 cards`. When two destinations share a name, such as two
+  folders on one disk, the line uses their folder names instead.
 - There is **one Start button**, always labelled `Start`. It runs whatever the Copy switch says.
   The pre-copy review opens first only when something needs a look (build 123).
 - A **relay chain** (`In series`) means the verified output from one destination becomes the
