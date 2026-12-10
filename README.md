@@ -8,10 +8,11 @@ one engine and one release.
 
 - **Latest:** [3.0.9 Build 88](https://github.com/macvfx/MHL/releases/latest) — the release each
   app's update check offers. Notes: [RELEASE-NOTES-3.0.9-b88.md](releases/RELEASE-NOTES-3.0.9-b88.md).
-- **Pre-release:** **3.0.13 Build 108**, on the [releases page](https://github.com/macvfx/MHL/releases).
-  Install it from there; update checks do not offer pre-releases. New since 3.0.11: Copied and
-  Verified progress bars, one bar for all the proxies, a warning at Start when P5 could not archive
-  the copy, safer sanitised logs, and Preset ▸ Check a Preset File…. Notes:
+- **Pre-release:** **3.0.14 Build 122**, on the [releases page](https://github.com/macvfx/MHL/releases).
+  Install it from there; update checks do not offer pre-releases. New since 3.0.13: camera cards
+  added by themselves in Card mode, suggested destinations with a folder chooser, an icon view for
+  sources and destinations, and simpler copy and finished screens. Notes:
+  [RELEASE-NOTES-3.0.14-b122.md](releases/RELEASE-NOTES-3.0.14-b122.md); before that,
   [RELEASE-NOTES-3.0.13-b108.md](releases/RELEASE-NOTES-3.0.13-b108.md). Everything since 3.0.9:
   [CHANGES-3.0.9-b88-TO-3.0.11-b100.md](releases/CHANGES-3.0.9-b88-TO-3.0.11-b100.md) and the notes
   that follow it.

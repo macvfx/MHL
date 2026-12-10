@@ -1,7 +1,7 @@
 # Daily Workflow — With Enforced Naming
 
 **For:** an operator ingesting cards at a facility whose naming convention CopyTrust applies.
-**Version:** current for 3.0.13 build 108 (first written for 2.7.7)
+**Version:** current for 3.0.14 build 122 (first written for 2.7.7)
 
 This is the running order for a shift. It is not a reference — when you need to know *why*, the
 detail is in the [CopyTrust User Guide](CopyTrust_UserGuide.md#enforced-naming-preset-activated)
@@ -70,7 +70,8 @@ Connect and reports whether the volume appeared. Mounting stays yours.
 
 ## 3 · Project list, then the path
 
-Stage the card. The **naming sheet** opens as the card is added: **project**, **unit**, **roll**,
+Stage the card (the mounted cards are listed, ticked, in the empty Sources area: **Add Selected**
+adds them). The **naming sheet** opens as the card is added: **project**, **unit**, **roll**,
 location and date, with the landing preview. **Add Source** stays disabled until the naming is valid,
 and **Cancel** removes the card, so a card is never staged unnamed. Cards dropped together are named
 one after another, and what the session already knows is filled in.

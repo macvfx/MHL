@@ -1,7 +1,7 @@
 # CopyTrust User Guide
 
 Date: 2026-10-28
-Release status: **3.0.13 build 108**, the current beta. CopyTrust, Drop Verify and Folder Copy Compare are released together and
+Release status: **3.0.14 build 122**, the current beta. CopyTrust, Drop Verify and Folder Copy Compare are released together and
 carry the same version and build. What changed in each release is in the release notes and the CHANGELOG, and inside the app under Help ▸ What's New in CopyTrust.
 
 **Shooting away from the facility?** `CopyTrust_OffSite_Workflow.md` is the running order for a card
@@ -117,6 +117,92 @@ preference, not copy policy — so loading a preset never changes how large the 
 
 Methods 1 and 2 are the same three steps — add the card, add the destinations, press `Start`.
 The only difference is which side of the `Copy` switch is selected.
+
+## Getting started: suggested cards and destinations
+
+Since 3.0.14, the window does the hunting for you. When it opens with nothing chosen, the empty
+Sources and Destinations areas list what is mounted, and the **Volumes** strip below opens so
+everything else is in sight too. (Close Volumes and it stays closed until the window is empty again.)
+
+**Sources: camera cards are added by themselves** (Card mode, build 121). Every mounted camera card
+becomes a source as soon as it is seen, at launch or when it goes in; there is nothing to tick or
+accept. Remove a card you don't want (× on its row, or Remove on its tile's right-click menu) and it
+stays out until it is taken out and put back. Not while a copy runs: then a card that goes in is
+offered on the one line under the list. A card already copied in this session is not added again.
+Turn this off in **Settings › Card Copy › Suggested Volumes › Add mounted camera cards
+automatically**; the cards are then listed **ticked** instead, with their detected type (DCIM, Sony
+XAVC, Arri…), their size and **NEW**, and **Add Selected** adds them. Folder mode never adds or
+suggests sources: there, folders are picked by hand. Only camera cards are suggested. Drives,
+including recorder SSDs, come from Volumes or a drag, and a folder copy suggests no sources. With
+enforced naming on, each added card is named and given its project before it can copy, as when it
+is added any other way.
+
+**Destinations: SAN, shares and drives, nothing ticked.** Listed in that order (SAN, network
+shares, cloud filespaces, external drives), each with its kind and free space. Where the footage
+goes is your choice, so nothing is ticked for you. Tick and press **Add Selected…**: for each
+ticked volume a folder chooser opens at the top of the drive. Pick or make the project folder and
+press **Copy Here**. **Copy Here** with nothing selected uses the top of the drive, and Cancel skips
+that volume. Never listed: this Mac's own disk, read-only volumes, camera cards, anything already a
+source, and shares that are not mounted. When the preset names its destinations or enforces where
+the footage goes, nothing is suggested and the preset decides.
+
+**After the first one.** Once a list has a row, what is still mounted and unused shrinks to one
+line under it. Under Sources it reads **2 more cards mounted: A002, A003** with **Add All**, whose
+arrow adds one card (a single card gets a plain **Add**). Under Destinations it reads **1 more
+destination available:** with **Add…**, which asks for the folder as above. **×** stops offering
+them until they are taken out and put back. A card already copied in this session is not offered
+again while it stays in the reader; the next card in the same reader is.
+
+**Volumes works the same way.** A tile's **Source** button, or dragging the tile onto Sources,
+adds it at once. **Dest**, or dragging onto Destinations, opens the same folder chooser.
+
+**Changing a destination's folder.** Right-click a destination row and choose **Choose Folder…**.
+It keeps its place in the copy order.
+
+**Hiding a drive for good.** A backup drive that is always plugged in can be hidden: right-click it
+in Volumes, or on its suggestion row, and choose **Never Suggest This Volume**. It stays in Volumes,
+where the same item reads **Suggest This Volume Again**; **Settings › Never Suggested Volumes**
+lists them with **Suggest Again** and **Reset All**. Camera cards cannot be hidden this way, because
+card names repeat and some cards have no ID, so a saved one could hide the next card.
+
+**What each row is.** Every suggested and added volume has a large icon whose colour and shape say
+its kind: card, SSD, drive, network share, SAN, cloud filespace, this Mac or folder. In list view the
+word is written under it; on a tile it is in the tooltip and the details (build 122). The icon is
+the same before and after the volume is chosen.
+
+**The add buttons** (build 121). Each panel header has two icon buttons. The **folder** opens the
+Finder chooser (what **Add Source** and **Add Destination** did). The **drive** opens a popover of
+the mounted volumes as tiles: click one to add it; for a destination the folder chooser follows.
+The popover lists everything mounted and not yet chosen, including drives hidden from suggestions.
+In Volumes, **Eject All** and **Refresh** are icons too; hover for their names.
+
+**Icon view and list view** (build 120). The switch beside the add buttons chooses how sources and destinations are drawn; one setting covers both panels.
+
+- **Icon view** (the default) shows each one as a tile: a large icon, its name in large type, and
+  one status line.
+  For a source that is the size and file count, *Scanning…*, or the copy's progress; under enforced
+  naming, the project too (orange *No project yet* until it has one). For a destination it is the
+  free space and whether the queued cards fit (**Fits**, **Tight**, **Won't fit**). A corner badge appears only when something needs a
+  look: a preflight warning, a slow connection, a missing drive, a failed copy, or a card still
+  needing its project. In series, a number in the other corner is the stop. Small text tags under a
+  destination say what is on: **P5**, **Proxies**, **Off site**, **Overflow**.
+- **Renaming a source:** double-click its name on the tile, or right-click › **Rename…**, or use the
+  name field at the top of its details.
+- **Click a tile** for its details (build 122): the name in a large field with a pencil, one summary
+  line (*Camera card · DCIM ✓, DJI · 13 files · 25.54 GB*), the path, then only what adds to that:
+  the manifest and prior-copy lines, the connection, and under enforced naming the project controls
+  and landing preview. A destination's details hold the space check, the connection, and its
+  choices with a line each: Archive to P5, Create proxies, Off site, **Use as Overflow Drive**, then
+  Choose Folder…, Eject… and Remove. **Right-click** a tile for Get Info…, Rename… (sources), Reveal
+  in Finder, Choose Folder…, Eject and Remove.
+- **Overflow drive** (called "Only cards that do not fit elsewhere" before build 122): a destination
+  that takes only the cards that do not fit on the other destinations, for a spare drive added when
+  the main one fills.
+- Suggested cards and destinations are the same tiles, dimmed until ticked, with the tick in the
+  top-left corner and × in the top-right.
+- **List view** is every detail in every row, as before build 120.
+
+**Turning it off.** **Settings › Card Copy › Suggested Volumes** brings back the plain drop zones.
 
 ## Method 1: One Card To Multiple Destinations
 
@@ -922,6 +1008,12 @@ itself.
 *New in 3.0.8.* The checks the Verify panel offers after a copy are also in the **Tools** menu, so
 the Help menu's search finds them, and so do checks in CopyTrust's companion apps. Items that need a
 finished copy are greyed out until there is one.
+
+*From 3.0.14 build 109* the Tools menu is where the post-copy checks live. The **Post-Copy
+Verification** section appears in the window only when there is something to act on: a recommended
+check (an MHL, receipt or log problem), a check running, or a result to read (a deep compare, a
+re-verify, an MHL verification). A clean copy no longer adds the section, and its tools, below the
+completed cards. Run a check from the menu and the section opens with its progress and result.
 
 | Section | Items |
 |---|---|
@@ -1785,22 +1877,39 @@ queue moves on, since a smaller card may fit.
 
 ### The copy map and topping up
 
-**Copy map** (in Completed This Run) lists every card against every drive: unit, roll, project and
+**Copy map** (on the line above the card tiles) lists every card against every drive: unit, roll, project and
 location, size, and what became of each pair (verified, skipped for space, not mounted, not needed,
 incomplete, pending), the copies held, and what is still owed. Cards sort by unit, so A-cam cards
 sit together, then B-cam, audio and drone. It is written as CSV and JSON to the Receipts folder on
 each drive that received something, and to `~/Library/Application Support/CopyTrust/CopyMaps`.
 
 A card owed to a drive can be copied there later, with the same folder name, leaving the others
-alone: **Copy to N missing** on the completed card, **Top up** per row in the copy map, or **Top up
+alone: **Copy to N Missing Drives** in the card tile's right-click menu, **Top up** per row in the copy map, or **Top up
 all**. A drive that still has no room is skipped again and said so.
 
 ### Reading a finished card
 
-Each finished card in **Completed This Run** reads **Card 1 · name** (**Folder 1 · name** in Folder mode) with a verdict beneath it. A green
-thumbs-up and **copied & verified** means the copy and its check passed with nothing outstanding, so the card
-is ready to eject. An orange triangle and **copied — check before ejecting** means something needs a look, and
-the first reason is written beneath it (with *+N more* if there are several): verification did not pass, fewer
+Each finished card is one **tile** under the copy panel (3.0.14 build 113): a large icon (card,
+drive or folder) with a badge, the card's name, and a row of small status icons. Before, each card
+was said four times: a line in the copy panel, a large *copied & verified* line, a long row with
+Reveal, Eject and Artifacts, and a P5 row.
+
+- The badge: a green thumbs-up means the copy and its check passed with nothing outstanding, so the
+  card is ready to eject; an orange triangle means something needs a look.
+- The status icons, left to right: the copy (green seal, or orange triangle), the artifacts
+  (a spinner while proxies, contact sheet and reports are made, green when done, orange if one
+  failed), P5 (the same), and eject (blue to eject, grey once ejected). Hover over any of them for
+  what it means.
+- **Click** a tile for its details: the verdict and reasons, Reveal, Manifest, Eject, the artifact
+  rows with Retry and Rebuild All, and the P5 row with Try P5 Again.
+- **Right-click** for the actions: Reveal on each destination (Copied Files, Receipts & Artifacts,
+  Proxies), Reveal Manifest, Reveal Session Log, Show Details…, Copy to Missing Drives, Retry
+  Artifacts, Rebuild All Artifacts, Try P5 Again, Eject.
+
+**Copy map**, **Auto-eject on**, the count of cards with background work and **Stop Background
+Work…** are on one line above the tiles.
+
+An orange badge's reasons, in the tile's tooltip and details (with *+N more* if there are several): verification did not pass, fewer
 verified copies than the minimum, an MHL missing after Inline or Full verification, a report that could not be
 written, or a card not yet archived to P5. At **Quick** verification no MHL is written, and that is not a
 warning. Session Health in the Review Summary agrees with the card; both are green for a clean copy.
@@ -1880,9 +1989,13 @@ to have arrived. The filter is not remembered between launches.
 under **Volume** (location, kind, read and write or read-only), **Space** (capacity, free, used) and
 **Connection** (USB speed or Thunderbolt, the device, and the USB port, direct or behind a hub).
 
+A drive (not a camera card) also has **Never Suggest This Volume**, for a drive that is always
+plugged in, such as a backup drive. See *Getting started: suggested cards and destinations*.
+
 On a tile, **Eject** sits at the far right, clear of **Source** and **Dest**, so a click aimed at Dest cannot
-eject the drive. The **Dest** button's Finder panel has **New Folder**, for making the destination folder on
-the spot; **Source** has none, because a source already exists. A volume that misses the 3-second probe is
+eject the drive. **Source**, or dragging the tile onto Sources, adds the volume at once. **Dest**, or dragging
+onto Destinations, opens a folder chooser at the top of the drive, with **New Folder** for making the
+destination folder on the spot; **Copy Here** with nothing selected uses the top of the drive. A volume that misses the 3-second probe is
 asked again every 4 seconds, up to four more times, so **Not responding** on a healthy drive clears by
 itself; each give-up is a `volume NOT RESPONDING` line in the session log.
 
@@ -2006,7 +2119,7 @@ Since 3.0.12 build 107 the screen shows the two steps as two bars rather than on
 **Copied** (blue) and **Verified** (orange). With inline verification the orange bar trails the
 blue one by about a file. "Copying & Verifying" is the setting's name and no longer appears as a
 status:
-- The live panel's headline reads **Copying**, then **Verifying copies** once every copy is written
+- The live panel's stage reads **Copying & Verifying** with inline verification, where each file is checked as it lands, and **Verifying** once only checking is left; with verification after the copy it reads **Copying**, then **Verifying** (3.0.14 build 112)
 - The card row and the queue list read `Copied 82% · Verified 75%`
 - The menu bar shows the same two bars and figures
 - Session log lines still record `phase=copying+verifying` and `copying & verifying NN%`
@@ -2700,30 +2813,36 @@ totals beside them — count the same thing, and they match the activity log's
 Once checking has begun, copied and verified are counted apart: `3 / 3 copied · 1 / 3 verified`.
 With inline verification each file is read back from each destination after it is written. For a
 large file that takes minutes, so when every copy is written and only checking is left, the headline
-turns orange and reads **Verifying copies · NN%**. The bar then shows the check, and the time left is
+turns orange and reads **Verifying**. The bar then shows the check, and the time left is
 the check's. The headline rounds down and does not show 100% until every copy is checked (3.0.12
 build 104; before, it rounded up and could sit at 100% for the whole check).
 
-Two bars show both steps at once (3.0.12 build 107): **Copied** in blue, how much of the card is
-written, and **Verified** in orange, how much is read back and checked. The big number is the
-Verified figure, so 100% means written and checked. It is green (3.0.13 build 108), the colour of
-neither stage. With verification after the copy, the orange
-bar fills once the blue one is full; with verification off there is only the blue bar and the
-number is the Copied figure. In a multi-card run the bars are the current card's, and the line
-under the headline gives the run: `Card 2 of 4 · run 41% · 3m left in run`.
+Every number in the panel covers **the whole run**, every card and every destination
+(3.0.14). One bar shows both steps (build 110): how much is written, in light blue, and over it
+how much is read back and checked, in green, labelled `Copied 92% · Verified 78%`. The written fill
+runs ahead and the checked fill follows it. Both move left to right once, across all the cards,
+and do not start again when a new card begins. A card counts by its
+size, so a large card moves them further than a small one. The big number counts copying and
+checking as half the job each (build 112): `Copied 35% · Verified 0%` reads 17%. It rises from
+the first byte, and 100% means every card is written and checked. (Build 111 showed the Verified
+figure alone, which sat at 0% while a large first clip was written.) It is green (3.0.13 build 108),
+the colour of neither stage, and it stays below 100% while a card is still waiting. With
+verification after the copy, the green fill catches up once each card's blue share is written;
+with verification off there is only a blue fill and the number is the Copied figure.
 
-Proxies are made after each card is copied, and several cards can be encoding at once. A purple
-**Making proxies** bar at the top of the window covers all of them: `3 of 9 files`, how many are
-encoding at once, the percent, the time left and the clip being encoded now. It is measured by
-file size, so one long clip and twenty short ones move it in proportion to the work. A card joins
-the total when its copy finishes, so the total can grow while earlier cards encode. When every
-proxy is made the bar turns green and reads **Proxies made**. The menu bar shows the same total.
-Each card's **Artifacts** rows still have the detail (3.0.12 build 106).
+Before 3.0.14 the big number and both bars were the current card's and went back to 0 with each
+card. On cards holding a few large clips that looked like a count for each file.
 
-Sources copy one after another, so the main bar reaching 100% means the current card is
-done, not the run. The `Source N of M` label and the second, quieter **All sources** bar —
-which weights each source by its scanned size — appear only when more than one source is
-staged.
+Proxies are made after each card is copied, and several cards can be encoding at once. While
+copying, a second bar, **Proxies** in purple, covers all of them. It says `waiting` until the
+first card's proxies start, so it trails the copy. It counts files: `10 of 18 · 55%`. A card's
+proxies join the total when its copy finishes, so while a card is still copying it says
+`10 of 18 · 1 card still copying` instead of a percent, and the bar can step back a little when that
+card joins (build 110; it was weighted by size, and a card of two long clips took it from 48% to 0%).
+Once the copy is over, proxies still being made show as one line above the card tiles:
+**Making proxies**, the files, a small bar, the percent and the time left. When every proxy is
+made it turns green and reads **Proxies made**. The menu bar shows the same total. Each card tile's
+details have the per-artifact rows (3.0.12 build 106).
 
 ### After the copy, while background work continues
 
@@ -2758,9 +2877,9 @@ the height it needs instead of reserving most of the window.
 
 ### Reusing a card reader in the same run
 
-The completed source remains in **Completed This Run / Completed Sources** after its copy. Read the
-verdict first: **copied & verified / Ready to eject** means its required trust work and minimum-copy
-policy passed; an amber verdict names what still needs review. Use **Eject** on the completed source,
+The completed source remains as a card tile after its copy. Read the badge first: a green thumbs-up
+means its required trust work and minimum-copy policy passed; an orange triangle names, in the
+tooltip and details, what still needs review. Use **Eject** in the tile's right-click menu or details,
 or enable **Auto-eject completed source cards** for clean card sources. CopyTrust does not offer the
 same unqualified eject while a source is active, and a failed eject leaves the source visible.
 
@@ -2770,7 +2889,7 @@ card's Volumes tile. Enforced naming opens for the new card before it can start.
 it joins the current run and auto-advances even while the prior card's proxies, reports or P5 job are
 still active. For different drives it is a separate queued batch.
 
-The earlier card's completed row, verdict, receipt and copy-map evidence stay in the session after
+The earlier card's tile, verdict, receipt and copy-map evidence stay in the session after
 the physical card is removed. **Clear Done** clears completed queue rows from the display; it does
 not decide whether a card is safe to eject.
 
@@ -2779,7 +2898,7 @@ not decide whether a card is safe to eject.
 The queue manager replaces the two side-by-side panels with a single full-width panel showing:
 - A **running row** for the active copy — status icon, source name, arrow, destination names, preset badge, and live progress bar
 - **Queued rows** for staged batches — each showing source, destinations, preset, and status
-- **One line per source** under the running row when the run has more than one source
+- **One chip per card** in the progress panel when the run has more than one card: done, copying with its own share, or waiting
 - **Completed/failed rows** that remain until manually cleared or auto-pruned after 24 hours
 - A **drop target strip** directly under the running card for dragging volumes from the Volumes pool
 
@@ -2788,19 +2907,27 @@ The queue manager replaces the two side-by-side panels with a single full-width 
 The running row **opens its progress panel by default** (2.7.3). Click the summary line
 to collapse or reopen it; the choice is remembered. The panel shows:
 
-- The card's **Verified** percentage at a glance (its **Copied** percentage with verifying off), with the stage — `Copying` or `Verifying copies` — and two bars, **Copied** and **Verified**
-- Copy speed and estimated time remaining, and beside them bytes transferred and the
+- The run's percentage at a glance, copying and checking as half each (the **Copied** percentage with verifying off), with the stage, `Copying & Verifying`, `Copying` or `Verifying`, and the file being worked on
+- One speed and one time left, both for the run, and beside them bytes done of the run's total and the
   file-copy count
-- A full-width progress bar for the run
-- **One row per destination**, each with its own progress, speed and verification state
+- The run's bar, written and checked on one track, and **Proxies** when proxies are on
+- A **Cards** line when there is more than one card, closed by default (`2 of 3 done · Canon running`); open, a chip per card
+- **One row per destination** only when there are two or more, each with its own progress, speed
+  and verification state. With one destination the row repeated the bars, so it is left out
 - **Files** — every file as it lands and again as it passes: a blue arrow for copied, a
   green check for verified, a red cross for failed, with a running
   `copied · verified · failed` count. The list fills at every verification level, not only
-  inline
-- `Open Full Progress`, `Reveal Log` and `Cancel`
+  inline. **Reveal Log** is on the same line
 
-An icon-only **Progress** button in the bottom action bar opens the full progress sheet on
-demand. The progress sheet does not auto-open when a copy starts — this panel is the
+When the run is over the panel stays, bars full, until End Session (build 112): the stage reads
+**Copied & Verified** (or **Finished with problems** in orange when a card stopped or failed), the
+time reads `took 4m 12s`, and the proxy bar keeps filling while proxies are made. Before, the panel
+disappeared the moment the last file was checked.
+
+While the panel is open the running row is just its title; collapsed, it shows the run's speed,
+file copies, `Copied · Verified` and a small green bar. **Cancel Copy** and an icon-only
+**Progress** button are in the bottom action bar; the button opens the full progress sheet on
+demand. The bottom bar shows the speed and the current file only while the panel is collapsed. The progress sheet does not auto-open when a copy starts — this panel is the
 primary view, and the activity log stays closed unless you ask for it.
 
 ### Runs with more than one source
