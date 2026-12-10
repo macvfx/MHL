@@ -1,8 +1,8 @@
 # CopyTrust User Guide
 
 Date: 2026-10-28
-Release status: **3.0.14 build 122**, the current beta. CopyTrust, Drop Verify and Folder Copy Compare are released together and
-carry the same version and build. What changed in each release is in the release notes and the CHANGELOG, and inside the app under Help ▸ What's New in CopyTrust.
+Release status: **3.0.14 build 123**, the current beta. CopyTrust, Drop Verify and Folder Copy Compare are usually released together
+with the same version and build; build 123 is CopyTrust alone, and the other two stay at build 122. What changed in each release is in the release notes and the CHANGELOG, and inside the app under Help ▸ What's New in CopyTrust.
 
 **Shooting away from the facility?** `CopyTrust_OffSite_Workflow.md` is the running order for a card
 copied to a drive on location and that drive ingested at the facility, with the folders, files and
@@ -24,11 +24,14 @@ This guide describes the main ways to use the app today and when each method mak
 - A **source** is a camera card or upstream verified copy.
 - A **destination** is where CopyTrust writes the copy.
 - In a normal session, **every loaded source copies to every loaded destination**.
-- With **two or more destinations**, a **Copy** switch appears above the destination list with
-  one decision on it: **Simultaneously** or **In series**. That switch is the only thing that
-  chooses between a fan-out and a relay chain.
-- There is **one Start button**, always labelled `Start`. It runs whatever the Copy switch says,
-  and always shows the pre-copy review first.
+- With **two or more destinations**, a **Copy** switch appears in the Destinations header, as two
+  orange icons: **Simultaneously** (branching arrows) or **In series** (arrows in a line). Hover it
+  for what each does. That switch is the only thing that chooses between a fan-out and a relay
+  chain. (Before build 123 it was a labelled box above the destinations; the series chain and the
+  fastest-drive advice now sit under the destination tiles, and so do a naming preset's banners,
+  so the source and destination tiles start level.)
+- There is **one Start button**, always labelled `Start`. It runs whatever the Copy switch says.
+  The pre-copy review opens first only when something needs a look (build 123).
 - A **relay chain** (`In series`) means the verified output from one destination becomes the
   source for the next step. The source is read **once**.
 - A **fan-out** (`Simultaneously`) copies to every destination at the same time. The source is
@@ -182,7 +185,9 @@ In Volumes, **Eject All** and **Refresh** are icons too; hover for their names.
   one status line.
   For a source that is the size and file count, *Scanning…*, or the copy's progress; under enforced
   naming, the project too (orange *No project yet* until it has one). For a destination it is the
-  free space and whether the queued cards fit (**Fits**, **Tight**, **Won't fit**). A corner badge appears only when something needs a
+  free space, green when the queued cards fit, or **Tight** or **Won't fit** in orange or red
+  (build 123; it said **Fits** too before). A long name wraps to two lines and is cut in the middle
+  after that; hover it for the full name and path. A corner badge appears only when something needs a
   look: a preflight warning, a slow connection, a missing drive, a failed copy, or a card still
   needing its project. In series, a number in the other corner is the stop. Small text tags under a
   destination say what is on: **P5**, **Proxies**, **Off site**, **Overflow**.
@@ -221,9 +226,9 @@ How to do it:
 2. Add destination `B`.
 3. Add destination `C`.
 4. Leave the `Copy` switch on `Simultaneously` (the default).
-5. Click `Start`, then confirm the pre-copy review. Since 2.8.7 it is the only window: the active
-   Camera Card exclusions and any folders CopyTrust will create — one row per destination — are
-   sections of it, and it appears for them even when the routine review is switched off.
+5. Click `Start`. If the pre-copy review opens, confirm it. Since 2.8.7 it is the only window: the
+   active Camera Card exclusions and any folders CopyTrust will create — one row per destination —
+   are sections of it. Since build 123 it opens only when it has something to say.
 
 What CopyTrust does:
 - it treats this as one ingest session
@@ -325,7 +330,9 @@ Right-clicking a queue row offers:
 
 Right-click on destination rows:
 - The context menu offers **Reveal in Finder** and **Remove Destination** for any destination at
-  any time. It no longer carries a relay-chain action — the `Copy` switch is the one place that
+  any time. Under a naming preset, Reveal opens the folder the next card will be copied into, or
+  the deepest part of it that exists yet (the project folder, say), rather than the top of the
+  volume (build 123). It no longer carries a relay-chain action — the `Copy` switch is the one place that
   choice is made.
 
 Destination Sort and relay chains:
@@ -487,9 +494,17 @@ staged (its volume is not mounted) is warned about the same way.
 
 Click **Start Copy** to proceed or **Cancel**
 to fix the settings first. It appears only when you start a new session — an
-auto-advanced next card or a resumed copy is never interrupted. Turn it off (or
-back on) in **Settings → Post-Copy → Before Copy**, or tick "Don't ask again" in
-the sheet itself.
+auto-advanced next card or a resumed copy is never interrupted.
+
+**It opens only when something needs a look** (3.0.14 build 123): a workflow warning, a notice to
+confirm (P5 or proxies with no destination chosen, a copy P5 could not archive), active Camera Card
+exclusions, folders to create or a delivery note, or a drive that will be skipped for space. When
+it would only have said the copy is all clear, Start starts the copy. The session log records
+`precheck clear … review=skipped`.
+
+To see it before every copy anyway, turn on **Settings → Post-Copy → Before Copy → Always show the
+pre-copy review**. It is this Mac's choice: presets no longer set it (every preset used to switch it
+on), and on the first launch of build 123 the old stored value was reset to off.
 
 The **Session Summary** (Review Summary) has a **Proxies** block: whether proxies were made and
 on which destination, per card, and whether they reached each proxies-only destination — or that
@@ -653,6 +668,16 @@ CopyTrust validates the destination before any file transfer begins.
 ### Duplicate subfolder names are blocked before copy starts
 
 If two pending sources would render to the same destination subfolder name (e.g. both use the same naming template and resolve to `Example_Project/A001`), `Start` is blocked. The blocked-start message tells the operator which sources conflict and points to the source alias, prefix, or naming template as the fix path.
+
+**Filename conflicts with proxies.** When proxies are on, `Start` first compares each card's video
+clips, by name without the extension, with the other staged cards and with the video files already
+in the proxy folder. Final Cut relinks a proxy by that name, so two different clips with one name
+in one proxy folder relink to whichever it finds first. A sidecar beside a clip (`.XML`, `.CPF`)
+is never counted, on the card or in the proxy folder (the proxy-folder side counted every file
+before build 123). The alert offers **Rename the Affected Source**, **Rename Every Source**,
+**Proceed Anyway** (writes a conflict report) and **Cancel**. Since build 123 it names the files
+already in the proxy folder: if they are this card's own proxies from an earlier copy, they are the
+same clips, and Proceed Anyway is safe.
 
 ### Fresh ingests cannot merge silently into existing folders
 
