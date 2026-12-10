@@ -1,7 +1,7 @@
 # 3.0.14 Build 122 — CopyTrust, Drop Verify and Folder Copy Compare — beta (pre-release)
 
 2026-12-10 · One release carries three apps, all at 3.0.14 build 122, so each app's update check sees one version. Each app is its
-own `.dmg` with its own `.sha256.txt`; one more `.dmg` holds all three. It includes builds 109 to 121, which were not published, and
+own `.dmg` with its own `.sha256.txt`. This release has no combined `.dmg` of all three. It includes builds 109 to 121, which were not published, and
 everything in the 3.0.13 build 108 pre-release (`RELEASE-NOTES-3.0.13-b108.md`), which it replaces.
 
 This is a pre-release: an app's update check offers only the latest full release, so install it from the releases page.
