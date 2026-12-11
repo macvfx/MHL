@@ -1,7 +1,7 @@
 # CopyTrust User Guide
 
 Date: 2026-10-28
-Release status: **3.0.14 build 124**, the current beta. CopyTrust, Drop Verify and Folder Copy Compare are usually released together
+Release status: **3.0.15 build 126**, the current beta. CopyTrust, Drop Verify and Folder Copy Compare are usually released together
 with the same version and build; builds 123 and 124 are CopyTrust alone, and the other two stay at build 122. What changed in each release is in the release notes and the CHANGELOG, and inside the app under Help ▸ What's New in CopyTrust.
 
 **Shooting away from the facility?** `CopyTrust_OffSite_Workflow.md` is the running order for a card
@@ -736,7 +736,7 @@ CopyTrust posts native macOS notifications for key events so you can walk away d
 | Event | Default | What it means |
 |-------|---------|---------------|
 | Copy Complete | On | A source finished copying and verifying to all destinations |
-| Copy Failed | On | A copy failed or was cancelled |
+| Copy Failed | On | A copy failed or was cancelled. A copy that ran to the end with some files missing says "Copy Finished — Check Files" instead, with how many of how many files were not copied and why; the card's details name them |
 | Volume Disconnect | On | A destination drive or NAS disconnected mid-session |
 | Volume Reconnect | On | A previously disconnected destination is available again |
 | Auto-Resume Started | On | CopyTrust is automatically resuming after a volume reconnect |
