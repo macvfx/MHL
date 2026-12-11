@@ -8,13 +8,15 @@ one engine and one release.
 
 - **Latest:** [3.0.9 Build 88](https://github.com/macvfx/MHL/releases/latest) — the release each
   app's update check offers. Notes: [RELEASE-NOTES-3.0.9-b88.md](releases/RELEASE-NOTES-3.0.9-b88.md).
-- **Pre-release:** **CopyTrust 3.0.15 Build 127**, and **Drop Verify and Folder Copy Compare 3.0.14
+- **Pre-release:** **CopyTrust 3.0.15 Build 129**, and **Drop Verify and Folder Copy Compare 3.0.14
   Build 122**, on the [releases page](https://github.com/macvfx/MHL/releases). Install from there;
   update checks do not offer pre-releases. New in CopyTrust 3.0.15: a file name starting with `~` is
   copied, a copy with missing files names them and says how many of how many, and the receipt records
   drives a card was not written to and the exclusions in force. Notes:
   [RELEASE-NOTES-3.0.15-b126.md](releases/RELEASE-NOTES-3.0.15-b126.md); build 127 brings What's New
-  and Help up to 3.0.15: [RELEASE-NOTES-3.0.15-b127.md](releases/RELEASE-NOTES-3.0.15-b127.md). Build 124: a line under the
+  and Help up to 3.0.15: [RELEASE-NOTES-3.0.15-b127.md](releases/RELEASE-NOTES-3.0.15-b127.md); build 129
+  reminds you to pick a P5 archive plan without its own previews or metadata:
+  [RELEASE-NOTES-3.0.15-b129.md](releases/RELEASE-NOTES-3.0.15-b129.md). Build 124: a line under the
   destinations says what Start will do in both copy modes:
   [RELEASE-NOTES-3.0.14-b124.md](releases/RELEASE-NOTES-3.0.14-b124.md). Build 123: the review
   before a copy opens only when something needs a look, the setup panels line up, and Reveal on a

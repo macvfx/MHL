@@ -1,7 +1,7 @@
 # CopyTrust User Guide
 
 Date: 2026-10-28
-Release status: **3.0.15 build 127**, the current beta. CopyTrust, Drop Verify and Folder Copy Compare are usually released together
+Release status: **3.0.15 build 129**, the current beta. CopyTrust, Drop Verify and Folder Copy Compare are usually released together
 with the same version and build; builds 123 and 124 are CopyTrust alone, and the other two stay at build 122. What changed in each release is in the release notes and the CHANGELOG, and inside the app under Help ▸ What's New in CopyTrust.
 
 **Shooting away from the facility?** `CopyTrust_OffSite_Workflow.md` is the running order for a card
@@ -1192,6 +1192,15 @@ topology charts.
 CopyTrust labels and refuses any plan whose P5 details say it deletes source
 files. Use a non-deleting archive plan for camera originals.
 
+**Use a plan with no preview generation and no metadata step of its own.** CopyTrust
+attaches the previews (see Previews below) and writes the CT metadata fields itself. A
+plan that generates its own previews replaces CopyTrust's: in a 3.0.15 test the archived
+entries ended up with the plan's previews, while the CT fields stayed. A plan with its own
+metadata step can likewise overwrite fields or add its own beside CopyTrust's. P5's REST
+interface does not report a plan's preview or metadata settings, so CopyTrust cannot check
+this; Settings → P5 Archive shows the reminder under **Archive Plan**. Check the plan in P5,
+or make a plan just for CopyTrust with both turned off.
+
 The **metadata keys** button reads **Check Metadata Keys** while the CopyTrust keys
 are present (or not yet checked), and **Install Missing Metadata Keys…** only after a
 check found some missing; the label beside it says which.
@@ -1215,6 +1224,9 @@ check found some missing; the label beside it says which.
 
 Settings → P5 Archive → **Previews** sets the thumbnail CopyTrust attaches to each
 archived entry as its P5 preview (3.0.10 build 92).
+
+The archive plan must not make previews of its own; if it does, they replace the ones
+CopyTrust attached (see Configure P5).
 
 - **Attach a preview to each archived file**: off by default while this is in testing. While it is off, the size, source, proxy and staging settings below it are dimmed: they take effect only once it is on (3.0.11 build 100). Make Test Preview… stays usable, to try a size first. With P5 archive on, the pre-start check shows a **P5 previews** badge — `off`, or the size, source and whether proxies get their own — and the session log carries it as `p5Previews=` on the copy line; with Attach off the log also says `stage=previews state=off` after the archive job.
   When on, CopyTrust makes and attaches the previews after P5 reports the archive job
