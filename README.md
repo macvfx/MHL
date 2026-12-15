@@ -8,9 +8,12 @@ one engine and one release.
 
 - **Latest:** [3.0.9 Build 88](https://github.com/macvfx/MHL/releases/latest) — the release each
   app's update check offers. Notes: [RELEASE-NOTES-3.0.9-b88.md](releases/RELEASE-NOTES-3.0.9-b88.md).
-- **Pre-release:** **CopyTrust 3.0.16 Build 132**, and **Drop Verify and Folder Copy Compare 3.0.14
+- **Pre-release:** **CopyTrust 3.0.18 Build 135**, and **Drop Verify and Folder Copy Compare 3.0.14
   Build 122**, on the [releases page](https://github.com/macvfx/MHL/releases). Install from there;
-  update checks do not offer pre-releases. New in CopyTrust 3.0.16: Tools → History Report…, a report
+  update checks do not offer pre-releases. New in CopyTrust 3.0.18: charts in the History Report
+  (footage, cards, copy speed per drive, verification, file size; click a bar for its sessions), an
+  index that makes the report open quickly, and receipts that record how each card and drive was
+  connected: [RELEASE-NOTES-3.0.18-b135.md](releases/RELEASE-NOTES-3.0.18-b135.md). New in CopyTrust 3.0.16: Tools → History Report…, a report
   of past copies from the receipts — a Full report with names and, optionally, where each card was
   copied from and to, or a Trends report with no names to share:
   [RELEASE-NOTES-3.0.16-b132.md](releases/RELEASE-NOTES-3.0.16-b132.md). New in CopyTrust 3.0.15: a file name starting with `~` is

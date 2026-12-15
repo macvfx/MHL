@@ -1,7 +1,7 @@
 # CopyTrust User Guide
 
 Date: 2026-10-28
-Release status: **3.0.16 build 132**, the current beta (pre-release). CopyTrust, Drop Verify and Folder Copy Compare are usually released together
+Release status: **3.0.18 build 135**, the current beta (pre-release). CopyTrust, Drop Verify and Folder Copy Compare are usually released together
 with the same version and build; builds 123 and 124 are CopyTrust alone, and the other two stay at build 122. What changed in each release is in the release notes and the CHANGELOG, and inside the app under Help ▸ What's New in CopyTrust.
 
 **Shooting away from the facility?** `CopyTrust_OffSite_Workflow.md` is the running order for a card
@@ -1088,6 +1088,23 @@ receipts CopyTrust already saves after every session and never changes them.
   copy and records no separate time. Average file size is footage ÷ files. Largest and smallest
   file (not counting empty files) come from each card's manifest; older sessions or folders from
   another Mac may have none, and the report says how many sources the figures cover.
+- **Charts** *(from 3.0.18)*. The switch at the top of the window changes between **Sessions**
+  and **Charts**. Charts draws the sessions ticked in the date range, per day, week, month or year:
+  footage, cards and sessions, copy speed per drive, verification, and file size. Hover a bar or
+  point to read its values; click it to list the sessions behind it. **Show in Sessions** shows
+  only those in the session list (**Show All** brings the rest back); **Show Receipts in Finder**
+  selects their receipt files.
+- **Connection** *(from 3.0.18)*. Each receipt records how every card and drive was connected
+  (USB and its link speed, port and hubs; network; internal), under `link`.
+- **The history index** *(from 3.0.17)*. The window keeps an index of what it has read
+  (`history.sqlite` in CopyTrust's Application Support folder), so reopening reads only receipts
+  that are new or changed. The line under Sources says how many files it holds and what was read.
+  **Refresh** reads anything new; **Rebuild Index** reads everything again. The receipts are never
+  changed, and unticked sessions stay unticked. When the external folder is offline, its sessions
+  are still shown as last read, with a note giving the date, and reports made then say so.
+- **Test runs** *(from build 133)*. **Leave out test runs** is on by default: sessions copied only
+  from macOS temporary folders (`/var/folders/…`) are CopyTrust's own automated tests, and are
+  hidden from the list and the reports. The line above the list says how many were left out.
 - **Folder paths** *(from build 132)*. With **Full** chosen, **Include folder paths** is ticked by
   default. The report then ends with **Copies: where each card went**: for every card-to-drive copy,
   the folder it was copied from and the exact folder it was delivered to, taken from the card's
@@ -1095,7 +1112,7 @@ receipts CopyTrust already saves after every session and never changes them.
   *(destination folder)*. The Cards and Copies CSVs gain the same paths. Untick it for a Full
   report with no paths at all; the choice is remembered. The Trends report never has paths.
 - **Saving.** HTML and CSV are saved automatically on this Mac, in CopyTrust's Application Support
-  folder under `reports`, and, when the external folder is set, in `CopyTrust_History_Reports`
+  folder under `reports`, and, when the external folder is set, in `Reports` beside its `Receipts` folder (build 132 used `CopyTrust_History_Reports`)
   inside it, full reports included. **Save PDF…** makes a PDF where you choose. Each file's name
   gives the kind, the range and when it was made, never a name.
 
