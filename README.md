@@ -8,9 +8,12 @@ one engine and one release.
 
 - **Latest:** [3.0.9 Build 88](https://github.com/macvfx/MHL/releases/latest) — the release each
   app's update check offers. Notes: [RELEASE-NOTES-3.0.9-b88.md](releases/RELEASE-NOTES-3.0.9-b88.md).
-- **Pre-release:** **CopyTrust 3.0.15 Build 129**, and **Drop Verify and Folder Copy Compare 3.0.14
+- **Pre-release:** **CopyTrust 3.0.16 Build 132**, and **Drop Verify and Folder Copy Compare 3.0.14
   Build 122**, on the [releases page](https://github.com/macvfx/MHL/releases). Install from there;
-  update checks do not offer pre-releases. New in CopyTrust 3.0.15: a file name starting with `~` is
+  update checks do not offer pre-releases. New in CopyTrust 3.0.16: Tools → History Report…, a report
+  of past copies from the receipts — a Full report with names and, optionally, where each card was
+  copied from and to, or a Trends report with no names to share:
+  [RELEASE-NOTES-3.0.16-b132.md](releases/RELEASE-NOTES-3.0.16-b132.md). New in CopyTrust 3.0.15: a file name starting with `~` is
   copied, a copy with missing files names them and says how many of how many, and the receipt records
   drives a card was not written to and the exclusions in force. Notes:
   [RELEASE-NOTES-3.0.15-b126.md](releases/RELEASE-NOTES-3.0.15-b126.md); build 127 brings What's New

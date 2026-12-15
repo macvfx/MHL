@@ -1,7 +1,7 @@
 # CopyTrust User Guide
 
 Date: 2026-10-28
-Release status: **3.0.15 build 129**, the current beta. CopyTrust, Drop Verify and Folder Copy Compare are usually released together
+Release status: **3.0.16 build 132**, the current beta (pre-release). CopyTrust, Drop Verify and Folder Copy Compare are usually released together
 with the same version and build; builds 123 and 124 are CopyTrust alone, and the other two stay at build 122. What changed in each release is in the release notes and the CHANGELOG, and inside the app under Help ▸ What's New in CopyTrust.
 
 **Shooting away from the facility?** `CopyTrust_OffSite_Workflow.md` is the running order for a card
@@ -1050,6 +1050,7 @@ completed cards. Run a check from the menu and the section opens with its progre
 | **This Session** | Deep Compare Files, Review Deep Compare Results, Re-Verify Destinations, Retry MHL Export, Verify Using MHL…, Rename Bad MHL (only when an MHL file itself could not be read), Retry Contact Sheet |
 | **Check With Another App** | **Open MHL in MHL Verify** ▸ each of this session's MHLs, or Choose MHL…; **Compare Two MHLs in MHL Verify** ▸ the same card on two destinations, or the manifest a card arrived with against a destination's, or Choose Two MHLs…; **Check Folder in Drop Verify** ▸ each delivered folder, or Choose Folder…; **Compare in Folder Copy Compare** ▸ each card against its delivered folder, or Choose Two Folders… |
 | **Media and Setup** | **Inspect Media File…**, **Check ffmpeg, ffprobe and ExifTool…**, **Test P5 Connection** |
+| **History** | **History Report…** (from 3.0.16) |
 | **Receipts and Logs** | Reveal Receipts, Reveal Manifest, Reveal Session Log, Reveal Export Folder, Export Logs…, Export Sanitized Logs… (these were in the Window menu up to 3.0.7) |
 
 The other apps are a second opinion that does not share CopyTrust's copy run: MHL Verify re-hashes
@@ -1061,6 +1062,45 @@ mounted)* otherwise. Drop Verify asks before stopping a folder it is already che
 **Compare Two MHLs** opens MHL Verify's comparison with both files already loaded and compared. It
 needs MHL Verify 2.7.0 or later; an older copy is offered the two files to read, and its own
 Compare button takes it from there.
+
+**History Report…** *(new in 3.0.16)* shows what CopyTrust has copied over time. It reads the
+receipts CopyTrust already saves after every session and never changes them.
+
+- **Sources.** This Mac's receipts, and optionally an **external folder**: one several ingest Macs
+  export receipts to, such as a team NAS. **Use Evidence Export Folder** picks the folder set in
+  Settings for the external evidence export; **Choose…** picks another. When it is set and
+  reachable it is read together with this Mac's receipts, and the same session found in both places
+  counts once. When it is not reachable the window says so and reads this Mac's receipts alone.
+- **Date range and sessions.** Pick Last 7 days, Last 30 days, This year, All or Custom. The window
+  says what it found ("Found 42 sessions, 97 cards, 3.1 TB of footage from 2 sources") and lists
+  the sessions. Untick test runs and rehearsals; filter by host, operator, card or version and use
+  Select All or Select None on what is shown. **An unticked session stays unticked** in later
+  reports on this Mac; **Show excluded** shows or hides them.
+- **Two reports.** **Full** lists sessions, cards, drives and copies with problems by name, for this
+  Mac. **Trends** gives totals per day, week, month or year (sessions, sources, files and footage
+  ingested, data written across all drives, verified, failed and not verified copies, copy and
+  verify speed, average, largest and smallest file) and carries **no names**: no host, operator,
+  card, drive, project, path or id. It is the one to share. Both say how many sessions were left
+  out.
+- **Speed and file sizes** *(from build 131)*. Copy speed is all the data copied ÷ all the time
+  spent copying, so a pile of small test copies does not drag it down the way a median of copies
+  did. Verify speed counts read-back verification only: inline verification hashes during the
+  copy and records no separate time. Average file size is footage ÷ files. Largest and smallest
+  file (not counting empty files) come from each card's manifest; older sessions or folders from
+  another Mac may have none, and the report says how many sources the figures cover.
+- **Folder paths** *(from build 132)*. With **Full** chosen, **Include folder paths** is ticked by
+  default. The report then ends with **Copies: where each card went**: for every card-to-drive copy,
+  the folder it was copied from and the exact folder it was delivered to, taken from the card's
+  manifest. Older sessions without one show the destination folder chosen for the session, marked
+  *(destination folder)*. The Cards and Copies CSVs gain the same paths. Untick it for a Full
+  report with no paths at all; the choice is remembered. The Trends report never has paths.
+- **Saving.** HTML and CSV are saved automatically on this Mac, in CopyTrust's Application Support
+  folder under `reports`, and, when the external folder is set, in `CopyTrust_History_Reports`
+  inside it, full reports included. **Save PDF…** makes a PDF where you choose. Each file's name
+  gives the kind, the range and when it was made, never a name.
+
+Files ingested counts each file once: a card copied to two drives is its files, not twice them.
+Data written to all drives is shown separately as copies.
 
 **Inspect Media File…** shows what every metadata source reads from one file, side by side:
 AVFoundation (or ImageIO for a still), the camera's sidecar, ExifTool (shown even when it is
