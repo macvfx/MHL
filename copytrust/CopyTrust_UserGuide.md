@@ -1,8 +1,8 @@
 # CopyTrust User Guide
 
 Date: 2026-10-28
-Release status: **3.0.18 build 135**, the current beta (pre-release). CopyTrust, Drop Verify and Folder Copy Compare are usually released together
-with the same version and build; builds 123 and 124 are CopyTrust alone, and the other two stay at build 122. What changed in each release is in the release notes and the CHANGELOG, and inside the app under Help ▸ What's New in CopyTrust.
+Release status: **3.0.19 build 136**, the current beta and the Latest release. CopyTrust, Drop Verify and Folder Copy Compare are usually released together
+with the same version and build; builds 123 to 135 were CopyTrust alone, and 3.0.19 brings the other two back to the same build. What changed in each release is in the release notes and the CHANGELOG, and inside the app under Help ▸ What's New in CopyTrust.
 
 **Shooting away from the facility?** `CopyTrust_OffSite_Workflow.md` is the running order for a card
 copied to a drive on location and that drive ingested at the facility, with the folders, files and

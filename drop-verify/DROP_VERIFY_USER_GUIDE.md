@@ -1,6 +1,6 @@
 # Drop Verify User Guide
 
-Current app version: **v3.0.14 (Build 122 beta)**. Drop Verify is released together with CopyTrust and Folder Copy Compare, which carry the same build. Build 60 changes its exclusion defaults (see Exclusions). Version history is in the release notes.
+Current app version: **v3.0.19 (Build 136 beta)**. Drop Verify is released together with CopyTrust and Folder Copy Compare, which carry the same build. Build 60 changes its exclusion defaults (see Exclusions). Version history is in the release notes.
 
 ## External Codec Setup
 
@@ -227,7 +227,7 @@ Encoding is much slower than the other artifacts, which is why it is off by defa
 Drop Verify excludes:
 
 - hidden files by default
-- the **System** group by default (`.DS_Store`, `Thumbs.db`)
+- the **System** group by default (`.DS_Store`, `Thumbs.db`, and from 3.0.19 Synology's `@eaDir` folders, which hold thumbnail files named like the real clips)
 - anything else only if you tick it: from build 60 the Receipts & Manifests rows (`Receipts`, `Drop Verify_Receipts`, `CopyTrust_Receipts`, any `.mhl`, `contactsheet_`, `dropverify_`) start **unchecked**, like CopyTrust's
 - built-in or custom patterns enabled in Drop Verify Settings
 

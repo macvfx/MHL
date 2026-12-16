@@ -6,34 +6,23 @@ one engine and one release.
 
 ## Download
 
-- **Latest:** [3.0.9 Build 88](https://github.com/macvfx/MHL/releases/latest) — the release each
-  app's update check offers. Notes: [RELEASE-NOTES-3.0.9-b88.md](releases/RELEASE-NOTES-3.0.9-b88.md).
-- **Pre-release:** **CopyTrust 3.0.18 Build 135**, and **Drop Verify and Folder Copy Compare 3.0.14
-  Build 122**, on the [releases page](https://github.com/macvfx/MHL/releases). Install from there;
-  update checks do not offer pre-releases. New in CopyTrust 3.0.18: charts in the History Report
-  (footage, cards, copy speed per drive, verification, file size; click a bar for its sessions), an
-  index that makes the report open quickly, and receipts that record how each card and drive was
-  connected: [RELEASE-NOTES-3.0.18-b135.md](releases/RELEASE-NOTES-3.0.18-b135.md). New in CopyTrust 3.0.16: Tools → History Report…, a report
-  of past copies from the receipts — a Full report with names and, optionally, where each card was
-  copied from and to, or a Trends report with no names to share:
-  [RELEASE-NOTES-3.0.16-b132.md](releases/RELEASE-NOTES-3.0.16-b132.md). New in CopyTrust 3.0.15: a file name starting with `~` is
-  copied, a copy with missing files names them and says how many of how many, and the receipt records
-  drives a card was not written to and the exclusions in force. Notes:
-  [RELEASE-NOTES-3.0.15-b126.md](releases/RELEASE-NOTES-3.0.15-b126.md); build 127 brings What's New
-  and Help up to 3.0.15: [RELEASE-NOTES-3.0.15-b127.md](releases/RELEASE-NOTES-3.0.15-b127.md); build 129
-  reminds you to pick a P5 archive plan without its own previews or metadata:
-  [RELEASE-NOTES-3.0.15-b129.md](releases/RELEASE-NOTES-3.0.15-b129.md). Build 124: a line under the
-  destinations says what Start will do in both copy modes:
-  [RELEASE-NOTES-3.0.14-b124.md](releases/RELEASE-NOTES-3.0.14-b124.md). Build 123: the review
-  before a copy opens only when something needs a look, the setup panels line up, and Reveal on a
-  destination opens the delivery folder:
-  [RELEASE-NOTES-3.0.14-b123.md](releases/RELEASE-NOTES-3.0.14-b123.md).
-  Build 122 added camera cards added by themselves in Card mode, suggested destinations, an icon
-  view and simpler copy screens:
-  [RELEASE-NOTES-3.0.14-b122.md](releases/RELEASE-NOTES-3.0.14-b122.md); before that,
-  [RELEASE-NOTES-3.0.13-b108.md](releases/RELEASE-NOTES-3.0.13-b108.md). Everything since 3.0.9:
-  [CHANGES-3.0.9-b88-TO-3.0.11-b100.md](releases/CHANGES-3.0.9-b88-TO-3.0.11-b100.md) and the notes
-  that follow it.
+- **Latest:** [3.0.19 Build 136](https://github.com/macvfx/MHL/releases/latest), all three apps — the
+  release each app's update check offers. Folder Copy Compare's drop zones are full size on first
+  launch, and Drop Verify leaves out Synology `@eaDir` folders. Notes:
+  [RELEASE-NOTES-3.0.19-b136.md](releases/RELEASE-NOTES-3.0.19-b136.md).
+- **Coming from 3.0.9?** Everything since is in 3.0.19, including the History Report with charts
+  (CopyTrust 3.0.16–3.0.18), cards added by themselves in Card mode (3.0.14) and P5 clips and
+  metadata (3.0.10 onward). Each step has its notes: start with
+  [CHANGES-3.0.9-b88-TO-3.0.11-b100.md](releases/CHANGES-3.0.9-b88-TO-3.0.11-b100.md), then
+  [3.0.13-b108](releases/RELEASE-NOTES-3.0.13-b108.md),
+  [3.0.14-b122](releases/RELEASE-NOTES-3.0.14-b122.md),
+  [3.0.14-b123](releases/RELEASE-NOTES-3.0.14-b123.md),
+  [3.0.14-b124](releases/RELEASE-NOTES-3.0.14-b124.md),
+  [3.0.15-b126](releases/RELEASE-NOTES-3.0.15-b126.md),
+  [3.0.15-b127](releases/RELEASE-NOTES-3.0.15-b127.md),
+  [3.0.15-b129](releases/RELEASE-NOTES-3.0.15-b129.md),
+  [3.0.16-b132](releases/RELEASE-NOTES-3.0.16-b132.md) and
+  [3.0.18-b135](releases/RELEASE-NOTES-3.0.18-b135.md).
 
 Each app is its own `.dmg` with a `.sha256.txt`; one more `.dmg` holds all three. Universal (Apple
 silicon and Intel), signed and notarized.

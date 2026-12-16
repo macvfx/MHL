@@ -1,7 +1,7 @@
 # CopyTrust Quick Start
 
 Date: 2026-10-28
-Current testing release: `3.0.18 (Build 135 BETA)`, a pre-release; 3.0.9 Build 88 is the latest full release — see [Release Notes](../releases/README.md)
+Current release: `3.0.19 (Build 136 BETA)`, the Latest release — see [Release Notes](../releases/README.md)
 
 With two or more destinations, one **Copy** switch chooses `Simultaneously` or
 `In series`, and one button — always labelled **Start** — runs it. That is the
