@@ -30,6 +30,12 @@ the current destination row. The top diagram distinguishes:
 - an ordered source-to-relay chain;
 - one active source/destination followed by queued work.
 
+Since 3.0.14 build 123 the review opens only when it has something to say: a
+warning, a P5 or proxies notice, active exclusions, folders to create, or a drive
+that will be skipped for space. An all-clear copy starts at once.
+`Settings > Post-Copy > Always show the pre-copy review` brings it back for every
+copy on this Mac.
+
 Every destination has its own card showing source context, queue/relay step,
 verification, sorting and artifacts, plus explicit **Proxies** and **P5
 Archive** states. Review all cards before continuing. A P5 or proxy choice on a
@@ -40,7 +46,9 @@ later relay stop is included; it is not mistaken for an unselected workflow.
 | Control | When it appears |
 |--------|----------------|
 | `Start` | Source and destination loaded, no copy running — always the primary blue button, and always this label. Runs whatever the `Copy` switch says. |
-| `Copy: Simultaneously \| In series` | Segmented switch above the destination list, whenever two or more destinations are loaded. Disabled during a copy. |
+| `Copy: Simultaneously \| In series` | Two orange icons in the Destinations header (since build 123), whenever two or more destinations are loaded. Disabled during a copy. |
+| `Add Selected…` | Under Destinations while drives are offered (none ticked): asks for the folder on each ticked drive (`Copy Here`). Under Sources, `Add Selected` appears only when automatic card adding is off. |
+| Folder and drive buttons | In each panel header: the folder opens the Finder chooser, the drive a popover of mounted volumes. |
 | `Start Queue` | Queue section header: when workspace is empty and queue has items. Bottom bar: when workspace has content and queue has items (secondary style) |
 | `Queue Current Session` | Source and destination loaded, not in queue manager mode |
 | `Queue This Batch` | Source and destination loaded while a copy is running, not in queue manager mode |
@@ -161,11 +169,11 @@ Each queued session captures a **full snapshot** of the active mode's settings a
 ### Direct multi-destination copy
 Use this for `A -> B` and `A -> C`.
 
-1. Add one source.
-2. Add one or more destinations.
+1. Add one source. In Card mode a mounted camera card is added by itself.
+2. Add one or more destinations: tick them under Destinations, `Add Selected…`, choose the folder.
 3. With two or more destinations, leave the `Copy` switch on `Simultaneously` (the default).
-4. Confirm preflight is clean.
-5. Click `Start` and confirm the pre-copy review.
+4. Check the destination tiles: free space in green, or `Tight` / `Won't fit`.
+5. Click `Start`. If the pre-copy review opens, read it, then `Start Copy`.
 6. Use `Review & Verify` during the run if you want to inspect results without ending the session.
 7. When all work is done, click `Review Summary…`, then `End Session`. The window stays on
    the run until you do, so the artifacts still building and the review stay in front of you.
@@ -179,12 +187,13 @@ Expected result:
 
 Use this for two or more camera cards going to the same set of drives.
 
-1. Add every source card.
+1. Put the cards in. In Card mode each is added by itself; cards put in later are offered on one
+   line under Sources (`Add All`).
 2. Add the destinations they all share.
 3. Leave the `Copy` switch on `Simultaneously` — this describes the **destinations**, which are
    written in parallel. **Sources are always copied one after another.**
 4. Turn `Auto` on in the action bar so the next card starts by itself when the current one finishes.
-5. Click `Start` and confirm the pre-copy review.
+5. Click `Start`. If the pre-copy review opens, read it, then `Start Copy`.
 
 Expected result:
 - one card copies at a time, to all its destinations at once; the next card starts on auto-advance
@@ -244,8 +253,8 @@ Use this for `A -> B -> C` — camera card to drive to NAS.
 4. Check the `Stop 1` / `Stop 2` labels. Reorder with the up/down arrows if needed.
 5. Set `Archive to P5` and `Create proxies` on the rows you want them on. A new chain starts with
    P5 on the first stop and proxies on the last.
-6. Click `Start`. CopyTrust builds the chain and runs it in one action, so the pre-copy review
-   always appears.
+6. Click `Start`. CopyTrust builds the chain and runs it in one action. A new chain has P5 and
+   proxies on, so the pre-copy review opens for them (it opens whenever there is something to read).
 7. Confirm the pre-copy review, which shows the whole chain plus one card per stop.
 
 Once running, each leg appears in the queue panel:

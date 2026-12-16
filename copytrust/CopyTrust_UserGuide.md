@@ -48,30 +48,26 @@ This guide describes the main ways to use the app today and when each method mak
 
 ## Startup And Help
 
-CopyTrust now tries to keep startup guidance focused on the first real job instead of explaining every feature at once.
+What opens by itself: the **What's New** panel, once after each new version or build, listing
+what changed since the last published release. Nothing else opens at launch. (Before 3.0, Help
+opened on first use; it no longer does.)
 
-What happens on first use:
-- the in-app help sheet opens automatically
-- it starts on `Quick Start`
-- `Advanced Start` is there when you intentionally need a relay-chain workflow
+Help is under `Help > CopyTrust Help`. It opens on **Quick Start**, the order of work for an
+ordinary copy (corrected for the 3.0.14 start-up in 3.0.19):
 
-How to reopen help:
-1. Open `Help > CopyTrust Help`.
-2. Start on `Quick Start` for the simplest `A -> B` path.
-3. Use `Advanced Start` only when you are intentionally setting up a relay chain.
+1. Load your house preset first, if you use one; add the P5 password if you archive to P5.
+2. Choose Card or Folder in the toolbar. In Card mode the mounted camera cards are added as
+   sources by themselves.
+3. Tick the destinations offered (SAN, shares, drives), press **Add Selected…** and choose the
+   project folder on each.
+4. Read the destination tiles: free space in green, or **Tight** / **Won't fit**.
+5. Press **Start**. The pre-copy review opens only when something needs a look.
+6. Contact sheet PDF and EXIF / media CSV are per mode, in `Settings > Post-Copy`.
+7. Press **End Session** when every card is done; the summary stays until **Done**.
 
-What `Quick Start` focuses on:
-- add one source and one destination
-- confirm preflight is clean
-- decide whether you want contact sheet PDF, EXIF/media CSV, or both
-- confirm `ExifTool` if richer metadata is needed
-- if contact sheet PDF is enabled, confirm `ffmpeg` for `MXF` and `REDCINE-X / REDline` for `R3D`
-
-What `Advanced Start` focuses on:
-- add one source and two destinations, in the order you want them copied
-- set the `Copy` switch to `In series` for an ordered `A -> B -> C` path
-- set `Archive to P5` and `Create proxies` on the intended destination rows
-- leave this out of the way unless the session actually calls for relay copy
+**Advanced Start** covers two or more destinations, the `Copy` switch and relay chains;
+**Several Cards at Once** covers a run of several cards. The Quick Start in the public documentation
+(`CopyTrust_QuickStart.md`, with a PDF: the steps on one page, a diagram on the next) follows the same steps.
 
 ## Interface Size — making the text and controls larger
 
@@ -227,9 +223,10 @@ Use this when:
 - you do not need to free the card before the slower destination finishes
 
 How to do it:
-1. Add camera card `A` to the source side.
-2. Add destination `B`.
-3. Add destination `C`.
+1. Put camera card `A` in the reader. In Card mode it is added as a source by itself (see
+   *Getting started* above); in Folder mode, or with automatic adding off, add it by hand.
+2. Add destination `B`: tick it under Destinations, **Add Selected…**, choose the folder.
+3. Add destination `C` the same way.
 4. Leave the `Copy` switch on `Simultaneously` (the default).
 5. Click `Start`. If the pre-copy review opens, confirm it. Since 2.8.7 it is the only window: the
    active Camera Card exclusions and any folders CopyTrust will create — one row per destination —
