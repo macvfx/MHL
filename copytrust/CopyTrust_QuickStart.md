@@ -1,8 +1,10 @@
 # CopyTrust Quick Start
 
-The everyday Card-mode copy: the steps here, the same work as a diagram overleaf. More in
-**Help › CopyTrust Help** and `CopyTrust_UserGuide.md`. A beta: test on media you can afford to
-lose, and keep a separate, verified backup made by something else.
+This Quick Start explains the everyday Card-mode copy: the steps on this page, and the same
+workflow as a diagram on the next. For everything else, see **Help › CopyTrust Help** or the User
+Guide.
+
+CopyTrust is a beta. Test it on media you can afford to lose, and keep a separate, verified backup.
 
 ## Once, before the first copy
 
