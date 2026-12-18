@@ -1,8 +1,8 @@
 # CopyTrust User Guide
 
 Date: 2026-10-28
-Release status: **3.0.19 build 136**, the current beta and the Latest release. CopyTrust, Drop Verify and Folder Copy Compare are usually released together
-with the same version and build; builds 123 to 135 were CopyTrust alone, and 3.0.19 brings the other two back to the same build. What changed in each release is in the release notes and the CHANGELOG, and inside the app under Help ▸ What's New in CopyTrust.
+Release status: **CopyTrust 3.0.20 build 138** (beta, pre-release). The Latest release is **3.0.19 build 136** of all three apps. CopyTrust, Drop Verify and Folder Copy Compare are usually released together
+with the same version and build; builds 123 to 135 and 137 are CopyTrust alone. What changed in each release is in the release notes and the CHANGELOG, and inside the app under Help ▸ What's New in CopyTrust, which lists the ten newest builds and links to the full release notes on GitHub.
 
 **Shooting away from the facility?** `CopyTrust_OffSite_Workflow.md` is the running order for a card
 copied to a drive on location and that drive ingested at the facility, with the folders, files and
@@ -1042,6 +1042,12 @@ check (an MHL, receipt or log problem), a check running, or a result to read (a 
 re-verify, an MHL verification). A clean copy no longer adds the section, and its tools, below the
 completed cards. Run a check from the menu and the section opens with its progress and result.
 
+*From 3.0.20 build 138* the section starts with one sentence saying whether the copy worked, for
+example *Copy verified: all 5 files from 1 source match the originals*. **Follow-up recommended**
+appears only for an MHL problem. A receipt, external evidence export or session log problem is an
+orange note beginning *Receipts:* or *Session log:* that ends *The copied files are not affected*,
+and the header reads *Copy verified · receipt note*.
+
 | Section | Items |
 |---|---|
 | **This Session** | Deep Compare Files, Review Deep Compare Results, Re-Verify Destinations, Retry MHL Export, Verify Using MHL…, Rename Bad MHL (only when an MHL file itself could not be read), Retry Contact Sheet |
@@ -1266,7 +1272,7 @@ check found some missing; the label beside it says which.
   path it sends, so P5 archives the file under its real name; the metadata and receipts keep the
   real name too (3.0.10 build 93).
 - **Names with emoji.** P5's REST archive leaves such a file out without an error. CopyTrust does
-  not handle this yet; Settings ▸ Test ▸ P5 Archive Dry Run flags these names.
+  not handle this yet; Settings ▸ Self-Test ▸ P5 Archive Dry Run flags these names.
 - **Very large cards.** P5 refuses an archive request over 1 MB, which is about 2,000 files with
   their CopyTrust metadata. A bigger delivery goes as several archive jobs, sent one after another,
   each named "…, part 2 of 3: 900 files". The request and the completion receipt list every job and
@@ -2286,7 +2292,7 @@ Configure each mode independently:
 - **Settings > Card Copy** — card-specific settings plus the grouped Exclusions editor and Hidden Files toggle
 - **Settings > Folder Copy** — folder-specific settings plus the grouped Exclusions editor and Hidden Files toggle
 - **Settings > Post-Copy** — all artifact settings (contact sheet, EXIF CSV, HTML tree, destination sort) per mode via the Card/Folder picker at the top
-- **Settings > Test** — built-in test harness to validate settings for either mode (see [Test Harness](#test-harness) below)
+- **Settings > Self-Test** — try a copy with sample files to check either mode's settings (see Self-Test below)
 
 Shared settings (not per-mode): operator name, external codecs, notifications, appearance, destination sets, receipt export.
 
@@ -3101,19 +3107,19 @@ The preset is saved with the queued session item and persists across app restart
 - To stage the next job while a copy runs, load sources and destinations, then click **Queue This Batch**.
 - Check the menu bar icon for copy progress without switching to the CopyTrust window.
 - Use `Help > CopyTrust Help` any time you want the in-app startup checklist again.
-- Use **Settings > Test** to validate that your current Card or Folder settings produce the expected results before running a real ingest.
+- Use **Settings > Self-Test** to check that your current Card or Folder settings do what you expect before copying a real card.
 
-## Test Harness
+## Self-Test
 
-The built-in test harness (Settings > Test) generates controlled fixture files and runs the real copy engine to validate that naming, verification, exclusions, file prefix, and destination sort work as configured. It uses the same `IngestEngine.executeCopy` path as a real ingest — the only difference is the synthetic source files.
+**Settings > Self-Test** (called *Test*, with the heading *Test Harness*, before 3.0.20) makes sample files, copies them with the current Card or Folder settings, and checks every copy. It uses the same copy engine as a real copy; only the files are made up. Your own files and saved settings are not touched: each run works in a new folder of its own inside the places you choose.
 
 ### Why it exists
 
-Settings like naming templates, file prefixes, exclusion patterns, verification levels, and destination sort interact with each other. Changing one can affect outcomes in non-obvious ways. The test harness lets you confirm that your current configuration produces the expected results without needing a real camera card or waiting for a full ingest to complete.
+Folder names, file name prefixes, exclusions, verification and sorting affect each other, and a change to one can surprise you. Self-Test shows what your settings actually do, without a real card and without waiting for a full copy.
 
-### Opening the test tab
+### The tab
 
-Open **Settings > Test**. The tab shows the current Card or Folder profile summary, scenario picker, path configuration, fixture options, and results. **Run Test**, **Reveal Source**, and **Reveal Report** stay visible in the bottom action bar so you do not need to scroll to start or inspect a run.
+From the top: the mode (**Card** or **Folder**) with the settings the test will use, the test to run, **Sample card** and **Copy to**, **Sample Files**, and the results. **Run Test**, **Show Sample Card** and **Show Test Report** stay in the bar at the bottom.
 
 Debug builds also show **Sentry Integration** at the top of this tab. Use its
 privacy-safe test-event button after changing the Sentry project or DSN. Match
@@ -3121,116 +3127,106 @@ the displayed event ID in Sentry and inspect the received event to confirm that
 the privacy filter removed private fields. This verifies delivery and filtering;
 it does not replace a separate controlled crash/dSYM symbolication test.
 
-### Mode picker
+### Tests
 
-A **Card / Folder** segmented control at the top selects which mode profile to test. The profile summary below it shows the active settings that will be used: naming template, verification level, file prefix, exclusion status, and destination sort status. Switch modes to test each profile independently.
+| Test | What has to happen for it to pass |
+|------|-----------------------------------|
+| **Basic Copy** | Every sample file arrives on each drive and matches the original. |
+| **Delivery Folder Name** | The copy lands in a folder named as Keep original folder names or the naming template says. |
+| **File Name Prefix** | Every copied file starts with the prefix. If the mode has the prefix off, the test switches it on for this run only. |
+| **This Mode's Exclusions** | One sample file is made for every exclusion in the mode's list. Files for exclusions that are switched on are left out; files for exclusions that are switched off are copied. (Exclusions written as expressions are not tried.) |
+| **Sample Folder and File Exclusions** | Three sample exclusions are added for this run only; matching files and folders are left out and everything else is copied. |
+| **Hidden, Empty and System Files** | A hidden file, a hidden folder, an empty file, an Office lock file (`~$Report.docx`), `.DS_Store`, `Thumbs.db`, a Synology `@eaDir` folder and an editing app's temporary file (`.sb-…`) are each copied or left out as the mode's **Hidden files** setting and exclusions say. The temporary file is always left out. Each kind gets its own line in the results. |
+| **Verification Level** | The mode's level did what it promises: Inline and Full write an MHL with a checksum for every file; Quick compares sizes and writes no MHL. |
+| **Damaged Copy Is Caught** | After the copy, one byte of one copied file is changed on each drive, keeping its size and date. Checking the MHL and reading every copy back must both find that file, and only that file. At Quick verification nothing records a checksum, so the test is skipped and says why. |
+| **Sort Into Type Folders** | Copied files are moved into type folders on each drive. If the mode has sorting off, the test switches it on for this run only. |
+| **Metadata CSV and Contact Sheet** | Both are written and their rows checked. With **Real Media** files, the values are checked too: MXF resolution, timecode, the Canon sidecar's camera serial and lens, audio sample rates, and a sound file with no extension read as audio. |
+| **Awkward File Names** | Names with `*`, `\`, emoji, decomposed and composed accents, trailing and double spaces, `+`, `&`, `#`, `%`, a 200-character name and `~$Report.docx` at the top of the card copy and check, and the P5 fields say how P5 would take each name. |
+| **Card Arrived With an MHL** | Another tool's MHL is put on the sample card and one card file damaged afterwards; the copy reports every file matched but that one. |
+| **Resume After Interruption** | Each drive is left as a stopped copy would leave it (one file gone, one cut short); the resume keeps finished files and copies those two again correctly. |
+| **P5 Archive Dry Run** | What CopyTrust would send to P5 is built without a server and checked: checksums, kind, codec and frame fields, names P5 would refuse or drop, and the request size against P5's 1 MB limit. |
 
-### Scenarios
+Every run also checks each drive's MHL again and reads every copy back against the checksums the copy recorded. At Quick verification both are skipped, and the line says why.
 
-Twelve test scenarios are available, each targeting a specific aspect of the copy engine:
+Tests that make a fixed set of files (Awkward File Names, Sample Folder and File Exclusions, Hidden, Empty and System Files) always make the whole set, whatever number of files is picked. Before 3.0.20, five files tried only five of the awkward names.
 
-| Scenario | What it tests |
-|----------|---------------|
-| **Basic Copy** | Copy with current mode settings — verifies all files arrive at the destination |
-| **Naming Preservation** | Verifies `Preserve Original Folder Names` behaviour and template rendering |
-| **File Prefix** | Verifies the copied file prefix template renders correctly when enabled |
-| **Exclusion Pattern** | Verifies that enabled exclusion patterns from the selected mode skip matching files |
-| **Folder/File Exclusions** | Creates known sample folders/files, applies sample exclusions, and verifies matching names are skipped |
-| **Verification Levels** | Tests none / quick / full / inline verification outcomes |
-| **Destination Sort** | Verifies files are sorted into type-based subfolders after copy, using the tested mode's categories |
-| **Artifacts & Metadata** | Writes the metadata CSV and contact sheet and checks them. With the **Real Media** mix it checks the values: MXF resolution, timecode and the Canon sidecar's serial and lens; sound read as audio, extensionless included; movies with resolution and codec and no 0-bit audio; no encoder name as firmware |
-| **Awkward File Names** | Copies names with `*`, `\`, emoji, decomposed and composed accents, trailing and double spaces, `+`, `&`, `#`, `%` and a 200-character name, then checks the MHL, the deep compare and the P5 fields |
-| **Card Arrived With an MHL** | Writes a third-party MHL on the card, damages one file afterwards, and checks the copy reports every file matched but that one |
-| **Resume After Interruption** | Copies, then leaves each destination as an interrupted copy would (one file gone, one cut short), resumes, and checks finished files were reused and the two were copied again correctly |
-| **P5 Archive Dry Run** | Builds the P5 fields and request without a server and checks the xxHash64 and kind fields, which names were encoded for P5, names P5 would leave out (emoji), and the request size and how many P5 jobs it would take |
+*Fixed in 3.0.8 build 86:* in Card mode, where sorting is on by default, every test failed, each file reported both missing and unexpected: the sort ran after every test and the checker expected the unsorted layout. The sort now runs only in **Sort Into Type Folders**, with the tested mode's categories, and the checker expects files where it put them. The same test found two app bugs, fixed in that build: a flatten sort renamed a file already in its category folder to `_2`, and Deep Compare reported a card's own copied MHL as missing.
 
-Each scenario focuses on one feature but runs the full copy pipeline. MHL generation, receipts, and verification all happen as they would in a real ingest. *Since 3.0.8 build 86* every run also reads each destination's MHL back and re-hashes the files against it, and deep-compares every verified file; both are skipped, and say so, at Quick verification, which keeps no per-file hashes.
+**Sample Folder and File Exclusions** adds these for the run only:
 
-*Fixed in 3.0.8 build 86:* in Card mode, where destination sort is on by default, every scenario failed, each file reported both missing and unexpected: the sort ran after every scenario and the checker expected the unsorted layout. The sort now runs only in **Destination Sort**, with the tested mode's categories, and the checker expects files where it put them. The same scenario found two app bugs, fixed in that build: a flatten sort renamed a file already in its category folder to `_2` (a card's `AUDIO` folder is the `Audio` category folder on a normal Mac volume), and Deep Compare reported a card's own copied MHL as missing.
+| Exclusion | Kind | Leaves out |
+|-----------|------|------------|
+| `EXCLUDE_SAMPLE_FOLDER` | Exact name | Any folder or file with exactly that name |
+| `exclude_sample_file` | Name starts with | Files whose names start with it |
+| `cache_proxy` | Name starts with | Files whose names start with it |
 
-The **Folder/File Exclusions** scenario adds temporary sample exclusions for the run only:
+### Sample card and Copy to
 
-| Pattern | Type | Expected match |
-|---------|------|----------------|
-| `EXCLUDE_SAMPLE_FOLDER` | Exact | Any folder or file name equal to `EXCLUDE_SAMPLE_FOLDER` |
-| `exclude_sample_file` | Prefix | Files whose names start with `exclude_sample_file` |
-| `cache_proxy` | Prefix | Files whose names start with `cache_proxy` |
+- **Sample card** — the folder the sample card is made in.
+- **Copy to** — one or more drives or folders to copy to. **Add Drive or Folder…** adds one; the remove button takes it out of this test.
+- **Use Preset** — loads a destination set saved from the main CopyTrust window.
+- **Save as Preset…** — saves these drives and folders as a destination set.
 
-These sample exclusions do not change saved Card or Folder settings.
-
-### Paths
-
-- **Source root** — where the synthetic source tree is created. Defaults to the system temp directory. Click Browse to choose a different location.
-- **Destination roots** — one or more destination folders where files are copied. Click **Add Destination Root…** to add destinations and the remove button to delete them from the test run.
-- **Use Destination Set** — loads destination sets saved from the main CopyTrust window and replaces the current test destination roots with that set's destinations.
-- **Save as Destination Set…** — saves the current test destination roots back to the shared CopyTrust destination set list.
-
-### Fixture options
+### Sample Files
 
 | Option | Choices | What it controls |
 |--------|---------|------------------|
-| **File count** | 5 / 20 / 50 | Number of synthetic files generated |
-| **Mix profile** | Camera Card / Mixed Media / Document Folder / Real Media | Directory structure and file types |
-| **Size profile** | Tiny (1–10 KB) / Small (1–20 MB) / Realistic (200 MB – 4 GB) / Large (1–20 GB) | Byte size of each generated file (ignored by Real Media) |
-| **Random seed** | Any integer | Seed for reproducible file content — same seed always produces the same files |
+| **How many** | 5 / 20 / 50 files | Number of sample files |
+| **Kind of files** | Camera Card / Mixed Media / Document Folder / Real Media | Folder layout and file types |
+| **Size** | Tiny (1–10 KB) / Small (1–20 MB) / Realistic (200 MB – 4 GB) / Large (1–20 GB) | Size of each file (ignored by Real Media) |
+| **Repeat a test exactly** | Sample set number | The same number makes the same files again, so a test that found a problem can be run again after a fix |
 
-Use **Tiny** size for quick validation runs, and **Small** to cross the copy engine's chunk size. **Realistic** and **Large** sizes test with production-scale files but take proportionally longer, and need the space: 20 Realistic files are about 40 GB on the source and on each destination. Files are written in 8 MB chunks; up to 3.0.8 build 85 each file was built in memory first, so a Large file needed up to 20 GB of RAM.
+Use **Tiny** for a quick check and **Small** to cross the copy engine's chunk size. **Realistic** and **Large** take proportionally longer and need the space: 20 Realistic files are about 40 GB on the sample card's drive and on each drive copied to.
 
-### Mix profiles
-
-- **Camera Card** — generates a `DCIM/` directory structure with `IMG_`, `DJI_`, `MVI_`, `DSC_`, and `CLIP_` prefixed files in `.JPG`, `.CR3`, `.MP4`, `.MOV`, `.ARW`, and `.MXF` formats. Mirrors the layout of a real camera card.
-- **Mixed Media** — generates files across `images/`, `video/`, `audio/`, `docs/`, and `sidecar/` directories with a variety of photo, video, audio, document, and sidecar formats.
-- **Document Folder** — generates nested directories (`reports/`, `invoices/`, `contracts/`, `notes/`, `archive/2025/`) with `.pdf`, `.xlsx`, `.docx`, `.txt`, and `.csv` files.
-- **Real Media** — real, decodable files made with ffmpeg (it needs the pair at `/usr/local/bin`): a Canon-style MXF with its sidecar XML, a Sony-style MP4, a ProRes MOV, an MKV, a WAV, a sound file with no extension, a still and a placeholder R3D, nine files per set. The other mixes are placeholder bytes with media extensions, which copy like media but carry no metadata and cannot be previewed.
+- **Camera Card** — a `DCIM/` layout with `IMG_`, `DJI_`, `MVI_`, `DSC_` and `CLIP_` files in `.JPG`, `.CR3`, `.MP4`, `.MOV`, `.ARW` and `.MXF`.
+- **Mixed Media** — `images/`, `video/`, `audio/`, `docs/` and `sidecar/` folders with photo, video, audio, document and sidecar files.
+- **Document Folder** — nested folders (`reports/`, `invoices/`, `contracts/`, `notes/`, `archive/2025/`) with `.pdf`, `.xlsx`, `.docx`, `.txt` and `.csv` files.
+- **Real Media** — real, playable files made with ffmpeg (it needs ffmpeg and ffprobe in `/usr/local/bin`): a Canon-style MXF with its sidecar XML, a Sony-style MP4, a ProRes MOV, an MKV, a WAV, a sound file with no extension, a still and a placeholder R3D. The other kinds are placeholder bytes with media extensions: they copy like media but carry no metadata.
 
 ### Running a test
 
-1. Select **Card** or **Folder** mode.
-2. Choose a scenario.
-3. Set the source and destination paths.
-4. Adjust fixture options if needed (defaults are fine for a quick check).
-5. Click **Run Test** in the bottom action bar.
+1. Pick **Card** or **Folder**.
+2. Pick a test.
+3. Choose the **Sample card** folder and at least one **Copy to** drive or folder.
+4. Change **Sample Files** if you want; the defaults are fine for a quick check.
+5. Click **Run Test**.
 
-Progress text updates as the test moves through fixture generation, copy, verification, and analysis. When finished, colour-coded result pills appear.
-
-### Contextual tips
-
-The test tab shows scenario-specific tips when relevant settings are not active:
-- Running **File Prefix** with the file prefix setting disabled shows a warning that results may not reflect prefix behaviour.
-- Running **Destination Sort** with sort disabled shows a warning.
-- Running **Exclusion Pattern** with no active exclusion patterns shows a warning.
-- Running **Folder/File Exclusions** shows the sample patterns that will be applied for that run.
+Under the test you picked, a line says what the test will do with this mode's settings: for example that the file name prefix is off and will be switched on for this run, how many exclusions are switched on, or that the verification level will skip parts of the test.
 
 ### Reading results
 
-Results appear as colour-coded capsule labels:
+The headline says **Everything checked out** or **Something did not match — see below**. Then:
 
-| Pill | Green means | Red means |
-|------|-------------|-----------|
-| **Generated** | Fixture files created successfully | Generation failed |
-| **Expected Copy** | Expected file count matches configuration | Count mismatch |
-| **Excluded** | Expected excluded count matches configuration | Exclusion logic error |
-| **Subfolder** | Destination subfolder name matches rendered template | Name mismatch |
-| **Prefix** | Destination filenames start with the rendered prefix | Prefix not applied |
-| **Verification** | All files passed hash verification | Verification failures |
-| **MHL** | MHL manifest file generated | MHL missing or write failure |
-| **Sorted** | Files moved to correct type-based subfolders | Sort mismatch |
+| Label | Means |
+|-------|-------|
+| **Sample files** | How many files were made |
+| **Should be copied** / **Should be left out** | What the settings say should happen to them |
+| **Delivery folder** | The folder the copy should land in was found on each drive |
+| **File name prefix** | The prefix the files should start with |
+| **Copy check** | The copy's own check passed or failed |
+| **MHL** | An MHL was written |
+| **Sorted** | How many files were moved into type folders |
 
-Below the pills, a **Checks** list shows each named check: MHL re-verified and deep compare per destination, and each scenario's own (metadata values, contact sheet, card manifest, resume, P5). Green passed, red failed, grey skipped with the reason, **orange a known issue**: a problem already in the backlog (P5's REST archive leaving out a name with emoji). Orange is shown but not counted as a failure, so a new problem still stands out. Then a per-destination analysis card shows expected vs actual file counts, plus any missing, unexpected, or failed files.
+Below them, **Checks** lists each check: green passed, red failed, grey skipped with the reason, **orange a known problem** already in the backlog (P5's REST archive leaving out a name with emoji). Orange is shown but not counted as a failure, so a new problem still stands out. Each drive then gets a card: how many files it should have and has, and any missing, extra or not-copied files. **What did not match** lists the first eight problems.
 
-### JSON reports
+*Fixed in 3.0.20, found by Self-Test:* reading every copy back, and **Tools ▸ Deep Compare Files**, skipped hidden files on the drive, so in a mode that copies hidden files each one read as missing although it was copied and verified.
 
-Every test run saves a JSON report to `~/Library/Application Support/CopyTrust/TestReports/`. Reports include the full configuration snapshot, fixture manifest, expected vs actual results, and any mismatches. Use **Reveal Report** to open the reports directory in Finder.
+### Test reports
 
-### Typical workflow
+Every run saves a report to `~/Library/Application Support/CopyTrust/TestReports/`: the settings used, the sample files made, what should and did happen, and every problem. **Show Test Report** opens it in Finder. Runs record **CopyTrust Self-Test** as the operator in their MHLs.
 
-1. Configure your Card or Folder settings as desired.
-2. Run the **Basic Copy** scenario with 5 files / Tiny to confirm the pipeline works.
-3. Run **Naming Preservation** if you changed the naming template or prefix.
-4. Run **File Prefix** if you enabled or changed the file prefix.
-5. Run **Exclusion Pattern** if you added or modified saved exclusion patterns.
-6. Run **Folder/File Exclusions** when you want a controlled proof that file-name and folder-name exclusions are working.
-7. Run **Destination Sort** if you changed sort categories or folder mode.
-8. Run **Artifacts & Metadata** with **Real Media** after updating ffmpeg or ExifTool, or when metadata looks wrong.
-9. Run **Card Arrived With an MHL**, **Resume After Interruption** and **P5 Archive Dry Run** at Inline or Full verification before relying on those features.
-10. When all pills are green and no check is red, your settings are validated for real use.
+### Typical order
+
+1. Set up your Card or Folder settings.
+2. Run **Basic Copy** with 5 Tiny files to see the copy works.
+3. Run **Delivery Folder Name** and **File Name Prefix** after changing naming.
+4. Run **This Mode's Exclusions** and **Hidden, Empty and System Files** after changing exclusions or the Hidden files setting.
+5. Run **Verification Level** and **Damaged Copy Is Caught** after changing verification.
+6. Run **Sort Into Type Folders** after changing sort categories.
+7. Run **Metadata CSV and Contact Sheet** with **Real Media** after updating ffmpeg or ExifTool, or when metadata looks wrong.
+8. Run **Card Arrived With an MHL**, **Resume After Interruption** and **P5 Archive Dry Run** at Inline or Full verification before relying on those features.
+9. When nothing is red, the settings do what they say.
+
+### Not tested yet
+
+Self-Test drives the copy engine directly, not a whole session, so it does not yet cover: receipts and the other evidence files, copying In series, a drive passed over for space, several cards in one run, naming presets and project folders, and a drive that disconnects and comes back. These are planned in `docs/COPYTRUST_SELF_TEST_SESSION_PLAN.md`.

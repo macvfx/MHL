@@ -1,7 +1,7 @@
 # CopyTrust Workflow Guide
 
 Date: 2026-10-28
-Release status: **3.0.19 build 136**, the current beta and the Latest release. What changed in each release is in the release notes.
+Release status: **CopyTrust 3.0.20 build 138** (beta, pre-release); the Latest release is **3.0.19 build 136**. What changed in each release is in the release notes.
 Sections that name a version (for example *2.7.8.1*) say when a behaviour began.
 This is the workflow-strategy companion to the
 [full CopyTrust User Guide](CopyTrust_UserGuide.md) and the
@@ -512,10 +512,10 @@ Open **Settings > Notifications** to toggle each event. Use **Send Test Notifica
 
 If notifications do not appear, check **System Settings > Notifications > CopyTrust**.
 
-## Built-in Test Harness
+## Self-Test
 
-Open **Settings > Test** to validate that your Card or Folder settings produce the expected copy results without needing a real camera card. The harness generates synthetic fixture files and runs the real copy engine, then compares expected vs actual outcomes.
+Open **Settings > Self-Test** to check that your Card or Folder settings do what you expect, without a real camera card. CopyTrust makes sample files, copies them with the real copy engine, and checks every copy.
 
-Seven scenarios cover basic copy, naming preservation, file prefix, custom exclusion patterns, known folder/file exclusion matching, verification levels, and destination sort. Results are shown as colour-coded pills (green = pass, red = fail) with per-destination analysis. JSON reports are saved to `~/Library/Application Support/CopyTrust/TestReports/`.
+Fourteen tests cover the copy, the delivery folder name, the file name prefix, this mode's exclusions (switched on and off), sample exclusions, hidden, empty and system files, the verification level, a damaged copy being caught, sorting into type folders, the metadata CSV and contact sheet, awkward file names, a card that arrived with its own MHL, resuming after an interruption, and a P5 dry run. Each check is green (passed), red (failed), grey (skipped, with the reason) or orange (a known problem). Reports are saved to `~/Library/Application Support/CopyTrust/TestReports/`.
 
-See the [CopyTrust User Guide](CopyTrust_UserGuide.md#test-harness) for full details.
+See the Self-Test section of the CopyTrust User Guide for details.

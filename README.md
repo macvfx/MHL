@@ -10,6 +10,10 @@ one engine and one release.
   release each app's update check offers. Folder Copy Compare's drop zones are full size on first
   launch, and Drop Verify leaves out Synology `@eaDir` folders. Notes:
   [RELEASE-NOTES-3.0.19-b136.md](releases/RELEASE-NOTES-3.0.19-b136.md).
+- **Pre-release:** [CopyTrust 3.0.20 Build 138](https://github.com/macvfx/MHL/releases/tag/3.0.20%2B138), CopyTrust
+  only — install it from the releases page; update checks still offer 3.0.19. Post-Copy Verification says first
+  whether the copy worked, and destination tiles and queue rows show the folder. Notes:
+  [RELEASE-NOTES-3.0.20-b138.md](releases/RELEASE-NOTES-3.0.20-b138.md).
 - **Coming from 3.0.9?** Everything since is in 3.0.19, including the History Report with charts
   (CopyTrust 3.0.16–3.0.18), cards added by themselves in Card mode (3.0.14) and P5 clips and
   metadata (3.0.10 onward). Each step has its notes: start with
