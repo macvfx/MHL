@@ -118,7 +118,7 @@ files are copied. No folder needs making in Finder first.
 - **A source that overlaps another is refused**, with an orange note: a file that is already inside
   a folder source, or the same file chosen twice, would be copied twice.
 - **A chosen file that is gone at Start** (deleted, renamed, the drive ejected) is named in the
-  result as *chosen file not found*. The other files still copy, and the verdict is not clean.
+  result as *no longer where it was chosen*. The other files still copy, and the verdict is not clean.
 - **Evidence.** The receipt has a **Chosen** line under the source, "N files chosen by hand - only
   these were copied from this folder", with up to 20 names. The JSON receipt has `selectedFiles`
   and `selectedFileCount`; the session manifest, provenance record and session log carry the same
