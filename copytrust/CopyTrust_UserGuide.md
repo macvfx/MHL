@@ -21,7 +21,7 @@ This guide describes the main ways to use the app today and when each method mak
 
 ## Core Mental Model
 
-- A **source** is a camera card or upstream verified copy.
+- A **source** is a camera card, a folder or upstream verified copy, or a set of files you chose (3.1.1).
 - A **destination** is where CopyTrust writes the copy.
 - In a normal session, **every loaded source copies to every loaded destination**.
 - With **two or more destinations**, a **Copy** switch appears in the Destinations header, as two
@@ -91,8 +91,43 @@ remembered. Cards are cleared; the drives and folders stay on Start, with their 
 proxy choices. Untick it in the Session Ended summary and the drives leave Start at once. Reset
 Session clears everything.
 
-**Single files are not sources yet.** A dropped file is not added, and an orange note names it;
-drop the folder that holds it, or a card. Copying single files is planned for 3.1.1.
+**Single files as a source.** *From 3.1.1.* See *Copying single files*, below. (3.1.0 refused a
+dropped file with an orange note.)
+
+## Copying single files
+
+*From 3.1.1.* A deliverable, a grade export, a sound file from set: drop the files on **Sources**,
+or press the folder button in the Sources header and pick them (⌘-click picks several). Only those
+files are copied. No folder needs making in Finder first.
+
+- **Files dropped together become one source.** Drop two clips at once and there is one tile;
+  drop them one at a time and there are two. Files from two drives make one source per drive.
+- **The source is named after the folder the files are in**, the nearest folder they share. Files
+  at the top of a drive are named *Chosen files*. Rename the tile as usual.
+- **Files keep their place below that folder.** `Exports/A001.mov` and `Exports/Audio/A001.wav`
+  arrive as `Exports/A001.mov` and `Exports/Audio/A001.wav` under the destination folder, with the
+  same naming and sorting as a folder source.
+- **A file you chose is copied even if it is hidden or matches an exclusion.** Choosing it is the
+  instruction. Folders dropped in the same drop are still walked with the usual hidden-file and
+  exclusion settings.
+- **The tile says Files**, with a teal badge, and *N chosen files from <folder>*. Hover it for the
+  first ten names; the details list up to 200. It is never offered for eject: the files sit on a
+  drive that holds other things.
+- **Works in Card and Folder mode**, in queued sessions and saved sessions, and as a card added
+  during a copy.
+- **A source that overlaps another is refused**, with an orange note: a file that is already inside
+  a folder source, or the same file chosen twice, would be copied twice.
+- **A chosen file that is gone at Start** (deleted, renamed, the drive ejected) is named in the
+  result as *chosen file not found*. The other files still copy, and the verdict is not clean.
+- **Evidence.** The receipt has a **Chosen** line under the source, "N files chosen by hand - only
+  these were copied from this folder", with up to 20 names. The JSON receipt has `selectedFiles`
+  and `selectedFileCount`; the session manifest, provenance record and session log carry the same
+  list. A folder source writes none of these.
+- **Not yet:** adding files to a tile that already exists. Drop them again together, or remove the
+  tile and drop them all.
+
+To check it on this Mac, **Settings ▸ Self-Test ▸ Single Files** copies two chosen files beside
+ones that are not chosen, one of them hidden, and one deleted before the copy.
 
 ## Startup And Help
 
@@ -1755,6 +1790,16 @@ proxies** beside every destination that should receive proxy output. Choose:
 - **H.264** — H.264 High in a MOV container for broader compatibility.
 - **Frame size** — 12.5%, 25%, or 50% of each source dimension. Aspect ratio is
   preserved and dimensions are rounded to even pixels.
+
+**Which files get proxies.** A built-in list, shown in Settings ▸ Post-Copy ▸ Proxy Media: AVI,
+BRAW, CRM, M2T, M2TS, M2V, M4V, MKV, MOV, MP4, MPEG, MPG, MTS, MXF, R3D, TS, VOB and WEBM.
+Settings ▸ External Codecs does not add to it: that list is for thumbnails and metadata. Files
+already inside a proxy folder are never proxied again. **DJI `.LRF` files are not proxied, on
+purpose:** they are the drone's own low-resolution copy of the `.MP4` beside each one, and that
+clip gets the proxy. From 3.1.1 build 150 the skip is said: the activity log and the proxy row read
+*12 LRF files not proxied: they are the camera's own proxies*, the summary's proxy line carries the
+same note, and the session log has a `proxyMedia: skippedCameraProxies` line naming the files. A
+card of only LRF files reads *No video to proxy* with that note, not *nothing to do*.
 
 CopyTrust uses the packaged `/usr/local/bin/ffmpeg` and
 `/usr/local/bin/ffprobe`; it does not select a Homebrew or MacPorts copy.

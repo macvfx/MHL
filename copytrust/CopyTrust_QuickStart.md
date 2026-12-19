@@ -33,7 +33,8 @@ CopyTrust is a beta. Test it on media you can afford to lose, and keep a separat
    proxies and P5, and keeps the summary until **Done**. The drives stay.
 
 **Tips.** Always-connected drive: right-click it, **Never Suggest This Volume**. Not offered: the
-buttons in each panel header. To tick cards yourself: **Settings › Card Copy › Suggested Volumes**.
+panel header buttons. Loose files: drop them on Sources together, and only they are copied. To
+tick cards yourself: **Settings › Card Copy › Suggested Volumes**.
 
 <div class="page-break"></div>
 

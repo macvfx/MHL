@@ -169,7 +169,9 @@ Each queued session captures a **full snapshot** of the active mode's settings a
 ### Direct multi-destination copy
 Use this for `A -> B` and `A -> C`.
 
-1. Add one source. In Card mode a mounted camera card is added by itself.
+1. Add one source. In Card mode a mounted camera card is added by itself. To copy a few loose
+   files instead (3.1.1), drop them on Sources together: they become one source, and only those
+   files are copied.
 2. Add one or more destinations: tick them under Destinations, `Add Selected…`, choose the folder.
 3. With two or more destinations, leave the `Copy` switch on `Simultaneously` (the default).
 4. Check the destination tiles: free space in green, or `Tight` / `Won't fit`.
