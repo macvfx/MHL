@@ -1,7 +1,7 @@
 # CopyTrust User Guide
 
 Date: 2026-10-28
-Release status: **CopyTrust 3.0.20 build 138** (beta, pre-release). The Latest release is **3.0.19 build 136** of all three apps. CopyTrust, Drop Verify and Folder Copy Compare are usually released together
+Release status: **CopyTrust 3.1.0 build 146** (beta, public pre-release; it supersedes 3.0.20 build 138). The Latest release is **3.0.19 build 136** of all three apps. CopyTrust, Drop Verify and Folder Copy Compare are usually released together
 with the same version and build; builds 123 to 135 and 137 are CopyTrust alone. What changed in each release is in the release notes and the CHANGELOG, and inside the app under Help ▸ What's New in CopyTrust, which lists the ten newest builds and links to the full release notes on GitHub.
 
 **Shooting away from the facility?** `CopyTrust_OffSite_Workflow.md` is the running order for a card
@@ -35,6 +35,8 @@ This guide describes the main ways to use the app today and when each method mak
   `DJI Card → RAID → Shuttle`; simultaneously the fan-out, `DJI Card → RAID, Shuttle (at the same
   time)`. With several cards it says `3 cards`. When two destinations share a name, such as two
   folders on one disk, the line uses their folder names instead.
+- The window has **two pages**, **Start** (cards and drives) and **Transfers** (the run), from
+  3.1.0. See *Start and Transfers — the two pages*, below.
 - There is **one Start button**, always labelled `Start`. It runs whatever the Copy switch says.
   The pre-copy review opens first only when something needs a look (build 123).
 - A **relay chain** (`In series`) means the verified output from one destination becomes the
@@ -46,6 +48,52 @@ This guide describes the main ways to use the app today and when each method mak
 - Before a new run begins, the **workflow review** shows the overall topology and one card per destination, including that destination's proxy and P5 choices.
 - A queued relay chain writes an immutable, password-free `COPYTRUST_WORKFLOW_PLAN_<sequence-id>.json` that binds its ordered legs, dependencies, and destination choices.
 
+## Start and Transfers — the two pages
+
+*From 3.1.0.* The window has two pages, switched at the top left or with **View → Start (⌘1)**
+and **View → Transfers (⌘2)**.
+
+| Page | What it has | When it shows |
+| --- | --- | --- |
+| **Start** | Sources and Destinations: the cards, the drives, the Volumes strip, the bottom bar with Card / Folder and presets | With no run open, and whenever you switch to it |
+| **Transfers** | The copy queue, the running copy's progress, Post-Copy Verification, the finished cards | Pressing Start moves here; greyed out when no run is open |
+
+**Which page shows when.** Pressing Start moves the window to Transfers; End Session (then Done)
+brings it back to Start. In between, the page stays where you put it. The menu bar's **Show
+CopyTrust** and a click on a CopyTrust notification open Transfers while a run is open, and so does
+relaunching CopyTrust with a run open. While a run is open the Transfers button shows its status:
+*Copying 2 of 4*, *4 done*.
+
+**Adding a card during a copy.** Go to Start and add it in Sources: drop it, use the Add buttons,
+or click **Source** on a tile in Volumes. It joins the run and copies after the cards already in it,
+named first if the preset enforces naming, then given the pre-copy review. On Transfers, the queue's
+**+ Add** takes you to Start; dropping a card on the queue's drop strip adds it without leaving
+Transfers. A card you put in the reader during a copy is offered on both pages as *1 more card
+mounted*, with **Add**. It is never added by itself: a card in a run is copied as soon as its turn
+comes, so it waits for your click.
+
+**What is locked while a run is open** (until End Session):
+
+- **Started cards.** Only a card that has not started can be removed or renamed; cards copying,
+  verifying or finished are shown greyed.
+- **The drives**, with *Drives are locked while this run is open* under them. Loading a preset is
+  disabled too, because a preset brings its drives.
+- **Card / Folder mode.** The toggle leaves the bottom bar and a locked *Card mode* or *Folder mode*
+  label shows at the top right of the window.
+
+The window header keeps the name and build number during a run.
+
+**Copy N New Cards.** With a run open but not copying (auto-advance off, or a late card's review
+cancelled), Start copies only the cards added since and says how many.
+
+**After End Session.** The summary has **Keep drives for the next session**, ticked by default and
+remembered. Cards are cleared; the drives and folders stay on Start, with their names and P5 and
+proxy choices. Untick it in the Session Ended summary and the drives leave Start at once. Reset
+Session clears everything.
+
+**Single files are not sources yet.** A dropped file is not added, and an orange note names it;
+drop the folder that holds it, or a card. Copying single files is planned for 3.1.1.
+
 ## Startup And Help
 
 What opens by itself: the **What's New** panel, once after each new version or build, listing
@@ -56,7 +104,7 @@ Help is under `Help > CopyTrust Help`. It opens on **Quick Start**, the order of
 ordinary copy (corrected for the 3.0.14 start-up in 3.0.19):
 
 1. Load your house preset first, if you use one; add the P5 password if you archive to P5.
-2. Choose Card or Folder in the toolbar. In Card mode the mounted camera cards are added as
+2. Choose Card or Folder in the bottom bar. In Card mode the mounted camera cards are added as
    sources by themselves.
 3. Tick the destinations offered (SAN, shares, drives), press **Add Selected…** and choose the
    project folder on each.
@@ -537,11 +585,8 @@ Open it from its header at any time, or turn on
 **Settings → Post-Copy → During Copy → "Open the activity log when a copy starts"** to
 have it open automatically. The full log is always written to disk either way.
 
-**The run holds the window until End Session.** It used to return to the Sources and
-Destinations panels the moment the last file landed, which took the screen away from
-the artifacts still being built and the review below them. To add another card without
-ending the session, use the queue's **Add** button, drop a volume on its drop strip, or
-click **Source** on a tile in Volumes.
+The run is on the **Transfers** page; see *Start and Transfers — the two pages*, near the top of this guide,
+for adding a card, what is locked, and switching back to Start during a copy.
 
 ### A card added during a copy
 
@@ -550,7 +595,8 @@ A card added while a copy is running, to the same drives, by the **Add** button 
 card is measured like the others, and the menu bar's *1 of 3* becomes *1 of 4* at once. Under enforced
 naming it is named first, with the same naming sheet. It then gets the **pre-copy review** before it
 goes into the run. Left unanswered for 90 seconds it is queued as shown; **Cancel** holds that card back
-from auto-advance without removing it. Cards for different drives still queue as a separate batch.
+from auto-advance without removing it. From 3.1.0 the drives and mode are locked while a run is open, so a
+card for different drives waits for End Session.
 
 ### After cancelling — progress sheet
 
@@ -644,6 +690,8 @@ Resume Queue only appears when queued batches remain.
 - When the receipts are written, the summary becomes **Session Ended** with the final result — copy health, artifacts, proxies and any warnings — and only a **Done** button. It stays until you press Done (3.0.11 build 98). Before, End Session went straight back to an empty workspace and the result had to be found with Review Last Summary.
 - The receipts are written when the session ends, not when you press Done; the workspace is cleared behind the summary, so nothing is lost if Done is never pressed.
 - A session with no cards has nothing to report: it ends without a summary and the last summary is kept.
+- **Keep drives for the next session** *(from 3.1.0 build 143)*, a checkbox at the bottom of the summary, ticked by default and remembered. The cards are cleared, but the destination drives and folders stay on Start for the next session, with their names and P5 and proxy choices. Off site and overflow-only are not carried over. Untick it in the Session Ended summary and the drives leave Start at once. Reset Session clears everything.
+- **Copy N New Cards** *(from build 143)*: with a run open but not copying, Start copies only the cards added since and says how many.
 - After Done, use `Review Last Summary…`, `Reveal Receipts`, `Reveal Log`, `Reveal Manifest`, or `Reset Session` from the main window. A reopened summary is read-only: it has Done and no End Session.
 
 ### Summary-sheet actions (if you open Review Summary first)
@@ -1047,6 +1095,9 @@ example *Copy verified: all 5 files from 1 source match the originals*. **Follow
 appears only for an MHL problem. A receipt, external evidence export or session log problem is an
 orange note beginning *Receipts:* or *Session log:* that ends *The copied files are not affected*,
 and the header reads *Copy verified · receipt note*.
+*From 3.1.0 build 145* an unreachable external evidence export folder is also said before the
+copy, in the pre-copy review: **Continue without the external evidence export**, or connect the
+folder's drive or choose another in Settings ▸ Post-Copy ▸ Export.
 
 | Section | Items |
 |---|---|
@@ -2253,7 +2304,7 @@ Copy modes let operators switch between camera-card and folder-copy configuratio
 
 ### Mode picker
 
-A segmented control in the toolbar shows the active mode: **Card** or **Folder** (orange tint). Switching modes saves the current settings to the outgoing profile and loads the incoming profile. The picker is hidden during an active copy.
+A segmented control in the bottom bar shows the active mode: **Card** or **Folder** (orange tint). Switching modes saves the current settings to the outgoing profile and loads the incoming profile. While a run is open the picker is hidden and a locked *Card mode* or *Folder mode* label shows at the top right of the window, until End Session (from 3.1.0).
 
 **Switching to Folder with an enforced naming preset loaded** (2.8.4 build 25) also lets go of the
 card setup the preset created, because Folder mode is not enforced: the preset's destinations are
@@ -3057,7 +3108,7 @@ card's name.
 
 Three ways to add a new batch during an active copy:
 
-1. **[+ Add] button** — click in the queue manager header. A sheet opens with available source volumes shown as wrapping chips (read-only and camera card volumes sorted first, volumes already in use filtered out) and pre-populated destinations from the running copy. Choose a preset (Card/Folder with orange segmented control), adjust destinations if needed, then click "Add to Queue."
+1. **[+ Add] button** — click in the queue manager header. From 3.1.0 build 142 it takes you to the Start page, where you add the card in Sources the usual way; it joins the running copy. (Before build 142 it opened an Add to Queue sheet with its own source chips, destinations and Card/Folder preset.) A card for different drives or the other mode waits for End Session.
 
 2. **Drop a volume** — drag a volume chip from the Volumes pool onto the dashed drop strip at the bottom of the queue manager. This creates a queued batch using that volume as the source and the current active destinations.
 

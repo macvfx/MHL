@@ -1,7 +1,7 @@
 # CopyTrust Workflow Guide
 
 Date: 2026-10-28
-Release status: **CopyTrust 3.0.20 build 138** (beta, pre-release); the Latest release is **3.0.19 build 136**. What changed in each release is in the release notes.
+Release status: **CopyTrust 3.1.0 build 146** (beta, public pre-release; it supersedes 3.0.20 build 138); the Latest release is **3.0.19 build 136**. What changed in each release is in the release notes.
 Sections that name a version (for example *2.7.8.1*) say when a behaviour began.
 This is the workflow-strategy companion to the
 [full CopyTrust User Guide](CopyTrust_UserGuide.md) and the
@@ -70,7 +70,7 @@ later relay stop is included; it is not mistaken for an unselected workflow.
 
 ## Copy Modes (Card / Folder)
 
-CopyTrust offers two copy modes accessible via a segmented control in the toolbar (orange tint to contrast with blue action buttons). The mode is Card or Folder; **Preset** means a saved settings bundle (see [Presets](#presets)).
+CopyTrust offers two copy modes accessible via a segmented control in the bottom bar (orange tint to contrast with blue action buttons). The mode is Card or Folder; **Preset** means a saved settings bundle (see [Presets](#presets)).
 
 | Mode | Best for | Key defaults |
 |--------|----------|-------------|
@@ -177,6 +177,8 @@ Use this for `A -> B` and `A -> C`.
 6. Use `Review & Verify` during the run if you want to inspect results without ending the session.
 7. When all work is done, click `Review Summary…`, then `End Session`. The window stays on
    the run until you do, so the artifacts still building and the review stay in front of you.
+   From 3.1.0 build 143 the drives stay for the next session (the summary's **Keep drives for
+   the next session**, ticked by default): after Done, put in the next card and press Start.
 
 Expected result:
 - the source copies directly to each loaded destination, all at the same time, reading the source once per destination
@@ -309,8 +311,8 @@ Expected result:
 Use this when you want to set up the next batch while a copy is already running. The UI transforms into a compact queue manager when a copy starts.
 
 1. Start a copy. The source/destination panels transform into the **Copy Queue** manager.
-2. Click **[+ Add]** in the queue header. A sheet opens with available source volumes (shown as wrapping chips, read-only volumes first) and pre-populated destinations from the running copy.
-3. Select a source volume chip, adjust destinations if needed, choose a mode (Card/Folder), and click **Add to Queue**.
+2. Click **[+ Add]** in the queue header, or **Add** on the "1 more card mounted" line. Both take you to the **Start** page (from 3.1.0 build 142).
+3. Add the card in Sources as usual and name it if the preset asks. It joins the running copy. Drives and the Card / Folder mode are locked until End Session.
 4. Alternatively, drag a volume from Volumes onto the drop target strip under the running card. A card added to the same drives as the running copy joins it (*4 sources*) once it is named and reviewed.
 5. Repeat to stage more batches if needed.
 6. The running row shows its progress panel already — percentage, speed, time remaining, a
@@ -405,8 +407,10 @@ detail of what it will run.
 The action bar during copy is streamlined: Reset Session, Card/Folder picker, and Preflight
 badge are hidden. The running row shows its progress panel by default, and the Activity Log
 stays closed unless you open it — turn on *Settings → Post-Copy → During Copy* to have it
-open itself as it used to. The run holds the window until End Session rather than returning
-to the Sources and Destinations panels when the last file lands.
+open itself as it used to. From 3.1.0 the run is on the **Transfers** page, and **Start** (⌘1)
+shows the Sources and Destinations panels at any time: add a card there and it joins the run.
+Started cards, the drives and the Card / Folder mode are locked until End Session, and End Session
+keeps the drives for the next session unless you untick **Keep drives for the next session**.
 
 ### After a cancel — progress sheet
 
