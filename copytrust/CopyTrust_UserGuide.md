@@ -563,6 +563,12 @@ the copy** when nothing below needs a decision, or orange **Read below before yo
 count of the items that do. It never blocks — the **Start Copy** button is always available — it
 says whether to stop and read first.
 
+Each problem is said once (3.1.2). A condition with a **Check before continuing** item — P5
+automatic archive on with no destination set to Archive to P5, or proxies on with no destination
+set to create them — appears only there, not also under **Workflow warnings**, so the banner's count
+matches what is listed. A copy to off-site drives only, where no proxies is the preset's answer,
+shows neither.
+
 The review also summarizes the active **mode** (Card / Folder), **verification
 level**, enabled **artifacts**, **destination sort**, and **contact-sheet split**. While a loaded
 preset is still exactly as it was loaded, the artifacts line reads *Per preset "name"* instead of
@@ -1794,12 +1800,21 @@ proxies** beside every destination that should receive proxy output. Choose:
 **Which files get proxies.** A built-in list, shown in Settings ▸ Post-Copy ▸ Proxy Media: AVI,
 BRAW, CRM, M2T, M2TS, M2V, M4V, MKV, MOV, MP4, MPEG, MPG, MTS, MXF, R3D, TS, VOB and WEBM.
 Settings ▸ External Codecs does not add to it: that list is for thumbnails and metadata. Files
-already inside a proxy folder are never proxied again. **DJI `.LRF` files are not proxied, on
-purpose:** they are the drone's own low-resolution copy of the `.MP4` beside each one, and that
-clip gets the proxy. From 3.1.1 build 150 the skip is said: the activity log and the proxy row read
-*12 LRF files not proxied: they are the camera's own proxies*, the summary's proxy line carries the
-same note, and the session log has a `proxyMedia: skippedCameraProxies` line naming the files. A
-card of only LRF files reads *No video to proxy* with that note, not *nothing to do*.
+already inside a proxy folder are never proxied again.
+
+**DJI `.LRF` files** are the drone's own low-resolution copy of the `.MP4` beside each one. What
+happens to one depends on whether its clip is in the same copy: a video with the same name in the
+same folder (`DJI_0001.LRF` and `DJI_0001.MP4`).
+
+- **Its clip is in the copy** (a whole card, or a folder copied off one): the LRF is not proxied, and
+  the clip gets the proxy. The activity log and the proxy row read *12 LRF files not proxied: their
+  clips get proxies*, and the session log has a `proxyMedia: skippedCameraProxies` line naming them.
+- **Its clip is not in the copy** (LRF files copied on their own, or chosen without their MP4s,
+  from 3.1.2): the LRF is proxied like any video, since it is the only media there is. The log and
+  the proxy row read *2 LRF files proxied: no matching clip in this copy*, and the session log has a
+  `proxyMedia: loneCameraProxies` line naming them.
+
+The summary's proxy line carries the same notes.
 
 CopyTrust uses the packaged `/usr/local/bin/ffmpeg` and
 `/usr/local/bin/ffprobe`; it does not select a Homebrew or MacPorts copy.
