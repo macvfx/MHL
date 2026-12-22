@@ -1,7 +1,7 @@
 # CopyTrust User Guide
 
-Date: 2026-12-21
-Release status: **CopyTrust 3.1.3 build 156** (beta, public pre-release; it supersedes 3.1.2 build 153). To test it, see `CopyTrust_TestingGuide.md`. The Latest release is **3.0.19 build 136** of all three apps. CopyTrust, Drop Verify and Folder Copy Compare are usually released together
+Date: 2026-12-22
+Release status: **CopyTrust 3.1.4 build 157** (beta, public pre-release; it supersedes 3.1.3 build 156). To test it, see `CopyTrust_TestingGuide.md`. The Latest release is **3.0.19 build 136** of all three apps. CopyTrust, Drop Verify and Folder Copy Compare are usually released together
 with the same version and build; builds 123 to 135, and 137 onward, are CopyTrust alone. What changed in each release is in the release notes and the CHANGELOG, and inside the app under Help ▸ What's New in CopyTrust, which lists the ten newest builds and links to the full release notes on GitHub.
 
 **Shooting away from the facility?** `CopyTrust_OffSite_Workflow.md` is the running order for a card
@@ -2352,7 +2352,10 @@ status:
 - The live panel's stage reads **Copying & Verifying** with inline verification, where each file is checked as it lands, and **Verifying** once only checking is left; with verification after the copy it reads **Copying**, then **Verifying** (3.0.14 build 112)
 - The card row and the queue list read `Copied 82% · Verified 75%`
 - The menu bar shows the same two bars and figures
-- Session log lines still record `phase=copying+verifying` and `copying & verifying NN%`
+- Session log lines still record `phase=copying+verifying`, and the copy line every few seconds:
+  `copying & verifying 17% · card written 35%, checked 0% · 8/10 file copies written, 3 checked · …`.
+  From 3.1.4 the first percentage is the window's big number (the whole run, written and checked as
+  halves); the rest is this card. Before, it was the share of this card written, with no label
 
 When using Full (batch) verification, labels remain unchanged: "Copying" during the copy phase, then "Verifying" during the separate verify phase.
 
@@ -3041,7 +3044,7 @@ A `doc.on.doc` icon appears in the menu bar. During an active copy the icon fill
 The counts are **file copies**, not files: every file is written once per destination, so a
 47-file card going to two destinations is 94 copies. Both halves of the ratio — and the byte
 totals beside them — count the same thing, and they match the activity log's
-`75/94 file copies` heartbeat.
+`75/94 file copies written`.
 
 Once checking has begun, copied and verified are counted apart: `3 / 3 copied · 1 / 3 verified`.
 With inline verification each file is read back from each destination after it is written. For a

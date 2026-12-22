@@ -1,20 +1,21 @@
 # CopyTrust testing guide
 
-**For:** CopyTrust **3.1.3 (build 156)**, on your own Mac and on Macs it has never run on.
-**Revised:** 2026-12-21
+**For:** CopyTrust **3.1.4 (build 157)**, on your own Mac and on Macs it has never run on.
+**Revised:** 2026-12-22
 
 This is the one to use for the current pre-release. It has four parts:
 
 1. **A Mac it has never run on**: installing, first launch, permissions, the built-in self-test.
 2. **The standard workflow**: one card to two drives, start to finish, and the variations most
    people use (several cards, a relay, Folder mode, single files).
-3. **New in 3.1.0 to 3.1.3**: the Start and Transfers pages, single files, LRF proxies, the
-   pre-copy review, clips that share a name, a drive unplugged during the sort.
+3. **New in 3.1.0 to 3.1.4**: the Start and Transfers pages, single files, LRF proxies, the
+   pre-copy review, clips that share a name, a drive unplugged during the
+   sort, the log's copy line.
 4. **Errors it should catch**: a drive that is too small, a drive or card pulled out, a folder that
    already exists, a file gone before Start.
 
 Parts 1 and 2 take about an hour on a new Mac. Part 3 is the short list if you have tested 3.1.2
-already: rows 3.15 to 3.26. Part 4 needs a drive you can fill and unplug.
+already: rows 3.15 to 3.27. Part 4 needs a drive you can fill and unplug.
 
 **You need:** media you can afford to lose. Two camera cards (one a DJI card, or a copy of one, with
 `.MP4` and `.LRF` files); a folder holding a few `.LRF` files copied off that card; a test folder
@@ -33,13 +34,13 @@ Note anything confusing even when it passed: a passing row with an odd word in i
 | # | Do | Expect | Result |
 |---|---|---|---|
 | 1.1 | Open the DMG, drag CopyTrust to Applications, open it. | Opens with no warning about an unidentified developer. | ☐ P ☐ F ☐ S |
-| 1.2 | **CopyTrust ▸ About CopyTrust**. | 3.1.3 (156). The window header shows the same build. | ☐ P ☐ F ☐ S |
-| 1.3 | Read the **What's New** panel that opens. | Opens once; a *New in 3.1.3* line, then a short What to test list. Quit and reopen: it does not open again. | ☐ P ☐ F ☐ S |
+| 1.2 | **CopyTrust ▸ About CopyTrust**. | 3.1.4 (157). The window header shows the same build. | ☐ P ☐ F ☐ S |
+| 1.3 | Read the **What's New** panel that opens. | Opens once; a *New in 3.1.4* line, then a short What to test list. Quit and reopen: it does not open again. | ☐ P ☐ F ☐ S |
 | 1.4 | Allow notifications when macOS asks. If it asks to let CopyTrust use files on a removable or network volume, allow that too. | Each prompt appears once. Note which ones appeared, and when. | ☐ P ☐ F ☐ S |
 | 1.5 | **Help ▸ CopyTrust Help**. | Opens on Quick Start, seven steps. | ☐ P ☐ F ☐ S |
 | 1.6 | **Settings ▸ Self-Test**: run **Basic Copy**, **Single Files**, **Damaged Copy Is Caught**, **Resume After Interruption** and **Hidden, Empty and System Files**. | Each passes, and says what it checked. A failure names the file and the reason. | ☐ P ☐ F ☐ S |
 | 1.7 | **⌘+** twice, then **⌘0**. | Text, controls and the window grow together; ⌘0 returns to Standard. | ☐ P ☐ F ☐ S |
-| 1.8 | **CopyTrust ▸ Check for Updates…** | Does not offer a version older than 3.1.3. | ☐ P ☐ F ☐ S |
+| 1.8 | **CopyTrust ▸ Check for Updates…** | Does not offer a version older than 3.1.4. | ☐ P ☐ F ☐ S |
 
 If you use a house preset, load it now (bottom bar, **Preset**) and note what it brought: the
 destinations it staged, P5 and proxy choices, naming.
@@ -87,7 +88,7 @@ destinations it staged, P5 and proxy choices, naming.
 
 <div class="page-break"></div>
 
-## Part 3 — New in 3.1.0 to 3.1.3
+## Part 3 — New in 3.1.0 to 3.1.4
 
 ### Start and Transfers (3.1.0)
 
@@ -124,7 +125,7 @@ destinations it staged, P5 and proxy choices, naming.
 
 <div class="page-break"></div>
 
-### Names, logs and the sort (3.1.3)
+### Names and logs (3.1.3)
 
 | # | Do | Expect | Result |
 |---|---|---|---|
@@ -135,9 +136,17 @@ destinations it staged, P5 and proxy choices, naming.
 | 3.21 | Before any copy: **Tools ▸ Receipts and Logs ▸ Export Sanitized Logs…**, then the same from **Export Logs** in the review. | Both save. Search them for your folder, drive and project names: none are there. | ☐ P ☐ F ☐ S |
 | 3.22 | Copy a folder that holds a **symbolic link** (Terminal: `ln -s`), then open the `.txt` receipt. | A *Links* line names it, and it is not on the drive. An exFAT card also gets a *._ files* line if it has any. | ☐ P ☐ F ☐ S |
 | 3.23 | Add a **Final Cut Relink Aliases** folder as a source, if you have one. Start. | The review warns that it holds links, not footage. Cancel. | ☐ P ☐ F ☐ S |
+
+<div class="page-break"></div>
+
+### The sort, Help and the copy line (3.1.3 and 3.1.4)
+
+| # | Do | Expect | Result |
+|---|---|---|---|
 | 3.24 | **Destination Sort on**, a card with many files. **Unplug the drive while it says Sorting**, then plug it back. | The card says it is waiting for the drive. Then the sort finishes by itself, and the artifacts follow. | ☐ P ☐ F ☐ S |
 | 3.25 | Look in the folder from 3.24, then **Tools ▸ Verify Using MHL…**. | Every file once, in its type folder, no `_2` copies. The MHL passes with nothing missing. | ☐ P ☐ F ☐ S |
 | 3.26 | **Help ▸ CopyTrust Help ▸ Troubleshooting**. | *Clips that share a name* describes what you saw in 3.17 to 3.20. | ☐ P ☐ F ☐ S |
+| 3.27 | During a copy, watch the activity log beside the window (3.1.4). | The copy line starts with the window's big percentage, give or take a few seconds, then *card written*, *checked*, and the file copies written and checked. | ☐ P ☐ F ☐ S |
 
 <div class="page-break"></div>
 

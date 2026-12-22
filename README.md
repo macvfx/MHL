@@ -10,11 +10,11 @@ one engine and one release.
   release each app's update check offers. Folder Copy Compare's drop zones are full size on first
   launch, and Drop Verify leaves out Synology `@eaDir` folders. Notes:
   [RELEASE-NOTES-3.0.19-b136.md](releases/RELEASE-NOTES-3.0.19-b136.md).
-- **Pre-release:** [CopyTrust 3.1.3 Build 156](https://github.com/macvfx/MHL/releases/tag/3.1.3%2B156), CopyTrust
-  only — install it from the releases page; update checks still offer 3.0.19. Clips that share a name are answered in
-  one pre-copy review, with *Rename and copy* already chosen; logs can be exported before a copy; and a sort cut off by
-  a disconnected drive finishes when the drive is back. Includes 3.1.2, 3.1.1 (copy single files) and 3.1.0 (two
-  pages, Start and Transfers). Notes: [RELEASE-NOTES-3.1.3-b156.md](releases/RELEASE-NOTES-3.1.3-b156.md); testing
+- **Pre-release:** [CopyTrust 3.1.4 Build 157](https://github.com/macvfx/MHL/releases/tag/3.1.4%2B157), CopyTrust
+  only — install it from the releases page; update checks still offer 3.0.19. The activity log's copy line now shows
+  the same percentage as the window. Includes 3.1.3 (clips that share a name answered in one pre-copy review, logs
+  before a copy, a sort that finishes after a drive is reconnected), 3.1.2, 3.1.1 (copy single files) and 3.1.0 (two
+  pages, Start and Transfers). Notes: [RELEASE-NOTES-3.1.4-b157.md](releases/RELEASE-NOTES-3.1.4-b157.md); testing
   guide: [CopyTrust_TestingGuide.pdf](copytrust/CopyTrust_TestingGuide.pdf).
 - **Coming from 3.0.9?** Everything since is in 3.0.19, including the History Report with charts
   (CopyTrust 3.0.16–3.0.18), cards added by themselves in Card mode (3.0.14) and P5 clips and
