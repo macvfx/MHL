@@ -42,17 +42,3 @@ fill. Proxies on, with **Create proxies** ticked on a destination. Sort off unle
 **Send back** P / F per row, and anything confusing even if it passed. For any F: a screenshot,
 **Tools ▸ Export Sanitized Logs…** and that copy's receipt. Row 19 with Sort on is a known issue: test
 it with Sort off.
-
-<style>
-body { font-size: 8.5pt !important; line-height: 1.3 !important; }
-h1 { font-size: 18pt !important; margin-bottom: 2pt !important; }
-h2 { font-size: 11pt !important; margin: 8pt 0 3pt !important; break-before: auto !important; page-break-before: auto !important; }
-p { margin: 0 0 5pt !important; }
-li { margin: 0 0 2pt !important; }
-table { font-size: 8pt !important; width: 100% !important; margin: 4pt 0 6pt !important; }
-th, td { padding: 2pt 5pt !important; vertical-align: top !important; }
-td:first-child { width: 3% !important; }
-td:nth-child(2) { width: 38% !important; }
-td:last-child { width: 9% !important; white-space: nowrap !important; }
-.guide-meta { margin: 0 0 8pt !important; padding-bottom: 5pt !important; }
-</style>

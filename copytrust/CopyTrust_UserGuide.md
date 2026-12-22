@@ -1,8 +1,8 @@
 # CopyTrust User Guide
 
-Date: 2026-10-28
-Release status: **CopyTrust 3.1.0 build 146** (beta, public pre-release; it supersedes 3.0.20 build 138). The Latest release is **3.0.19 build 136** of all three apps. CopyTrust, Drop Verify and Folder Copy Compare are usually released together
-with the same version and build; builds 123 to 135 and 137 are CopyTrust alone. What changed in each release is in the release notes and the CHANGELOG, and inside the app under Help ▸ What's New in CopyTrust, which lists the ten newest builds and links to the full release notes on GitHub.
+Date: 2026-12-21
+Release status: **CopyTrust 3.1.3 build 156** (beta, public pre-release; it supersedes 3.1.2 build 153). To test it, see `CopyTrust_TestingGuide.md`. The Latest release is **3.0.19 build 136** of all three apps. CopyTrust, Drop Verify and Folder Copy Compare are usually released together
+with the same version and build; builds 123 to 135, and 137 onward, are CopyTrust alone. What changed in each release is in the release notes and the CHANGELOG, and inside the app under Help ▸ What's New in CopyTrust, which lists the ten newest builds and links to the full release notes on GitHub.
 
 **Shooting away from the facility?** `CopyTrust_OffSite_Workflow.md` is the running order for a card
 copied to a drive on location and that drive ingested at the facility, with the folders, files and
@@ -558,15 +558,13 @@ sorting, artifacts, and explicit **Proxies** and **P5 Archive** states. Proxy
 and P5 choices are evaluated across the complete relay sequence, including a
 choice that exists only on a later stop.
 
-The review opens with a banner at the very top (2.9.0): green **Looks good — start
-the copy** when nothing below needs a decision, or orange **Read below before you start** with a
-count of the items that do. It never blocks — the **Start Copy** button is always available — it
-says whether to stop and read first.
+The review says at the top whether anything needs a decision (3.1.3; it was a coloured banner
+before). It never blocks: the **Start Copy** button is always available, and each question has its
+answer already set.
 
-Each problem is said once (3.1.2). A condition with a **Check before continuing** item — P5
-automatic archive on with no destination set to Archive to P5, or proxies on with no destination
-set to create them — appears only there, not also under **Workflow warnings**, so the banner's count
-matches what is listed. A copy to off-site drives only, where no proxies is the preset's answer,
+Each problem is said once (3.1.2). P5 automatic archive on with no destination set to Archive to P5,
+or proxies on with no destination set to create them, has its own section with the choices in it, and
+is not repeated under **Workflow warnings**. A copy to off-site drives only, where no proxies is the preset's answer,
 shows neither.
 
 The review also summarizes the active **mode** (Card / Folder), **verification
@@ -588,7 +586,8 @@ to fix the settings first. It appears only when you start a new session — an
 auto-advanced next card or a resumed copy is never interrupted.
 
 **It opens only when something needs a look** (3.0.14 build 123): a workflow warning, a notice to
-confirm (P5 or proxies with no destination chosen, a copy P5 could not archive), active Camera Card
+confirm (P5 or proxies with no destination chosen, a copy P5 could not archive), clips that share a
+name, a Final Cut Relink Aliases folder as a source, active Camera Card
 exclusions, folders to create or a delivery note, or a drive that will be skipped for space. When
 it would only have said the copy is all clear, Start starts the copy. The session log records
 `precheck clear … review=skipped`.
@@ -760,15 +759,33 @@ CopyTrust validates the destination before any file transfer begins.
 
 If two pending sources would render to the same destination subfolder name (e.g. both use the same naming template and resolve to `Example_Project/A001`), `Start` is blocked. The blocked-start message tells the operator which sources conflict and points to the source alias, prefix, or naming template as the fix path.
 
-**Filename conflicts with proxies.** When proxies are on, `Start` first compares each card's video
-clips, by name without the extension, with the other staged cards and with the video files already
-in the proxy folder. Final Cut relinks a proxy by that name, so two different clips with one name
-in one proxy folder relink to whichever it finds first. A sidecar beside a clip (`.XML`, `.CPF`)
-is never counted, on the card or in the proxy folder (the proxy-folder side counted every file
-before build 123). The alert offers **Rename the Affected Source**, **Rename Every Source**,
-**Proceed Anyway** (writes a conflict report) and **Cancel**. Since build 123 it names the files
-already in the proxy folder: if they are this card's own proxies from an earlier copy, they are the
-same clips, and Proceed Anyway is safe.
+**Clips that share a name, with proxies on.** Final Cut matches a proxy to its original by name,
+wherever the two are, so two different clips with one name can be linked the wrong way round. When
+proxies are on, `Start` compares each card's video clips, by the name they will have after the copy
+and without the extension, with the other staged cards, the cards already copied in this session and
+the videos in the proxy folder. Sidecars (`.XML`, `.CPF`) and the Final Cut Relink Aliases folder are
+not counted. With proxies off there is nothing to clash, so nothing is compared.
+
+A conflict opens the pre-copy review, which has the choice in it; there is no separate alert:
+
+- **Rename and copy** (the default) adds the prefix from Settings ▸ Card Copy to every copied file on
+  the cards in the conflict. The proxies are named after the copied files, so each pair still matches.
+  The cards themselves are not changed. The review shows one clip's name before and after.
+- **Copy with original names** makes the proxies too, and saves a conflict report.
+- **Copy with original names, no proxies** leaves proxies out for these cards only. To make them
+  later, retry Proxy Media for that card.
+
+The choice covers every waiting card in the conflict, and nothing is changed until Start Copy: Cancel
+leaves everything as it was. Rename is not offered, and the review says why, when it would not help:
+the preset does not allow it, the prefix is empty or the same for both cards, or the clips sharing a
+name are on one card. The default is then *no proxies*.
+
+A card that starts by itself, with nobody there to answer, is renamed if that clears the conflict.
+If it does not, the card is copied with its own names and proxies, and a conflict report is saved.
+
+**In the review.** Everything to decide is together at the top. **Copy details** opens the settings and
+the destination cards. Cancel, Esc and the close button all leave without copying or changing
+anything. **Export Logs** saves the session's log as it is at that moment, plain or sanitized.
 
 ### Fresh ingests cannot merge silently into existing folders
 
@@ -1253,6 +1270,8 @@ none of them.
 
 Settings → Card Copy (or Folder Copy) → Hidden Files → **Skip hidden files and folders** controls whether dot-prefixed files and directories (e.g. `.git`, `.ssh`, `.Trash`) are included in copies. **Off by default from build 60** (hidden files are copied unless you turn this on): it dropped files without saying so, `.DS_Store` included. A Mac that already has a saved setting keeps it. Card and Folder modes store this setting independently.
 
+Two kinds of item are never copied, and from 3.1.3 build 155 the receipt says so for each card. **Links** (symbolic links) point at a file and are not one; the receipt lists them by name. **`._` files** hold extra file information that macOS keeps on exFAT cards and leaves out of its own folder listing; the receipt gives how many there were, when hidden files are copied.
+
 ## Exclusions (Card and Folder)
 
 Both Settings → Card Copy → Exclusions and Settings → Folder Copy → Exclusions use the **same grouped editor**: pattern groups with per-pattern checkboxes, an All/None toggle per group, and an active count. Card and Folder modes store their checkbox states independently.
@@ -1506,13 +1525,13 @@ Full verification, or cancel and leave Archive to P5 off.
 
 The tick survives a later change of mode, and a preset can set it, so **Start says it too** (3.0.13
 build 108): when a destination archives to P5 and the mode's verification makes no hash, the review
-before the copy shows *P5 will not archive this copy* under *Check before continuing*, even with the
-review switched off. **Switch to Inline and Copy** changes the mode to Inline and starts the copy;
-**Start Copy** runs it without the archive (the log says `resolution=continueWithoutArchive`).
+before the copy shows that P5 will not archive this copy, with the choice to switch to Inline, even with the
+review switched off. **Switch to Inline and archive** changes the mode to Inline when the copy starts;
+**Copy without archiving**, the default, runs it without the archive (the log says `resolution=continueWithoutArchive`).
 
 A missing P5 selection **never blocks a copy** (2.7.3). If P5 archiving is on
-and no destination is routed to it, the pre-copy review says so under *Check
-before continuing* and the notice is written to the session log — Continue
+and no destination is routed to it, the pre-copy review says so, offers to archive
+from one of the destinations, and writes the notice to the session log. Start Copy
 stays available. Archiving a card afterwards is straightforward; holding up
 the copy on the card in front of you is not.
 
@@ -1660,15 +1679,11 @@ sort from moving files while the next leg is reading from them.
 If you need every copy sorted, use a normal (non-relay) multi-destination session,
 where each destination is sorted independently.
 
-**2. A destination disconnect _during_ the sort can re-run the sort — _bug._**
-The sort is one-shot once it finishes. But if a destination volume disconnects while
-the sort is still moving files and you reconnect it, the app may re-run the sort over
-a partially-sorted folder. In Flatten mode this can create duplicate `…_2` files; in
-Preserve Structure mode it logs harmless "file already moved" errors. The integrity
-proof (copy/verify/MHL) is already sealed and is unaffected. Workaround: avoid
-unplugging the destination until the post-copy sort/artifact step reports complete.
-A fix is being scoped without touching the working copy path. The full trace and
-mitigation options are in CopyTrust's internal workflow trace, available on request.
+**2. A destination disconnected _during_ the sort finishes when it is back.**
+The card says it is waiting for the drive. Reconnect it and the sort carries on from the files already
+moved, then the contact sheet, proxies and other artifacts follow. The copy and its verification are
+already done and are not affected. Before 3.1.3 build 155 the sort could be left unfinished, or repeated
+with duplicate `…_2` files.
 
 ## Contact Sheets (Post-Copy)
 
@@ -1859,6 +1874,8 @@ case included — that opens the real proxy. To relink a whole batch:
 2. Choose **File > Relink Files > Proxy Media**, click **All**, then **Locate All**.
 3. Choose the **Final Cut Relink Aliases** folder (or the date or card folder inside it).
    The window should read *N of N files matched*. Click **Relink Files**.
+
+This folder is for Final Cut only. Added to CopyTrust as a source, it copies small links and no footage; the pre-copy review warns about it (3.1.3).
 
 Final Cut stores the path of the real `.mov`, not the alias, so the proxies stay
 connected after a relaunch and the alias folder can be deleted once you have
@@ -2352,7 +2369,7 @@ Since 2.5.2 (stable as of 2.5.3), CopyTrust handles this automatically:
 - A **delivery MHL** describing the sorted layout is written to the destination root, and every verify action — **Verify Using MHL**, **Re-Verify Destinations**, **Retry MHL Export** — targets it.
 - The original **source MHL** is preserved as provenance under `Receipts/… - Source.mhl`, so the destination root holds exactly one verifiable MHL.
 - A **`<delivered folder>_provenance_<stamp>.json`** record is written to `Receipts/` for every copy: the settings used (naming, sort categories, folder mode) plus the per-file source→destination mapping (identity for a plain copy).
-- If a network destination drops and reconnects mid-pipeline, the sort is **not** re-run (it is one-shot) — only unfinished artifacts are retried.
+- If a network destination drops and reconnects mid-pipeline, a finished sort is **not** run again; one that was cut off is finished, then the unfinished artifacts are retried.
 
 > Sorted-copy MHL handling shipped in the 2.5.3 stable release. Plain (unsorted) copies are unchanged: the single copy-time MHL at the destination root is the one you verify against.
 
@@ -2426,6 +2443,9 @@ a `sourceAdded` record to `CopyTrust_Session_Events_<ID>.jsonl/.csv`, refreshes 
 a `CopyMap_SourceAdded_*` snapshot showing that card as pending against the session's destinations. Later additions
 append more rows/events to the same journal. Progress and final maps then update those pending cells with the copy
 outcome.
+
+Logs can be exported at any time, before a copy too: with cards staged, the export is the current
+session's log. After End Session, with nothing staged, it is the session just closed.
 
 **Tools ▸ Receipts and Logs** provides **Export Logs…** for an exact session-log copy and **Export Sanitized Logs…** for a new copy
 with paths, quoted values and identity-bearing fields removed: paths whole, including names with spaces, the
