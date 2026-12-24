@@ -1,21 +1,21 @@
 # CopyTrust testing guide
 
-**For:** CopyTrust **3.1.4 (build 157)**, on your own Mac and on Macs it has never run on.
-**Revised:** 2026-12-22
+**For:** CopyTrust **3.1.5 (build 163)**, on your own Mac and on Macs it has never run on.
+**Revised:** 2026-12-23
 
 This is the one to use for the current pre-release. It has four parts:
 
 1. **A Mac it has never run on**: installing, first launch, permissions, the built-in self-test.
 2. **The standard workflow**: one card to two drives, start to finish, and the variations most
    people use (several cards, a relay, Folder mode, single files).
-3. **New in 3.1.0 to 3.1.4**: the Start and Transfers pages, single files, LRF proxies, the
+3. **New in 3.1.0 to 3.1.5**: the Start and Transfers pages, single files, LRF proxies, the
    pre-copy review, clips that share a name, a drive unplugged during the
-   sort, the log's copy line.
+   sort, the log's copy line, previews in P5, the Proxies bar.
 4. **Errors it should catch**: a drive that is too small, a drive or card pulled out, a folder that
    already exists, a file gone before Start.
 
 Parts 1 and 2 take about an hour on a new Mac. Part 3 is the short list if you have tested 3.1.2
-already: rows 3.15 to 3.27. Part 4 needs a drive you can fill and unplug.
+already: rows 3.15 to 3.32. Part 4 needs a drive you can fill and unplug.
 
 **You need:** media you can afford to lose. Two camera cards (one a DJI card, or a copy of one, with
 `.MP4` and `.LRF` files); a folder holding a few `.LRF` files copied off that card; a test folder
@@ -34,13 +34,13 @@ Note anything confusing even when it passed: a passing row with an odd word in i
 | # | Do | Expect | Result |
 |---|---|---|---|
 | 1.1 | Open the DMG, drag CopyTrust to Applications, open it. | Opens with no warning about an unidentified developer. | ☐ P ☐ F ☐ S |
-| 1.2 | **CopyTrust ▸ About CopyTrust**. | 3.1.4 (157). The window header shows the same build. | ☐ P ☐ F ☐ S |
-| 1.3 | Read the **What's New** panel that opens. | Opens once; a *New in 3.1.4* line, then a short What to test list. Quit and reopen: it does not open again. | ☐ P ☐ F ☐ S |
+| 1.2 | **CopyTrust ▸ About CopyTrust**. | 3.1.5 (163). The window header shows the same build. | ☐ P ☐ F ☐ S |
+| 1.3 | Read the **What's New** panel that opens. | Opens once; a *New in 3.1.5* line, then a short What to test list. Quit and reopen: it does not open again. | ☐ P ☐ F ☐ S |
 | 1.4 | Allow notifications when macOS asks. If it asks to let CopyTrust use files on a removable or network volume, allow that too. | Each prompt appears once. Note which ones appeared, and when. | ☐ P ☐ F ☐ S |
 | 1.5 | **Help ▸ CopyTrust Help**. | Opens on Quick Start, seven steps. | ☐ P ☐ F ☐ S |
 | 1.6 | **Settings ▸ Self-Test**: run **Basic Copy**, **Single Files**, **Damaged Copy Is Caught**, **Resume After Interruption** and **Hidden, Empty and System Files**. | Each passes, and says what it checked. A failure names the file and the reason. | ☐ P ☐ F ☐ S |
 | 1.7 | **⌘+** twice, then **⌘0**. | Text, controls and the window grow together; ⌘0 returns to Standard. | ☐ P ☐ F ☐ S |
-| 1.8 | **CopyTrust ▸ Check for Updates…** | Does not offer a version older than 3.1.4. | ☐ P ☐ F ☐ S |
+| 1.8 | **CopyTrust ▸ Check for Updates…** | Does not offer a version older than 3.1.5. | ☐ P ☐ F ☐ S |
 
 If you use a house preset, load it now (bottom bar, **Preset**) and note what it brought: the
 destinations it staged, P5 and proxy choices, naming.
@@ -88,7 +88,7 @@ destinations it staged, P5 and proxy choices, naming.
 
 <div class="page-break"></div>
 
-## Part 3 — New in 3.1.0 to 3.1.4
+## Part 3 — New in 3.1.0 to 3.1.5
 
 ### Start and Transfers (3.1.0)
 
@@ -139,7 +139,7 @@ destinations it staged, P5 and proxy choices, naming.
 
 <div class="page-break"></div>
 
-### The sort, Help and the copy line (3.1.3 and 3.1.4)
+### The sort, Help, the copy line, P5 previews and the Proxies bar (3.1.3 to 3.1.5)
 
 | # | Do | Expect | Result |
 |---|---|---|---|
@@ -147,6 +147,18 @@ destinations it staged, P5 and proxy choices, naming.
 | 3.25 | Look in the folder from 3.24, then **Tools ▸ Verify Using MHL…**. | Every file once, in its type folder, no `_2` copies. The MHL passes with nothing missing. | ☐ P ☐ F ☐ S |
 | 3.26 | **Help ▸ CopyTrust Help ▸ Troubleshooting**. | *Clips that share a name* describes what you saw in 3.17 to 3.20. | ☐ P ☐ F ☐ S |
 | 3.27 | During a copy, watch the activity log beside the window (3.1.4). | The copy line starts with the window's big percentage, give or take a few seconds, then *card written*, *checked*, and the file copies written and checked. | ☐ P ☐ F ☐ S |
+| 3.28 | If you archive to P5: **Settings ▸ P5 Archive ▸ Previews** on, a **test plan that does not delete files**, a few clips; copy and archive (3.1.5). | The P5 row counts the previews and ends with, for example, *previews 3 of 3*. Each picture shows in P5. No `.CopyTrust-P5-staging` folder is left on the drive. | ☐ P ☐ F ☐ S |
+| 3.29 | Proxies on, two sources: the first with a few short clips, the second with one long clip. Press Start and watch the **Proxies** bar (3.1.5). | It starts at 0 of every clip in both and names their total size, for example *3 of 6 · 11% of 3.81 GB*; it moves slowly while the long clip is made, never steps back, and is full only when the last proxy is made. | ☐ P ☐ F ☐ S |
+| 3.30 | While a long proxy is being made, end the session without waiting, or use **Stop Background Work**. Then open Activity Monitor and search for *ffmpeg* (3.1.5). | No ffmpeg from CopyTrust is running, and no `.partial.mov` file is left in the proxy folder. | ☐ P ☐ F ☐ S |
+
+<div class="page-break"></div>
+
+### A folder that is already there (3.1.5)
+
+| # | Do | Expect | Result |
+|---|---|---|---|
+| 3.31 | Choose two files from a folder, copy them and end the session. Choose the same two and a third, same destination, and press **Start**. In the review, press **Copy Missing Files** (3.1.5). | The note beside Start says *2 of 3 files already there*. The review says the same and names the third. Only the third is copied; the first two keep their dates, and the new MHL lists all three. | ☐ P ☐ F ☐ S |
+| 3.32 | Choose only a file that is already in the folder. Read **Why?**, then type a new name for the source (3.1.5). | Start is off. It says the folder already holds the file you chose. With the new name, Start is available and the folder has that name. | ☐ P ☐ F ☐ S |
 
 <div class="page-break"></div>
 

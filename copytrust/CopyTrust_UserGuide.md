@@ -1,7 +1,7 @@
 # CopyTrust User Guide
 
-Date: 2026-12-22
-Release status: **CopyTrust 3.1.4 build 157** (beta, public pre-release; it supersedes 3.1.3 build 156). To test it, see `CopyTrust_TestingGuide.md`. The Latest release is **3.0.19 build 136** of all three apps. CopyTrust, Drop Verify and Folder Copy Compare are usually released together
+Date: 2026-12-23
+Release status: **CopyTrust 3.1.5 build 163** (beta, public pre-release; it supersedes 3.1.4 build 157). To test it, see `CopyTrust_TestingGuide.md`. The Latest release is **3.0.19 build 136** of all three apps. CopyTrust, Drop Verify and Folder Copy Compare are usually released together
 with the same version and build; builds 123 to 135, and 137 onward, are CopyTrust alone. What changed in each release is in the release notes and the CHANGELOG, and inside the app under Help ▸ What's New in CopyTrust, which lists the ten newest builds and links to the full release notes on GitHub.
 
 **Shooting away from the facility?** `CopyTrust_OffSite_Workflow.md` is the running order for a card
@@ -791,9 +791,36 @@ anything. **Export Logs** saves the session's log as it is at that moment, plain
 
 If a fresh ingest targets a destination subfolder that already has content in it and no matching prior manifest exists, start is also blocked. This prevents the silent “copy into an old folder” scenario where new files are mixed with previous ingest output.
 
+The note beside Start says what is in the folder (click it for the details), compared by name and size with exactly the files you are copying (the ones you chose, or the card after exclusions):
+
+| What is there | What you can do |
+|---|---|
+| All of them | Nothing needs copying. Verify the folder if you want proof byte for byte. |
+| Some of them, none different | Start is not blocked: press it for **Copy Missing Files** (below), or type another name for a separate copy. |
+| A file of the same name and another size | It is not the same material. Choose another name or destination. |
+| None of them | It is someone else's folder. Check the project, unit and roll, or choose another name. |
+
+### Copy Missing Files (3.1.5)
+
+Press **Start**. The pre-copy review says how many of your files the folder already has and which are to be copied, and its button is **Copy Missing Files**. It copies only the files that are not in the folder yet. **It never replaces a file that is already there.** To copy everything into a new folder instead, cancel and type another name for the source.
+
+
+- At Inline or Full verification, the files already there are read and checked by hash first, which takes time on a large folder. The new MHL and receipt cover every file, and the earlier ones stay beside them.
+- At Quick or None, a file already there is accepted when its size and date match.
+- A file that cannot be confirmed as the same one is kept and listed as not copied, so the copy does not finish clean. Copy that file under another name.
+- With two destinations, a drive without the folder gets the whole source. If one drive's folder is not this material, it is not offered at all, and Start is blocked.
+- It is not offered when missing files are in the folder in another place, as they are after a sort: copying them again would make duplicates.
+- Proxies and the P5 archive, if they are on, run for every file, as after a resumed copy.
+- Start Queue and auto-advance never add to a folder on their own: they stop, and you press Start.
+- With **In series** set, this copy goes to every destination in one pass, not disk to disk.
+
+### A name you type names the folder (3.1.5)
+
+Type a new name for a source, on its tile or in its details, and the destination folder uses it exactly as typed, even with **Preserve original folder names** on. That setting is for names nobody changed. A preset's naming convention still decides the folder when it leaves the source's name out.
+
 ### Resume is an explicit, validated path
 
-A pre-existing destination subfolder is only accepted when CopyTrust finds a matching prior manifest for exactly that source, destination set, and rendered subfolder. This is the Resume path. Any other pre-existing folder is treated as a collision, not a continuation.
+A pre-existing destination subfolder is only accepted when CopyTrust finds a matching prior manifest for exactly that source, destination set, and rendered subfolder. This is the Resume path. Any other pre-existing folder is treated as a collision, not a continuation, unless you press **Copy Missing Files**.
 
 ## Partial-Failure Recovery
 
@@ -951,8 +978,10 @@ hovering the chip or the Start button shows the same text. The usual reasons and
 - **A card has no project, unit or roll number** under a preset that requires one: choose one, enter one, or
   mark it Unknown.
 - **Two cards would copy into the same folder**: change a card's alias or the prefix.
-- **A destination already contains the folder**: the chip says whether it is this card (resume, or it is
-  already copied) or another; change the roll number or choose another folder.
+- **A destination already contains the folder**: **Why?** says whether your files are all there, partly there
+  or not the same. When some are missing and none differ, Start is not blocked: its review offers **Copy
+  Missing Files**. Otherwise type another name
+  for the source, correct the roll number or choose another folder.
 - **A destination cannot be used** (not mounted, or not writable): the chip names it. Mount it, fix its
   permissions, or remove it from the destinations.
 - **Nothing to copy to**: no staged destination is mounted. Mount one, or add a destination that is here.
@@ -1434,6 +1463,14 @@ CopyTrust attached (see Configure P5).
   the server in **Same folder as P5 sees it**.
 - **Make Test Preview…** makes one thumbnail from a file you pick, with these choices,
   and shows it in the Finder, with its size and where the frame came from.
+
+From 3.1.5, CopyTrust opens and fully reads each thumbnail it makes, then reads it again just
+before P5 takes it and compares it with the first reading (SHA-256). A damaged, missing or
+changed thumbnail is not attached: it is listed as a preview failure with the reason, the
+archive stays complete, and **Retry Previews** makes it again. A thumbnail may be at most 50 MB,
+8,192 pixels per side and 16 megapixels; the sizes above are far below that. A good thumbnail
+does not prove the original clip is complete or healthy. Hash verification proves the copy
+matches the card; to check the clip itself, play it.
 
 A preset carries the size and source choices but not the staging folders.
 
@@ -3070,11 +3107,18 @@ Before 3.0.14 the big number and both bars were the current card's and went back
 card. On cards holding a few large clips that looked like a count for each file.
 
 Proxies are made after each card is copied, and several cards can be encoding at once. While
-copying, a second bar, **Proxies** in purple, covers all of them. It says `waiting` until the
-first card's proxies start, so it trails the copy. It counts files: `10 of 18 · 55%`. A card's
-proxies join the total when its copy finishes, so while a card is still copying it says
-`10 of 18 · 1 card still copying` instead of a percent, and the bar can step back a little when that
-card joins (build 110; it was weighted by size, and a card of two long clips took it from 48% to 0%).
+copying, a second bar, **Proxies** in purple, covers the whole run: every source's clips are counted
+before the first copy starts, once for each destination that makes proxies. It reads `3 of 6 · 11% of 3.81 GB`:
+3 of 6 proxies made, and 11% of the clips' total size done. The bar follows the size, so one long clip
+counts for more than several short ones. The size is of the clips being read, not of the proxies. It never steps back, and it stops at 99% until the last proxy is made and checked.
+A source that fails, is stopped or is to have no proxies leaves the total. One added during the run
+makes the total larger, and the bar waits until the work catches up. If you skipped measuring a
+source, its clips cannot be counted ahead, and the label says `1 card not counted yet`. (3.1.5; before,
+a source joined the total when its copy finished, and the bar dropped back.)
+Ending the session without waiting, **Stop Background Work** and quitting CopyTrust all end the
+encode in progress and remove its unfinished file (3.1.5; before, `ffmpeg` could carry on in the
+background). Proxies already made are kept.
+
 Once the copy is over, proxies still being made show as one line above the card tiles:
 **Making proxies**, the files, a small bar, the percent and the time left. When every proxy is
 made it turns green and reads **Proxies made**. The menu bar shows the same total. Each card tile's
