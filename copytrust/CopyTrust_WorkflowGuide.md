@@ -1,7 +1,7 @@
 # CopyTrust Workflow Guide
 
-Date: 2026-10-28
-Release status: **CopyTrust 3.1.0 build 146** (beta, public pre-release; it supersedes 3.0.20 build 138); the Latest release is **3.0.19 build 136**. What changed in each release is in the release notes.
+Date: 2026-12-24
+Release status: **CopyTrust 3.1.6 build 164** (beta), the Latest release. What changed in each release is in the release notes.
 Sections that name a version (for example *2.7.8.1*) say when a behaviour began.
 This is the workflow-strategy companion to the
 [full CopyTrust User Guide](CopyTrust_UserGuide.md) and the
@@ -31,8 +31,9 @@ the current destination row. The top diagram distinguishes:
 - one active source/destination followed by queued work.
 
 Since 3.0.14 build 123 the review opens only when it has something to say: a
-warning, a P5 or proxies notice, active exclusions, folders to create, or a drive
-that will be skipped for space. An all-clear copy starts at once.
+warning, a folder on the source that cannot be read, a destination folder that already
+holds some of the files, a P5 or proxies notice, active exclusions, folders to create,
+or a drive that will be skipped for space. An all-clear copy starts at once.
 `Settings > Post-Copy > Always show the pre-copy review` brings it back for every
 copy on this Mac.
 
@@ -53,6 +54,7 @@ later relay stop is included; it is not mistaken for an unselected workflow.
 | `Queue Current Session` | Source and destination loaded, not in queue manager mode |
 | `Queue This Batch` | Source and destination loaded while a copy is running, not in queue manager mode |
 | `Return to Queue` | A queued session is loaded but copy has not started |
+| `Copy Missing Files` | In the pre-copy review, in place of `Start Copy`, when the destination folder already holds some of your files and none differ (3.1.5). See [Topping up a folder](#topping-up-a-folder-that-is-already-there). |
 | `Review & Verify` | A copy has run (use mid-session to inspect without ending) |
 | `Review Summary…` | All sources are done and no copy is running |
 | `End Session` | After any completed run (in the action bar). After a cancel (in the simplified cancel bar). |
@@ -175,7 +177,8 @@ Use this for `A -> B` and `A -> C`.
 2. Add one or more destinations: tick them under Destinations, `Add Selected…`, choose the folder.
 3. With two or more destinations, leave the `Copy` switch on `Simultaneously` (the default).
 4. Check the destination tiles: free space in green, or `Tight` / `Won't fit`.
-5. Click `Start`. If the pre-copy review opens, read it, then `Start Copy`.
+5. Click `Start`. If the pre-copy review opens, read it, then `Start Copy`. If it names a folder that
+   cannot be read, see [below](#a-folder-on-the-source-that-cannot-be-read).
 6. Use `Review & Verify` during the run if you want to inspect results without ending the session.
 7. When all work is done, click `Review Summary…`, then `End Session`. The window stays on
    the run until you do, so the artifacts still building and the review stay in front of you.
@@ -186,6 +189,53 @@ Expected result:
 - the source copies directly to each loaded destination, all at the same time, reading the source once per destination
 - copy, selected verification, receipts, and logs finish before the session is considered complete; Full/Inline also write a hash-backed MHL, while Quick does not
 - PDF, CSV, and HTML tree artifacts can continue afterward in the background
+
+### Topping up a folder that is already there
+
+Use this when a copy was made earlier and the source now has more: files added to a card, a folder
+that could not be read the first time, or files chosen one by one (3.1.5).
+
+1. Add the source and the same destination. The folder name must come out the same as before: the
+   same alias, date and prefix. A different name makes a new folder and copies everything.
+2. Read the note beside `Start`, for example *3 of 4 files already there*.
+3. Click `Start`. The review says what is there and what is missing. Click `Copy Missing Files`.
+
+Expected result:
+- only the missing files are copied, and **a file already there is never replaced**
+- at Inline or Full verification, the files already there are read and checked by hash first
+- a new MHL and receipt cover every file; the earlier ones stay beside them
+- a file that cannot be confirmed as the same one is kept, and listed as not copied
+
+It is not offered when any file there differs, or when the missing files are in the folder in another
+place, as they are after a sort. `Start Queue` and auto-advance never do this on their own.
+
+### A folder on the source that cannot be read
+
+macOS may refuse to open a folder, or a card may fail to list it. Before 3.1.6 it was left out
+without a word.
+
+1. The pre-copy review names the folder before anything is copied.
+2. To fix it first, cancel, then give yourself access in **Finder ▸ Get Info ▸ Sharing & Permissions**,
+   or try another reader or cable. Add the source again.
+3. Or click `Start Copy`. Everything else is copied and verified, and the folder is listed as not
+   copied on every destination. **Do not clear the card.**
+4. Once the folder can be read, end the session, add the source again, click `Start`, then
+   `Copy Missing Files`.
+
+If you do not need the folder, add it under **Settings ▸ Card Copy ▸ Exclusions**.
+
+```mermaid
+flowchart TD
+    S(["Start"]) --> Q{"Every folder<br/>readable?"}
+    Q -->|"Yes"| C["Copy and verify"]
+    Q -->|"No"| R["Review names<br/>the folder"]
+    R -->|"Cancel"| F["Fix the access,<br/>add the source again"]
+    F --> S
+    R -->|"Start Copy"| P["The rest is copied; the folder<br/>is listed as not copied"]
+    P --> E["Fix the access, End Session,<br/>add the source again, Start"]
+    E --> M["Copy Missing Files"]
+    M --> C
+```
 
 ### Several cards to the same destinations
 
@@ -420,6 +470,9 @@ keeps the drives for the next session unless you untick **Keep drives for the ne
 |-----------|--------|
 | Resume from where it stopped after cancel or recoverable partial failure | `Resume` |
 | Dismiss and return to main window | `Done` |
+
+`Resume` is not offered for a copy with a folder that could not be read. Fix the access, end the session,
+add the source again and use `Copy Missing Files` (3.1.6).
 
 ### After a cancel — main window
 

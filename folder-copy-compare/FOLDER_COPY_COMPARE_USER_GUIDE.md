@@ -1,6 +1,6 @@
 # Folder Copy Compare User Guide
 
-Current version: **v3.0.19 (Build 136 beta)**, released together with CopyTrust and Drop Verify, which carry the same build. Changes since 2.8.2: dropping folders on the Dock icon, and (build 60) Favourites with a quiet recheck and history.
+Current version: **v3.1.6 (Build 164 beta)**, released together with CopyTrust and Drop Verify, which carry the same build. Changes since 2.8.2: dropping folders on the Dock icon, and (build 60) Favourites with a quiet recheck and history.
 Version history is in the release notes.
 
 This guide covers the standalone **Folder Copy Compare** app — the original tool in the suite and the simplest way to answer: *did the copy work?*
@@ -121,6 +121,11 @@ After the scan completes, click **Compare Folders** to see:
 | **Identical** | Green | File matches exactly |
 | **Symlink** | Grey | Symbolic link — shown for reference, not included in difference counts |
 
+A folder that cannot be read shows as **Different content**, with the reason in its details (3.1.6; before, it was
+left out and the two sides could compare as identical). What it holds is unknown, so it is not offered for copying.
+Files inside it on the readable side show as missing or extra. Give yourself access in **Finder ▸ Get Info**, then
+use **Refresh Comparison**.
+
 Use the per-file **Copy** button or **Copy All Missing** to sync differences. **Copy All Missing** copies files in smallest-to-largest order so the file counter starts moving immediately. Use **Refresh Comparison** to re-scan both folders and update results.
 
 ### Broken Symlink Recovery
@@ -218,6 +223,8 @@ The generated file is an **MHL v1.1** manifest with xxHash64 digests, file sizes
 
 MHL generation always rescans the folder before writing, so the manifest reflects the current state of the folder on disk — including any files copied since the last comparison.
 
+If something cannot be read, the MHL is written without it and the message says **MHL Is Incomplete** and names it.
+
 MHL generation is not available when using `SHA-256`, because MHL v1.1 requires xxHash64 digests.
 
 ### Verify MHL
@@ -258,6 +265,7 @@ Thresholds are intentionally loose to allow for legitimate differences (metadata
 
 - **File count:** exact = Match; within ±5% = Close; beyond ±5% = Different.
 - **Size:** exact = Match; within 2% or within 10 MB = Close; beyond = Different.
+- A folder on either side that cannot be read makes the pair **Can’t read**, whatever the counts say.
 - Both must be exact for a pair to show as Match. If either is only Close, the pair shows as Close.
 
 ### Archiware P5 stub files

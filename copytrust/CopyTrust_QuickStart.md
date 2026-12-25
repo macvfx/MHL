@@ -24,9 +24,9 @@ CopyTrust is a beta. Test it on media you can afford to lose, and keep a separat
 4. **Read the tiles.** Free space in green: the cards fit. **Tight** or **Won't fit**: orange or red.
    With two or more destinations the **Copy** icons choose **Simultaneously** (all at once) or
    **In series** (one after another, fastest drive first).
-5. **Press Start.** The pre-copy review opens only when something needs a look (a warning, clips
-   sharing a name, P5, proxies, exclusions, folders to create, a drive without room). Check the
-   choices in it, then **Start Copy**.
+5. **Press Start.** The pre-copy review opens only when something needs a look: a warning,
+   a folder that cannot be read, clips sharing a name, proxies, P5, a drive without room. Check it,
+   then **Start Copy**, or **Copy Missing Files** if the folder already holds some of the files.
 6. **Watch it run** on **Transfers**. Cards copy one at a time, each to every destination: blue is
    copied, orange verified. **Auto** starts the next card. A card marked **copied & verified** can be
    ejected. Add a card mid-copy from **Start** (⌘1).

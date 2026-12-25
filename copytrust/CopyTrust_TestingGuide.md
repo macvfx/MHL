@@ -1,21 +1,21 @@
 # CopyTrust testing guide
 
-**For:** CopyTrust **3.1.5 (build 163)**, on your own Mac and on Macs it has never run on.
-**Revised:** 2026-12-23
+**For:** CopyTrust **3.1.6 (build 164)**, on your own Mac and on Macs it has never run on.
+**Revised:** 2026-12-24
 
-This is the one to use for the current pre-release. It has four parts:
+This is the one to use for the current release. It has four parts:
 
 1. **A Mac it has never run on**: installing, first launch, permissions, the built-in self-test.
 2. **The standard workflow**: one card to two drives, start to finish, and the variations most
    people use (several cards, a relay, Folder mode, single files).
-3. **New in 3.1.0 to 3.1.5**: the Start and Transfers pages, single files, LRF proxies, the
+3. **New in 3.1.0 to 3.1.6**: the Start and Transfers pages, single files, LRF proxies, the
    pre-copy review, clips that share a name, a drive unplugged during the
    sort, the log's copy line, previews in P5, the Proxies bar.
 4. **Errors it should catch**: a drive that is too small, a drive or card pulled out, a folder that
    already exists, a file gone before Start.
 
 Parts 1 and 2 take about an hour on a new Mac. Part 3 is the short list if you have tested 3.1.2
-already: rows 3.15 to 3.32. Part 4 needs a drive you can fill and unplug.
+already: rows 3.15 to 3.33. Part 4 needs a drive you can fill and unplug.
 
 **You need:** media you can afford to lose. Two camera cards (one a DJI card, or a copy of one, with
 `.MP4` and `.LRF` files); a folder holding a few `.LRF` files copied off that card; a test folder
@@ -34,13 +34,13 @@ Note anything confusing even when it passed: a passing row with an odd word in i
 | # | Do | Expect | Result |
 |---|---|---|---|
 | 1.1 | Open the DMG, drag CopyTrust to Applications, open it. | Opens with no warning about an unidentified developer. | ☐ P ☐ F ☐ S |
-| 1.2 | **CopyTrust ▸ About CopyTrust**. | 3.1.5 (163). The window header shows the same build. | ☐ P ☐ F ☐ S |
-| 1.3 | Read the **What's New** panel that opens. | Opens once; a *New in 3.1.5* line, then a short What to test list. Quit and reopen: it does not open again. | ☐ P ☐ F ☐ S |
+| 1.2 | **CopyTrust ▸ About CopyTrust**. | 3.1.6 (164). The window header shows the same build. | ☐ P ☐ F ☐ S |
+| 1.3 | Read the **What's New** panel that opens. | Opens once; a *New in 3.1.6* line, then a short What to test list. Quit and reopen: it does not open again. | ☐ P ☐ F ☐ S |
 | 1.4 | Allow notifications when macOS asks. If it asks to let CopyTrust use files on a removable or network volume, allow that too. | Each prompt appears once. Note which ones appeared, and when. | ☐ P ☐ F ☐ S |
 | 1.5 | **Help ▸ CopyTrust Help**. | Opens on Quick Start, seven steps. | ☐ P ☐ F ☐ S |
 | 1.6 | **Settings ▸ Self-Test**: run **Basic Copy**, **Single Files**, **Damaged Copy Is Caught**, **Resume After Interruption** and **Hidden, Empty and System Files**. | Each passes, and says what it checked. A failure names the file and the reason. | ☐ P ☐ F ☐ S |
 | 1.7 | **⌘+** twice, then **⌘0**. | Text, controls and the window grow together; ⌘0 returns to Standard. | ☐ P ☐ F ☐ S |
-| 1.8 | **CopyTrust ▸ Check for Updates…** | Does not offer a version older than 3.1.5. | ☐ P ☐ F ☐ S |
+| 1.8 | **CopyTrust ▸ Check for Updates…** | Does not offer a version older than 3.1.6. | ☐ P ☐ F ☐ S |
 
 If you use a house preset, load it now (bottom bar, **Preset**) and note what it brought: the
 destinations it staged, P5 and proxy choices, naming.
@@ -88,7 +88,7 @@ destinations it staged, P5 and proxy choices, naming.
 
 <div class="page-break"></div>
 
-## Part 3 — New in 3.1.0 to 3.1.5
+## Part 3 — New in 3.1.0 to 3.1.6
 
 ### Start and Transfers (3.1.0)
 
@@ -159,6 +159,12 @@ destinations it staged, P5 and proxy choices, naming.
 |---|---|---|---|
 | 3.31 | Choose two files from a folder, copy them and end the session. Choose the same two and a third, same destination, and press **Start**. In the review, press **Copy Missing Files** (3.1.5). | The note beside Start says *2 of 3 files already there*. The review says the same and names the third. Only the third is copied; the first two keep their dates, and the new MHL lists all three. | ☐ P ☐ F ☐ S |
 | 3.32 | Choose only a file that is already in the folder. Read **Why?**, then type a new name for the source (3.1.5). | Start is off. It says the folder already holds the file you chose. With the new name, Start is available and the folder has that name. | ☐ P ☐ F ☐ S |
+
+### A folder that cannot be read (3.1.6)
+
+| # | Do | Expect | Result |
+|---|---|---|---|
+| 3.33 | In a test folder with clips, take away your access to one subfolder (`chmod 000` in Terminal). Add the test folder and press **Start**. Continue, let it finish, then give access back (`chmod 755`), end the session, add the folder again, press **Start** and use **Copy Missing Files**. | The review names the subfolder. The finished copy has the other files and says the subfolder could not be read, on every destination. After access is back, only its files are copied, and that copy is clean. | ☐ P ☐ F ☐ S |
 
 <div class="page-break"></div>
 

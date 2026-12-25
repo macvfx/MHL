@@ -1,6 +1,6 @@
 # Drop Verify User Guide
 
-Current app version: **v3.0.19 (Build 136 beta)**. Drop Verify is released together with CopyTrust and Folder Copy Compare, which carry the same build. Build 60 changes its exclusion defaults (see Exclusions). Version history is in the release notes.
+Current app version: **v3.1.6 (Build 164 beta)**. Drop Verify is released together with CopyTrust and Folder Copy Compare, which carry the same build. Build 60 changes its exclusion defaults (see Exclusions). Version history is in the release notes.
 
 ## External Codec Setup
 
@@ -236,6 +236,16 @@ Drop Verify excludes:
 Use the `Exclusions` tab in Settings to add or remove patterns. Every visible checkbox is respected: checked patterns are skipped, unchecked patterns remain included.
 
 The Camera Card group includes optional patterns for common card-side folders and sidecar/proxy files: `MISC`, `THMBNL`, `BACKUP`, `CLIPINF`, `.THM`, `.LRV`, `.SCR`, `.db`, and `.Db`. These are disabled by default. If `THMBNL` is unchecked, the folder and its files enter the MHL inventory; if it is checked, the complete folder is skipped. Drop Verify therefore presents a mandatory warning naming every active Camera Card exclusion before work starts. The warning cannot be suppressed. Cancelling it creates no hashes or MHL, and continuing is recorded in Run Status, Settings and the session log.
+
+## Folders That Cannot Be Read
+
+From 3.1.6, if Drop Verify cannot open a folder inside the one you dropped, the run ends with **Finished with a
+problem** and names the folder. Nothing in it is in the MHL. Before, it was left out without a word. The manifest
+says `completed_with_errors`, Recent Projects marks the run **Partial**, and the log gives the reason.
+
+Fix the access in **Finder ▸ Get Info ▸ Sharing & Permissions**, or try another reader or cable, and drop the
+folder again. To leave the folder out on purpose, add it in **Settings ▸ Exclusions**. If the dropped folder itself
+cannot be opened, the run stops with an error.
 
 ## Expected Artifact Filenames
 

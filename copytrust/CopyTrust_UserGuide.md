@@ -1,8 +1,8 @@
 # CopyTrust User Guide
 
 Date: 2026-12-23
-Release status: **CopyTrust 3.1.5 build 163** (beta, public pre-release; it supersedes 3.1.4 build 157). To test it, see `CopyTrust_TestingGuide.md`. The Latest release is **3.0.19 build 136** of all three apps. CopyTrust, Drop Verify and Folder Copy Compare are usually released together
-with the same version and build; builds 123 to 135, and 137 onward, are CopyTrust alone. What changed in each release is in the release notes and the CHANGELOG, and inside the app under Help ▸ What's New in CopyTrust, which lists the ten newest builds and links to the full release notes on GitHub.
+Release status: **3.1.6 build 164** (beta). To test it, see `CopyTrust_TestingGuide.md`. It is the Latest release, of all three apps. CopyTrust, Drop Verify and Folder Copy Compare are usually released together
+with the same version and build; builds 123 to 135, and 137 to 163, are CopyTrust alone. What changed in each release is in the release notes and the CHANGELOG, and inside the app under Help ▸ What's New in CopyTrust, which lists the ten newest builds and links to the full release notes on GitHub.
 
 **Shooting away from the facility?** `CopyTrust_OffSite_Workflow.md` is the running order for a card
 copied to a drive on location and that drive ingested at the facility, with the folders, files and
@@ -585,7 +585,8 @@ Click **Start Copy** to proceed or **Cancel**
 to fix the settings first. It appears only when you start a new session — an
 auto-advanced next card or a resumed copy is never interrupted.
 
-**It opens only when something needs a look** (3.0.14 build 123): a workflow warning, a notice to
+**It opens only when something needs a look** (3.0.14 build 123): a workflow warning, a folder on the
+source that cannot be read (3.1.6), a destination folder that already holds some of the files (3.1.5), a notice to
 confirm (P5 or proxies with no destination chosen, a copy P5 could not archive), clips that share a
 name, a Final Cut Relink Aliases folder as a source, active Camera Card
 exclusions, folders to create or a delivery note, or a drive that will be skipped for space. When
@@ -826,6 +827,8 @@ A pre-existing destination subfolder is only accepted when CopyTrust finds a mat
 
 If a copy run fails mid-way (network drop, drive ejection, unexpected error), CopyTrust now preserves enough state to offer Resume — the same path available after an explicit cancel. Resume is offered when the source, destination set, and rendered subfolder still match the saved partial manifest.
 
+A copy with a folder that could not be read is not offered Resume (3.1.6). Fix the access, end the session, add the source again and press **Start**: **Copy Missing Files** adds what was left out.
+
 The progress sheet and the source row both surface this state as recoverable rather than treating every failure as a dead end.
 
 ## Destination Volume Disconnect and Recovery
@@ -985,6 +988,19 @@ hovering the chip or the Start button shows the same text. The usual reasons and
 - **A destination cannot be used** (not mounted, or not writable): the chip names it. Mount it, fix its
   permissions, or remove it from the destinations.
 - **Nothing to copy to**: no staged destination is mounted. Mount one, or add a destination that is here.
+
+### "Could not be read, so nothing in it was copied"
+
+CopyTrust was not allowed to open a folder on the source, or the card failed to list it (3.1.6; before, the
+folder was left out without a word). The pre-copy review names the folder before you start. If you continue,
+everything else is copied and verified, and the folder is listed as not copied on every destination.
+
+To fix it, give yourself access in **Finder ▸ Get Info ▸ Sharing & Permissions**, or try another reader or
+cable. Then end the session, add the source again and press **Start**: **Copy Missing Files** adds what was left out. If you do not need the folder,
+add it under **Settings ▸ Card Copy ▸ Exclusions** and it is not reported.
+
+On a whole drive with hidden files included, macOS locks some folders of its own (`.Trashes`,
+`.Spotlight-V100`). The receipt lists them as not copied. They are not a problem.
 
 ### Where to see the Session Health verdict
 
